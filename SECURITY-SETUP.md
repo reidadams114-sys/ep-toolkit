@@ -35,22 +35,10 @@ end $$;
 alter table public.toolkit_data enable row level security;
 
 -- Only your signed-in account can read or change rows
-create policy "owner_select" on public.toolkit_data
-  for select to authenticated
-  using ((select auth.jwt() ->> 'email') = 'YOUR_LOGIN_EMAIL');
-
-create policy "owner_insert" on public.toolkit_data
-  for insert to authenticated
-  with check ((select auth.jwt() ->> 'email') = 'YOUR_LOGIN_EMAIL');
-
-create policy "owner_update" on public.toolkit_data
-  for update to authenticated
+create policy "owner_only" on public.toolkit_data
+  for all to authenticated
   using ((select auth.jwt() ->> 'email') = 'YOUR_LOGIN_EMAIL')
   with check ((select auth.jwt() ->> 'email') = 'YOUR_LOGIN_EMAIL');
-
-create policy "owner_delete" on public.toolkit_data
-  for delete to authenticated
-  using ((select auth.jwt() ->> 'email') = 'YOUR_LOGIN_EMAIL');
 
 -- The public (signed-out) role gets nothing
 revoke all on public.toolkit_data from anon;
