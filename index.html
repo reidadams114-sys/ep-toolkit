@@ -59,6 +59,9 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 .modal h3{font-size:16px;font-weight:600;margin-bottom:8px;}
 .modal p{font-size:14px;color:#555;margin-bottom:16px;}
 .modal-btns{display:flex;gap:8px;justify-content:flex-end;}
+.auth-field{margin-bottom:10px;}.auth-field input{width:100%;}
+.auth-err{font-size:13px;color:#E24B4A;min-height:18px;margin-bottom:8px;}
+.sync-signout{margin-left:auto;font-size:12px;color:#888;background:none;border:none;cursor:pointer;text-decoration:underline;display:none;}
 .otter-list{max-height:260px;overflow-y:auto;margin-top:8px;}
 .oi{padding:10px 12px;border:.5px solid #e0ddd6;border-radius:8px;margin-bottom:6px;cursor:pointer;}
 .oi:hover{background:#f5f4f0;}
@@ -208,6 +211,7 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 <div class="sync-bar">
   <div class="sync-dot" id="sync-dot"></div>
   <span id="sync-label">Connecting...</span>
+  <button class="sync-signout" id="btn-signout" type="button">Sign out</button>
 </div>
  
 <!-- MANIFESTO -->
@@ -592,6 +596,17 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 </div>
  
 <!-- MODAL -->
+<div class="modal-bg" id="auth-bg">
+  <form class="modal" id="auth-form" autocomplete="on">
+    <h3>Sign in to your toolkit</h3>
+    <p id="auth-msg">Your agendas, 1:1 prep and plan load after you sign in.</p>
+    <div class="auth-field"><input type="email" id="auth-email" placeholder="Email" autocomplete="username" required></div>
+    <div class="auth-field"><input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required></div>
+    <div class="auth-err" id="auth-err"></div>
+    <div class="modal-btns"><button class="btn btn-sm btn-dark" id="auth-submit" type="submit">Sign in</button></div>
+  </form>
+</div>
+
 <div class="modal-bg" id="modal-bg">
   <div class="modal">
     <h3 id="modal-title"></h3>
@@ -618,38 +633,144 @@ function setSync(state, label){
   l.textContent = label || '';
 }
  
+/* ---- Auth: only a signed-in user can read or write toolkit_data (row-level security) ---- */
+var SB_SESSION_KEY = 'ep_toolkit_session';
+var sbSession = null;
+var sbRefreshing = null;
+
+function loadSession(){
+  try { sbSession = JSON.parse(localStorage.getItem(SB_SESSION_KEY) || 'null'); } catch(e){ sbSession = null; }
+}
+function saveSession(sess){
+  sbSession = sess;
+  try {
+    if(sess){ localStorage.setItem(SB_SESSION_KEY, JSON.stringify(sess)); }
+    else { localStorage.removeItem(SB_SESSION_KEY); }
+  } catch(e){}
+}
+function authRequest(grant, body){
+  return fetch(SB_URL + '/auth/v1/token?grant_type=' + grant, {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if(!r.ok || !j.access_token){
+        throw new Error(j.error_description || j.msg || j.error || 'Sign-in failed');
+      }
+      var sess = {
+        access_token: j.access_token,
+        refresh_token: j.refresh_token,
+        expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)),
+        email: j.user ? j.user.email : ''
+      };
+      saveSession(sess);
+      return sess;
+    });
+  });
+}
+function getToken(){
+  if(!sbSession || !sbSession.access_token){ return Promise.reject(new Error('signed-out')); }
+  if(sbSession.expires_at - 60 > Date.now() / 1000){ return Promise.resolve(sbSession.access_token); }
+  if(!sbRefreshing){
+    sbRefreshing = authRequest('refresh_token', { refresh_token: sbSession.refresh_token })
+      .then(function(sess){ sbRefreshing = null; return sess.access_token; },
+            function(err){ sbRefreshing = null; handleSignedOut('Your sign-in expired. Please sign in again.'); throw err; });
+  }
+  return sbRefreshing;
+}
+function handleSignedOut(msg){
+  saveSession(null);
+  setSync('error', 'Signed out');
+  showSignIn(msg);
+}
+function showSignIn(msg){
+  var bg = document.getElementById('auth-bg');
+  if(!bg) return;
+  document.getElementById('auth-msg').textContent = msg || 'Your agendas, 1:1 prep and plan load after you sign in.';
+  document.getElementById('auth-err').textContent = '';
+  var so = document.getElementById('btn-signout');
+  if(so) so.style.display = 'none';
+  bg.classList.add('open');
+  setTimeout(function(){ try { document.getElementById('auth-email').focus(); } catch(e){} }, 120);
+}
+function hideSignIn(){
+  var bg = document.getElementById('auth-bg');
+  if(bg) bg.classList.remove('open');
+  var so = document.getElementById('btn-signout');
+  if(so) so.style.display = 'inline';
+}
+function submitSignIn(ev){
+  if(ev) ev.preventDefault();
+  var email = document.getElementById('auth-email').value.trim();
+  var pw = document.getElementById('auth-password').value;
+  var btn = document.getElementById('auth-submit');
+  var err = document.getElementById('auth-err');
+  if(!email || !pw){ err.textContent = 'Enter your email and password.'; return; }
+  btn.disabled = true; btn.textContent = 'Signing in...'; err.textContent = '';
+  authRequest('password', { email: email, password: pw }).then(function(){
+    document.getElementById('auth-password').value = '';
+    btn.disabled = false; btn.textContent = 'Sign in';
+    hideSignIn();
+    loadAll();
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = 'Sign in';
+    err.textContent = (e && e.message) ? e.message : 'Sign-in failed';
+  });
+}
+function signOut(){
+  var token = sbSession ? sbSession.access_token : null;
+  saveSession(null);
+  var done = function(){ window.location.reload(); };
+  if(!token){ done(); return; }
+  fetch(SB_URL + '/auth/v1/logout', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } })
+    .then(done, done);
+}
+
 function sbSet(key, value){
   setSync('syncing', 'Saving...');
-  return fetch(SB_URL + '/rest/v1/toolkit_data', {
-    method: 'POST',
-    headers: {
-      'apikey': SB_KEY,
-      'Authorization': 'Bearer ' + SB_KEY,
-      'Content-Type': 'application/json',
-      'Prefer': 'resolution=merge-duplicates'
-    },
-    body: JSON.stringify({ key: key, value: JSON.stringify(value) })
+  return getToken().then(function(token){
+    return fetch(SB_URL + '/rest/v1/toolkit_data', {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify({ key: key, value: JSON.stringify(value) })
+    });
   }).then(function(r){
+    if(r.status === 401){ handleSignedOut('Please sign in again — your last change was not saved.'); return false; }
     if(r.ok){ setSync('synced', 'Synced'); } else { setSync('error', 'Sync error'); }
     return r.ok;
-  }).catch(function(){ setSync('error', 'Offline — changes not saved'); return false; });
+  }).catch(function(e){
+    if(e && e.message === 'signed-out'){ setSync('error', 'Signed out — changes not saved'); return false; }
+    setSync('error', 'Offline — changes not saved');
+    return false;
+  });
 }
- 
+
+/* Rejects on any failure, so callers never mistake a failed load for empty data and overwrite it. */
 function sbGet(key){
-  return fetch(SB_URL + '/rest/v1/toolkit_data?key=eq.' + encodeURIComponent(key) + '&select=value', {
-    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
-  }).then(function(r){ return r.ok ? r.json() : []; })
-    .then(function(rows){
-      if(!rows || !rows.length) return null;
-      var v = rows[0].value;
-      if(typeof v === 'string'){
-        try { return JSON.parse(v); } catch(e){ return v; }
-      }
-      return v;
-    })
-    .catch(function(){ return null; });
+  return getToken().then(function(token){
+    return fetch(SB_URL + '/rest/v1/toolkit_data?key=eq.' + encodeURIComponent(key) + '&select=value', {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token }
+    });
+  }).then(function(r){
+    if(r.status === 401){ handleSignedOut('Please sign in again.'); throw new Error('unauthorized'); }
+    if(!r.ok){ throw new Error('load failed: ' + r.status); }
+    return r.json();
+  }).then(function(rows){
+    if(!rows || !rows.length) return null;
+    var v = rows[0].value;
+    if(typeof v === 'string'){
+      try { return JSON.parse(v); } catch(e){ return v; }
+    }
+    return v;
+  });
 }
- 
+
 function debounceSave(key, fn){
   if(syncTimers[key]) clearTimeout(syncTimers[key]);
   syncTimers[key] = setTimeout(fn, 1200);
@@ -958,6 +1079,8 @@ function selectAgenda(key){
         agendaData[key] = (key === 'exec_agenda') ? defaultAgendaDoc() : newMeetingDoc(entry ? entry.name : 'New Meeting');
       }
       loadAgendaIntoUI();
+    }).catch(function(){
+      setSync('error', 'Could not load this agenda — refresh to retry');
     });
   }
 }
@@ -1370,6 +1493,8 @@ function selectDr(key){
         drData[key] = { v:2, name: entry ? entry.name : '', role:'', dept:'', energy:'', sections: defaultDrSections() };
       }
       loadCurrentDrIntoUI();
+    }).catch(function(){
+      setSync('error', 'Could not load this person — refresh to retry');
     });
   }
 }
@@ -2143,7 +2268,20 @@ document.addEventListener('DOMContentLoaded', function(){
   try { renderRituals(); } catch(e){ console.error('rituals', e); }
   try { renderIdealWeek(); } catch(e){ console.error('ideal week', e); }
   try { renderDrChips(); } catch(e){ console.error('dr chips', e); }
-  try { loadAll(); } catch(e){ console.error('loadAll', e); }
+  try {
+    var af = document.getElementById('auth-form');
+    if(af) af.addEventListener('submit', submitSignIn);
+    var so = document.getElementById('btn-signout');
+    if(so) so.addEventListener('click', signOut);
+  } catch(e){ console.error('auth wiring', e); }
+  loadSession();
+  if(sbSession && sbSession.access_token){
+    hideSignIn();
+    try { loadAll(); } catch(e){ console.error('loadAll', e); }
+  } else {
+    setSync('', 'Signed out');
+    showSignIn();
+  }
 });
 </script>
 </body>
