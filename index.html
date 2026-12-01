@@ -61,6 +61,7 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 .modal-btns{display:flex;gap:8px;justify-content:flex-end;}
 .auth-field{margin-bottom:10px;}.auth-field input{width:100%;}
 .auth-err{font-size:13px;color:#E24B4A;min-height:18px;margin-bottom:8px;}
+.unsaved-bar{display:none;background:#FCEBEB;color:#A32D2D;padding:8px 20px;font-size:13px;align-items:center;gap:12px;flex-wrap:wrap;}.unsaved-bar.show{display:flex;}.unsaved-bar button{font-size:12px;padding:4px 10px;border-radius:6px;border:.5px solid #A32D2D;background:#fff;color:#A32D2D;cursor:pointer;font-family:inherit;}
 .sync-signout{margin-left:auto;font-size:12px;color:#888;background:none;border:none;cursor:pointer;text-decoration:underline;display:none;}
 .otter-list{max-height:260px;overflow-y:auto;margin-top:8px;}
 .oi{padding:10px 12px;border:.5px solid #e0ddd6;border-radius:8px;margin-bottom:6px;cursor:pointer;}
@@ -191,7 +192,7 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 @media print {
   @page { margin: 0.6in; size: letter; }
   body { background:#fff !important; }
-  .top-bar,.sync-bar,.btn,.addm-btn,.sec-btn,.row-x,.add-row-btn,.mremove,.chip-x,.sec-chooser{ display:none !important; }
+  .top-bar,.sync-bar,.unsaved-bar,.btn,.addm-btn,.sec-btn,.row-x,.add-row-btn,.mremove,.chip-x,.sec-chooser{ display:none !important; }
   .panel:not(.active){ display:none !important; }
   .panel.active{ display:block !important; padding:0; max-width:100%; }
   .card{ border:none; padding:0; }
@@ -212,6 +213,10 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
   <div class="sync-dot" id="sync-dot"></div>
   <span id="sync-label">Connecting...</span>
   <button class="sync-signout" id="btn-signout" type="button">Sign out</button>
+</div>
+<div class="unsaved-bar" id="unsaved-bar" role="alert">
+  <span id="unsaved-msg"></span>
+  <button type="button" id="btn-save-pending">Save now</button>
 </div>
  
 <!-- MANIFESTO -->
@@ -633,6 +638,51 @@ function setSync(state, label){
   l.textContent = label || '';
 }
  
+/* ---- Unsaved changes: a save that fails is kept on this device and retried, never dropped ---- */
+var SB_PENDING_KEY = 'ep_toolkit_unsaved';
+function loadPending(){
+  try { return JSON.parse(localStorage.getItem(SB_PENDING_KEY) || '{}') || {}; } catch(e){ return {}; }
+}
+function storePending(p){
+  try {
+    if(Object.keys(p).length){ localStorage.setItem(SB_PENDING_KEY, JSON.stringify(p)); }
+    else { localStorage.removeItem(SB_PENDING_KEY); }
+  } catch(e){}
+  renderPending(p);
+}
+function markUnsaved(key, value, at){
+  var p = loadPending();
+  if(!p[key] || p[key].at <= at){ p[key] = { value: value, at: at }; }
+  storePending(p);
+}
+function markSaved(key, at){
+  var p = loadPending();
+  if(p[key] && p[key].at <= at){ delete p[key]; storePending(p); }
+}
+function renderPending(p){
+  var bar = document.getElementById('unsaved-bar');
+  if(!bar) return;
+  var n = Object.keys(p || loadPending()).length;
+  if(!n){ bar.classList.remove('show'); return; }
+  document.getElementById('unsaved-msg').textContent =
+    (n === 1 ? '1 change isn\'t saved yet.' : n + ' changes aren\'t saved yet.') +
+    ' They\'re kept on this device and save once you\'re signed in.';
+  bar.classList.add('show');
+}
+/* Retries every kept change, oldest first. Resolves true when nothing is left unsaved. */
+function flushPending(){
+  var p = loadPending();
+  var keys = Object.keys(p).sort(function(a, b){ return p[a].at - p[b].at; });
+  var chain = Promise.resolve(true);
+  keys.forEach(function(k){
+    chain = chain.then(function(ok){
+      if(!ok) return false;
+      return sbSet(k, p[k].value, p[k].at, true);
+    });
+  });
+  return chain;
+}
+
 /* ---- Auth: only a signed-in user can read or write toolkit_data (row-level security) ---- */
 var SB_SESSION_KEY = 'ep_toolkit_session';
 var sbSession = null;
@@ -712,7 +762,7 @@ function submitSignIn(ev){
     document.getElementById('auth-password').value = '';
     btn.disabled = false; btn.textContent = 'Sign in';
     hideSignIn();
-    loadAll();
+    flushPending().then(function(ok){ if(ok) loadAll(); });
   }).catch(function(e){
     btn.disabled = false; btn.textContent = 'Sign in';
     err.textContent = (e && e.message) ? e.message : 'Sign-in failed';
@@ -727,7 +777,16 @@ function signOut(){
     .then(done, done);
 }
 
-function sbSet(key, value){
+/* Saves are refused until everything has loaded, and for any item whose last load failed,
+   so a half-loaded or stale screen can never be saved over real data. */
+var sbLoadOk = false;
+var sbFailedKeys = {};
+function sbSet(key, value, at, force){
+  at = at || Date.now();
+  if(!force && (!sbLoadOk || sbFailedKeys[key])){
+    setSync('error', 'Not saved — this didn\'t load. Refresh the page, then make the change again.');
+    return Promise.resolve(false);
+  }
   setSync('syncing', 'Saving...');
   return getToken().then(function(token){
     return fetch(SB_URL + '/rest/v1/toolkit_data', {
@@ -741,12 +800,15 @@ function sbSet(key, value){
       body: JSON.stringify({ key: key, value: JSON.stringify(value) })
     });
   }).then(function(r){
-    if(r.status === 401){ handleSignedOut('Please sign in again — your last change was not saved.'); return false; }
-    if(r.ok){ setSync('synced', 'Synced'); } else { setSync('error', 'Sync error'); }
-    return r.ok;
+    if(r.ok){ markSaved(key, at); setSync('synced', 'Synced'); return true; }
+    markUnsaved(key, value, at);
+    if(r.status === 401){ handleSignedOut('Please sign in again. Your changes are kept and will save after you sign in.'); return false; }
+    setSync('error', 'Not saved (error ' + r.status + ')');
+    return false;
   }).catch(function(e){
-    if(e && e.message === 'signed-out'){ setSync('error', 'Signed out — changes not saved'); return false; }
-    setSync('error', 'Offline — changes not saved');
+    markUnsaved(key, value, at);
+    if(e && e.message === 'signed-out'){ setSync('error', 'Signed out — changes kept, not saved yet'); return false; }
+    setSync('error', 'Offline — changes kept, not saved yet');
     return false;
   });
 }
@@ -768,6 +830,12 @@ function sbGet(key){
       try { return JSON.parse(v); } catch(e){ return v; }
     }
     return v;
+  }).then(function(v){
+    delete sbFailedKeys[key];
+    return v;
+  }, function(err){
+    sbFailedKeys[key] = true;
+    throw err;
   });
 }
 
@@ -1080,6 +1148,7 @@ function selectAgenda(key){
       }
       loadAgendaIntoUI();
     }).catch(function(){
+      if(currentAgendaKey === key) loadAgendaIntoUI();
       setSync('error', 'Could not load this agenda — refresh to retry');
     });
   }
@@ -1244,8 +1313,9 @@ function normalizeAgendaDoc(doc){
  
 function renderAgendaSections(){
   var container = document.getElementById('ag-sections');
-  if(!container || !agendaDoc) return;
+  if(!container) return;
   container.innerHTML = '';
+  if(!agendaDoc) return;
   agendaDoc.sections.forEach(function(sec, idx){
     try {
       var shell = buildSectionShell(sec, idx, agendaDoc.sections, renderAgendaSections, saveAgendaDoc);
@@ -1494,6 +1564,7 @@ function selectDr(key){
       }
       loadCurrentDrIntoUI();
     }).catch(function(){
+      if(currentDrKey === key) loadCurrentDrIntoUI();
       setSync('error', 'Could not load this person — refresh to retry');
     });
   }
@@ -2187,6 +2258,7 @@ function initTabsFallback(){
 }
  
 function loadAll(){
+  sbLoadOk = false;
   setSync('syncing', 'Loading...');
   sbGet('metrics').then(function(val){
     if(val) metricsData = normalizeMetrics(val);
@@ -2203,7 +2275,7 @@ function loadAll(){
       var norm = normalizeAgendaDoc(doc);
       agendaData['exec_agenda'] = norm;
       agendaList = [{key:'exec_agenda', name: norm.title || 'Executive Team Meeting'}];
-      sbSet('agenda_list', agendaList);
+      sbSet('agenda_list', agendaList, 0, true);
       return null;
     });
   }).then(function(){
@@ -2225,7 +2297,7 @@ function loadAll(){
             drData['dr_' + i] = norm;
           }
         });
-        if(drList.length){ sbSet('dr_list', drList); }
+        if(drList.length){ sbSet('dr_list', drList, 0, true); }
         return null;
       });
     }
@@ -2244,6 +2316,7 @@ function loadAll(){
     return sbGet('plan');
   }).then(function(val){
     if(val && typeof val === 'object') loadPlanIntoUI(val);
+    sbLoadOk = true;
     setSync('synced', 'Synced');
   }).catch(function(){
     setSync('error', 'Some data failed to load — refresh to retry');
@@ -2274,10 +2347,18 @@ document.addEventListener('DOMContentLoaded', function(){
     var so = document.getElementById('btn-signout');
     if(so) so.addEventListener('click', signOut);
   } catch(e){ console.error('auth wiring', e); }
+  try {
+    var sp = document.getElementById('btn-save-pending');
+    if(sp) sp.addEventListener('click', function(){
+      if(!sbSession){ showSignIn('Sign in to save your changes.'); return; }
+      flushPending();
+    });
+  } catch(e){ console.error('pending wiring', e); }
+  renderPending();
   loadSession();
   if(sbSession && sbSession.access_token){
     hideSignIn();
-    try { loadAll(); } catch(e){ console.error('loadAll', e); }
+    flushPending().then(function(ok){ if(ok) loadAll(); });
   } else {
     setSync('', 'Signed out');
     showSignIn();
