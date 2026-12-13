@@ -195,6 +195,9 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 .br-row.done .br-list-refs a{color:#aaa;text-decoration:line-through;}
 .br-row.next{background:#f5f9ef;}
 .br-group-count{font-size:11px;color:#999;}
+.br-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.br-inline input{flex:1;min-width:120px;border:.5px solid #ddd;border-radius:8px;padding:9px 12px;font-size:16px;font-family:inherit;color:#1a1a1a;background:#fff;outline:none;min-height:40px;}
+.br-inline input:focus{border-color:#1a1a1a;}
 
 /* Rituals */
 .rit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
@@ -637,15 +640,14 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
   </div>
 
   <div class="card">
-    <span class="slabel">Every Day</span>
-    <div style="font-size:12px;color:#999;margin-bottom:10px;">One New Testament chapter, one Old Testament chapter, and one psalm or proverb. The Old Testament runs Genesis to Malachi once (748 days). The New Testament starts over each time it ends, and the third reading goes through Psalms, then Proverbs, then repeats. Check off a day whenever you read it; dates are only a guide.</div>
-    <div id="br-groups"></div>
-  </div>
-
-  <div class="card">
-    <span class="slabel">Settings</span>
+    <span class="slabel">Edit or Reset</span>
     <div class="two-col">
-      <div class="field"><label>Start date (Day 1)</label><input type="date" id="br-start"></div>
+      <div class="field"><label>Start date (Day 1)</label>
+        <div class="br-inline"><input type="date" id="br-start"><button class="btn btn-sm" id="br-start-today" type="button">Today</button></div>
+      </div>
+      <div class="field"><label>Check off everything through day</label>
+        <div class="br-inline"><input type="number" id="br-through" min="1" max="748" placeholder="e.g. 5" inputmode="numeric"><button class="btn btn-sm" id="br-through-go" type="button">Check off</button></div>
+      </div>
       <div class="field"><label>Bible version for reading links</label>
         <select id="br-version">
           <option value="NIV">NIV</option>
@@ -657,8 +659,19 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
           <option value="KJV">KJV</option>
         </select>
       </div>
+      <div class="field"><label>Reset</label>
+        <div class="br-inline"><button class="btn btn-sm" id="br-clear" type="button">Clear all check-offs</button><button class="btn btn-sm" id="br-restart" type="button">Start over today</button></div>
+      </div>
     </div>
+    <div style="font-size:12px;color:#999;">To change a single day, tick or untick its box in the list below. Changing the start date moves the dates only; your check-offs stay with their day numbers.</div>
   </div>
+
+  <div class="card">
+    <span class="slabel">Every Day</span>
+    <div style="font-size:12px;color:#999;margin-bottom:10px;">One New Testament chapter, one Old Testament chapter, and one psalm or proverb. The Old Testament runs Genesis to Malachi once (748 days). The New Testament starts over each time it ends, and the third reading goes through Psalms, then Proverbs, then repeats. Check off a day whenever you read it; dates are only a guide.</div>
+    <div id="br-groups"></div>
+  </div>
+
 </div>
 
 <!-- MODAL -->
@@ -2469,19 +2482,53 @@ function renderBiblePlan(){
   renderBibleGroups();
 }
 
+function brSetStart(val){
+  if(!brParse(val)){ renderBiblePlan(); return; }
+  brData.start = val;
+  brOpenGroup = null;
+  saveBiblePlan();
+  renderBiblePlan();
+}
+
 function wireBiblePlan(){
-  on('br-start', 'change', function(){
-    var val = document.getElementById('br-start').value;
-    if(!brParse(val)){ renderBiblePlan(); return; }
-    brData.start = val;
-    brOpenGroup = null;
-    saveBiblePlan();
-    renderBiblePlan();
-  });
+  on('br-start', 'change', function(){ brSetStart(document.getElementById('br-start').value); });
+  on('br-start-today', 'click', function(){ brSetStart(brIso(brToday())); });
   on('br-version', 'change', function(){
     brData.version = document.getElementById('br-version').value;
     saveBiblePlan();
     renderBiblePlan();
+  });
+  on('br-through-go', 'click', function(){
+    var el = document.getElementById('br-through');
+    var n = parseInt(el.value, 10);
+    if(!(n >= 1 && n <= BR_DAYS)){ showModal('Pick a day', 'Enter a day number from 1 to ' + BR_DAYS + '.', {okText:'OK'}); return; }
+    var added = 0, today = brIso(brToday());
+    for(var d=1; d<=n; d++){ if(!brData.done[d]){ brData.done[d] = today; added++; } }
+    el.value = '';
+    brOpenGroup = null;
+    if(added) saveBiblePlan();
+    renderBiblePlan();
+  });
+  on('br-clear', 'click', function(){
+    var n = brDoneCount();
+    if(!n){ showModal('Nothing to clear', 'No days are checked off yet.', {okText:'OK'}); return; }
+    showModal('Clear all check-offs?', 'This unchecks all ' + n + ' days you\u2019ve marked. Your start date stays the same.', {okText:'Clear'}, function(ok){
+      if(!ok) return;
+      brData.done = {};
+      brOpenGroup = null;
+      saveBiblePlan();
+      renderBiblePlan();
+    });
+  });
+  on('br-restart', 'click', function(){
+    showModal('Start over today?', 'This unchecks every day and makes today Day 1.', {okText:'Start over'}, function(ok){
+      if(!ok) return;
+      brData.done = {};
+      brData.start = brIso(brToday());
+      brOpenGroup = null;
+      saveBiblePlan();
+      renderBiblePlan();
+    });
   });
 }
 
