@@ -199,6 +199,20 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 .br-inline input{flex:1;min-width:120px;border:.5px solid #ddd;border-radius:8px;padding:9px 12px;font-size:16px;font-family:inherit;color:#1a1a1a;background:#fff;outline:none;min-height:40px;}
 .br-inline input:focus{border-color:#1a1a1a;}
 
+/* Futurecast */
+.fc-inline{display:flex;gap:8px;}
+.fc-inline select{flex:1;min-width:0;}
+input[type=text].fc-title{border:none;border-bottom:.5px dashed #ccc;border-radius:0;padding:6px 2px;font-size:15px;font-weight:600;margin-bottom:10px;}
+input[type=text].fc-title:focus{border-bottom-color:#1a1a1a;}
+input[type=text].fc-qtitle{border:none;border-bottom:.5px dashed #ddd;border-radius:0;padding:4px 2px;font-size:13px;font-weight:600;color:#444;margin-bottom:6px;}
+input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
+.fc-sub{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#999;margin:4px 0 8px;}
+.fc-note{font-size:12px;color:#999;margin:-6px 0 14px;}
+.fc-arch{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:.5px solid #f0ede8;font-size:13px;}
+.fc-arch:last-child{border-bottom:none;}
+.fc-arch span{flex:1;}
+.fc-arch small{color:#999;}
+
 /* Rituals */
 .rit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 @media(max-width:640px){.rit-grid{grid-template-columns:1fr;}}
@@ -238,7 +252,7 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
   <button class="tab-btn" id="tbtn-agenda">Meeting Agendas</button>
   <button class="tab-btn" id="tbtn-dr">1:1 Prep</button>
   <button class="tab-btn" id="tbtn-dashboard">Dashboard</button>
-  <button class="tab-btn" id="tbtn-plan">9-Month Plan</button>
+  <button class="tab-btn" id="tbtn-plan">Futurecast</button>
   <button class="tab-btn" id="tbtn-bible">Bible Reading</button>
 </div>
 <div class="sync-bar">
@@ -597,41 +611,60 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
  
 </div>
  
-<!-- 9-MONTH PLAN (tab 5) -->
+<!-- FUTURECAST (tab 5, key: futurecast) -->
 <div id="tab-plan" class="panel">
   <div class="card">
-    <span class="slabel">9-Month Planning &mdash; May 2026 to January 2027</span>
-    <div style="font-size:12px;color:#999;margin-bottom:14px;">Tomorrow-oriented strategic map. Review Thursdays during strategy block.</div>
-    <div class="field"><label>The One Thing (if we only accomplished this, the 9 months succeeded)</label><textarea id="plan-onething" rows="2" placeholder="The single most important outcome..."></textarea></div>
-    <div class="field"><label>Theme / Banner for this season</label><input type="text" id="plan-theme" placeholder="e.g. Build the bench. Fill the seats."></div>
-  </div>
- 
-  <div class="card">
-    <span class="slabel">Horizon Map</span>
+    <span class="slabel" id="fc-range">Futurecast</span>
+    <div style="font-size:12px;color:#999;margin-bottom:14px;">Tomorrow-oriented strategic map. Review Thursdays during strategy block. Start with one year, then stretch the horizon as your planning reaches further.</div>
     <div class="two-col">
-      <div class="field"><label>Now (May&ndash;Jul) &mdash; 90-day sprint</label><textarea id="plan-now" rows="5" placeholder="What must be true by end of July..."></textarea></div>
-      <div class="field"><label>Next (Aug&ndash;Oct) &mdash; Fall launch season</label><textarea id="plan-next" rows="5" placeholder="What must be true by end of October..."></textarea></div>
-      <div class="field"><label>Later (Nov&ndash;Jan) &mdash; Vision &amp; budget season</label><textarea id="plan-later" rows="5" placeholder="What must be true by end of January..."></textarea></div>
-      <div class="field"><label>Parking Lot (good ideas, not now)</label><textarea id="plan-parking" rows="5" placeholder="Ideas to revisit..."></textarea></div>
+      <div class="field"><label for="fc-start-month">Starts</label>
+        <div class="fc-inline"><select id="fc-start-month" aria-label="Start month"></select><select id="fc-start-year" aria-label="Start year"></select></div>
+      </div>
+      <div class="field"><label for="fc-years">Horizon</label>
+        <select id="fc-years">
+          <option value="1">1 year</option>
+          <option value="2">2 years</option>
+          <option value="3">3 years</option>
+          <option value="4">4 years</option>
+          <option value="5">5 years</option>
+        </select>
+      </div>
     </div>
+    <div class="field"><label for="fc-onething">The One Thing (if we only accomplished this, this horizon succeeded)</label><textarea id="fc-onething" rows="2" placeholder="The single most important outcome..."></textarea></div>
+    <div class="field"><label for="fc-theme">Theme / Banner for this season</label><input type="text" id="fc-theme" placeholder="e.g. Build the bench. Fill the seats."></div>
   </div>
- 
+
+  <div id="fc-years-wrap"></div>
+  <div id="fc-hidden-note" class="fc-note" style="display:none;"></div>
+
+  <div class="card">
+    <span class="slabel">Parking Lot (good ideas, not now)</span>
+    <textarea id="fc-parking" rows="4" placeholder="Ideas to revisit..."></textarea>
+  </div>
+
   <div class="card">
     <span class="slabel">Leading Indicators I&rsquo;m Watching</span>
-    <textarea id="plan-indicators" rows="4" placeholder="Volunteer pipeline conversion, small group foundation count per future campus area, giving units trend, staff key-seat confidence %..."></textarea>
+    <textarea id="fc-indicators" rows="4" placeholder="Volunteer pipeline conversion, small group foundation count per future campus area, giving units trend, staff key-seat confidence %..."></textarea>
   </div>
- 
+
   <div class="card">
     <span class="slabel">Personal Development Focus</span>
-    <textarea id="plan-personal" rows="3" placeholder="What I am building in myself this season..."></textarea>
+    <textarea id="fc-personal" rows="3" placeholder="What I am building in myself this season..."></textarea>
   </div>
- 
+
   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button class="btn btn-dark" id="btn-export-plan">Export Plan PDF</button>
+    <button class="btn btn-dark" id="btn-export-plan" type="button">Export Futurecast PDF</button>
+    <button class="btn" id="fc-roll" type="button">Roll forward a year</button>
   </div>
   <div class="sbar" id="plan-status"></div>
+
+  <div class="card" id="fc-archive-card" style="display:none;margin-top:14px;">
+    <span class="slabel">Past Plans</span>
+    <div style="font-size:12px;color:#999;margin-bottom:8px;">A copy is kept here each time you roll forward.</div>
+    <div id="fc-archive"></div>
+  </div>
 </div>
- 
+
 <!-- BIBLE READING PLAN (tab 6) -->
 <div id="tab-bible" class="panel">
   <div class="card">
@@ -2180,59 +2213,331 @@ function sendToAsana(items, btn){
   });
 }
  
-/* ============ 9-MONTH PLAN (key: plan) ============ */
-var PLAN_FIELDS = ['plan-onething','plan-theme','plan-now','plan-next','plan-later','plan-parking','plan-indicators','plan-personal'];
- 
-function savePlan(){
-  debounceSave('plan', function(){
-    var obj = {};
-    PLAN_FIELDS.forEach(function(id){
-      var el = document.getElementById(id);
-      if(el) obj[id] = el.value;
-    });
-    sbSet('plan', obj);
-  });
+/* ============ FUTURECAST (key: futurecast; the old 9-month plan stays in key: plan) ============ */
+/* fcData = { v:1, start:'YYYY-MM', years:1-5, onething, theme, parking, indicators, personal,
+     sec:{ y1:{title,text}, y1q1..y1q4:{title,text}, y2..y5:{title,text} },
+     archive:[ { label, savedAt, doc } ] }
+   A blank title shows the default label worked out from the start month.
+   Notes for years past the horizon are kept, just not shown. */
+var FC_MAX_YEARS = 5;
+var FC_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var FC_MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var FC_TEXT_FIELDS = ['onething','theme','parking','indicators','personal'];
+var fcData = null;
+
+function fcDefaultStart(){
+  var d = new Date();
+  var y = d.getFullYear();
+  if(d.getMonth() >= 9) y++;   /* from October on, plan the coming year */
+  return y + '-01';
 }
- 
-function loadPlanIntoUI(obj){
-  if(!obj) return;
-  PLAN_FIELDS.forEach(function(id){
-    var el = document.getElementById(id);
-    if(el && obj[id] !== undefined) el.value = obj[id];
-  });
+function fcParseStart(s){
+  var m = /^(\d{4})-(\d{2})$/.exec(s || '');
+  if(!m) return null;
+  var mo = parseInt(m[2], 10) - 1;
+  if(mo < 0 || mo > 11) return null;
+  return { y: parseInt(m[1], 10), m: mo };
 }
- 
-function exportPlanPDF(){
-  var get = function(id){
-    var el = document.getElementById(id);
-    return el ? el.value : '';
+function fcAddMonths(st, n){
+  var t = st.y * 12 + st.m + n;
+  return { y: Math.floor(t / 12), m: ((t % 12) + 12) % 12 };
+}
+function fcFmt(st){ return FC_MONTHS[st.m] + ' ' + st.y; }
+function fcSpan(a, b){
+  if(a.y === b.y) return FC_MONTHS[a.m] + '–' + FC_MONTHS[b.m] + ' ' + a.y;
+  return fcFmt(a) + ' – ' + fcFmt(b);
+}
+function fcStart(doc){ return fcParseStart((doc || fcData).start) || fcParseStart(fcDefaultStart()); }
+function fcYearLabel(doc, k){
+  var a = fcAddMonths(fcStart(doc), (k - 1) * 12);
+  var b = fcAddMonths(a, 11);
+  return 'Year ' + k + ' · ' + (a.m === 0 ? String(a.y) : fcFmt(a) + ' – ' + fcFmt(b));
+}
+function fcQuarterLabel(doc, q){
+  var a = fcAddMonths(fcStart(doc), (q - 1) * 3);
+  return 'Q' + q + ' · ' + fcSpan(a, fcAddMonths(a, 2));
+}
+function fcYearEnd(doc, k){
+  var e = fcAddMonths(fcStart(doc), k * 12 - 1);
+  return FC_MONTHS_LONG[e.m] + ' ' + e.y;
+}
+function fcSec(doc, id){
+  if(!doc.sec[id] || typeof doc.sec[id] !== 'object') doc.sec[id] = { title:'', text:'' };
+  return doc.sec[id];
+}
+function fcTitle(doc, id){
+  var s = doc.sec[id];
+  if(s && s.title) return s.title;
+  var q = /^y1q(\d)$/.exec(id);
+  if(q) return fcQuarterLabel(doc, parseInt(q[1], 10));
+  return fcYearLabel(doc, parseInt(id.substring(1), 10));
+}
+
+function normalizeFuturecast(val){
+  var d = (val && typeof val === 'object' && !Array.isArray(val)) ? val : {};
+  var out = {
+    v: 1,
+    start: fcParseStart(d.start) ? d.start : fcDefaultStart(),
+    years: Math.min(FC_MAX_YEARS, Math.max(1, parseInt(d.years, 10) || 1)),
+    sec: {},
+    archive: Array.isArray(d.archive) ? d.archive.filter(function(a){ return a && a.doc; }) : []
   };
+  FC_TEXT_FIELDS.forEach(function(f){ out[f] = typeof d[f] === 'string' ? d[f] : ''; });
+  if(d.sec && typeof d.sec === 'object'){
+    Object.keys(d.sec).forEach(function(id){
+      var s = d.sec[id];
+      if(s && typeof s === 'object'){
+        out.sec[id] = { title: typeof s.title === 'string' ? s.title : '', text: typeof s.text === 'string' ? s.text : '' };
+      }
+    });
+  }
+  return out;
+}
+
+/* Builds a Futurecast from the old 9-month plan (key: plan) without changing that row.
+   The old plan's horizon map is kept whole as the first entry in Past Plans. */
+function futurecastFromOldPlan(old){
+  var fc = normalizeFuturecast(null);
+  if(!old || typeof old !== 'object') return fc;
+  var g = function(k){ return typeof old[k] === 'string' ? old[k] : ''; };
+  fc.onething = g('plan-onething');
+  fc.theme = g('plan-theme');
+  fc.parking = g('plan-parking');
+  fc.indicators = g('plan-indicators');
+  fc.personal = g('plan-personal');
+  var any = ['plan-onething','plan-theme','plan-now','plan-next','plan-later','plan-parking','plan-indicators','plan-personal']
+    .some(function(k){ return g(k).trim() !== ''; });
+  if(any){
+    fc.archive.push({
+      label: '9-Month Plan · May 2026 – Jan 2027',
+      savedAt: new Date().toISOString().substring(0, 10),
+      doc: {
+        v: 1, start: '2026-05', years: 1,
+        onething: g('plan-onething'), theme: g('plan-theme'),
+        parking: g('plan-parking'), indicators: g('plan-indicators'), personal: g('plan-personal'),
+        sec: {
+          y1: { title: '9-Month Plan · May 2026 – Jan 2027', text: '' },
+          y1q1: { title: 'Now (May–Jul) — 90-day sprint', text: g('plan-now') },
+          y1q2: { title: 'Next (Aug–Oct) — Fall launch season', text: g('plan-next') },
+          y1q3: { title: 'Later (Nov–Jan) — Vision & budget season', text: g('plan-later') }
+        },
+        archive: []
+      }
+    });
+  }
+  return fc;
+}
+
+function saveFuturecast(){
+  debounceSave('futurecast', function(){ sbSet('futurecast', fcData); });
+}
+
+function fcEl(tag, props, kids){
+  var el = document.createElement(tag);
+  Object.keys(props || {}).forEach(function(k){
+    if(k === 'className') el.className = props[k];
+    else if(k === 'text') el.textContent = props[k];
+    else el.setAttribute(k, props[k]);
+  });
+  (kids || []).forEach(function(c){ if(c) el.appendChild(c); });
+  return el;
+}
+
+/* A section: an editable title (blank shows the default label) and its notes. */
+function fcSection(id, titleClass, rows, placeholder){
+  var s = fcSec(fcData, id);
+  var ti = fcEl('input', { type:'text', className: titleClass, 'data-fc-title': id, 'aria-label': 'Title for ' + fcTitle(fcData, id) });
+  ti.value = s.title;
+  ti.placeholder = fcTitle({ start: fcData.start, sec: {} }, id);
+  var ta = fcEl('textarea', { rows: String(rows), 'data-fc-text': id, 'aria-label': 'Notes for ' + fcTitle(fcData, id) });
+  ta.value = s.text;
+  ta.placeholder = placeholder;
+  return [ti, ta];
+}
+
+function renderFuturecast(){
+  if(!fcData) fcData = normalizeFuturecast(null);
+  var st = fcStart(fcData);
+
+  var ms = document.getElementById('fc-start-month');
+  var ys = document.getElementById('fc-start-year');
+  if(!ms || !ys) return;
+  if(!ms.options.length){
+    FC_MONTHS_LONG.forEach(function(n, i){ ms.appendChild(fcEl('option', { value: String(i), text: n })); });
+  }
+  ms.value = String(st.m);
+  var now = new Date().getFullYear();
+  var y0 = Math.min(now - 2, st.y), y1 = Math.max(now + 10, st.y);
+  ys.innerHTML = '';
+  for(var y = y0; y <= y1; y++){ ys.appendChild(fcEl('option', { value: String(y), text: String(y) })); }
+  ys.value = String(st.y);
+  document.getElementById('fc-years').value = String(fcData.years);
+
+  var end = fcAddMonths(st, fcData.years * 12 - 1);
+  document.getElementById('fc-range').textContent = 'Futurecast — ' + fcFmt(st) + ' to ' + fcFmt(end);
+
+  FC_TEXT_FIELDS.forEach(function(f){
+    var el = document.getElementById('fc-' + f);
+    if(el) el.value = fcData[f] || '';
+  });
+
+  var wrap = document.getElementById('fc-years-wrap');
+  wrap.innerHTML = '';
+  for(var k = 1; k <= fcData.years; k++){
+    var card = fcEl('div', { className: 'card' });
+    var yr = fcSection('y' + k, 'fc-title', k === 1 ? 3 : 5, 'What must be true by end of ' + fcYearEnd(fcData, k) + '...');
+    card.appendChild(yr[0]);
+    card.appendChild(fcEl('div', { className: 'field' }, [yr[1]]));
+    if(k === 1){
+      card.appendChild(fcEl('div', { className: 'fc-sub', text: 'By quarter' }));
+      var grid = fcEl('div', { className: 'two-col' });
+      for(var q = 1; q <= 4; q++){
+        var e = fcAddMonths(st, q * 3 - 1);
+        var qs = fcSection('y1q' + q, 'fc-qtitle', 5, 'What must be true by end of ' + FC_MONTHS_LONG[e.m] + '...');
+        grid.appendChild(fcEl('div', { className: 'field' }, qs));
+      }
+      card.appendChild(grid);
+    }
+    wrap.appendChild(card);
+  }
+
+  var hidden = [];
+  for(var h = fcData.years + 1; h <= FC_MAX_YEARS; h++){
+    var hs = fcData.sec['y' + h];
+    if(hs && (hs.text || hs.title)) hidden.push('Year ' + h);
+  }
+  var hn = document.getElementById('fc-hidden-note');
+  if(hidden.length){
+    hn.textContent = hidden.join(' and ') + (hidden.length > 1 ? ' have' : ' has') + ' notes past your horizon. They\'re kept and come back when you lengthen the horizon.';
+    hn.style.display = 'block';
+  } else {
+    hn.style.display = 'none';
+  }
+
+  renderFuturecastArchive();
+}
+
+function renderFuturecastArchive(){
+  var card = document.getElementById('fc-archive-card');
+  var list = document.getElementById('fc-archive');
+  if(!card || !list) return;
+  list.innerHTML = '';
+  card.style.display = fcData.archive.length ? 'block' : 'none';
+  fcData.archive.slice().reverse().forEach(function(a){
+    var i = fcData.archive.indexOf(a);
+    var b = fcEl('button', { className: 'btn btn-sm', type: 'button', 'data-fc-print': String(i), text: 'Print' });
+    list.appendChild(fcEl('div', { className: 'fc-arch' }, [
+      fcEl('span', { text: a.label || 'Plan' }),
+      a.savedAt ? fcEl('small', { text: 'saved ' + a.savedAt }) : null,
+      b
+    ]));
+  });
+}
+
+function fcRollForward(){
+  showModal('Roll forward a year?',
+    'A copy of this Futurecast goes to Past Plans. The start moves one year later, Year 2 notes become Year 1 (Year 3 becomes Year 2, and so on), and the quarters start blank. Your One Thing, theme, parking lot, indicators and personal focus stay.',
+    { okText: 'Roll forward' }, function(ok){
+      if(!ok) return;
+      var copy = JSON.parse(JSON.stringify(fcData));
+      copy.archive = [];
+      var st = fcStart(fcData);
+      fcData.archive.push({
+        label: 'Futurecast · ' + fcFmt(st) + ' – ' + fcFmt(fcAddMonths(st, fcData.years * 12 - 1)),
+        savedAt: new Date().toISOString().substring(0, 10),
+        doc: copy
+      });
+      var next = fcAddMonths(st, 12);
+      var sec = {};
+      for(var k = 2; k <= FC_MAX_YEARS; k++){
+        if(fcData.sec['y' + k]) sec['y' + (k - 1)] = fcData.sec['y' + k];
+      }
+      fcData.sec = sec;
+      fcData.start = next.y + '-' + (next.m < 9 ? '0' : '') + (next.m + 1);
+      renderFuturecast();
+      saveFuturecast();
+      setStatus('plan-status', 'Rolled forward. The old version is under Past Plans.', 'success');
+    });
+}
+
+function exportFuturecastPDF(doc){
+  doc = doc || fcData;
+  var st = fcStart(doc);
+  var txt = function(id){ var s = doc.sec && doc.sec[id]; return s ? (s.text || '') : ''; };
   var h = '';
-  h += '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>9-Month Plan</title><style>';
+  h += '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Futurecast</title><style>';
   h += '@page{margin:0;size:letter;} body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#1a1a1a;padding:0.7in 0.75in;font-size:12px;}';
   h += 'h1{font-size:20px;margin:0 0 4px;} .sub{font-size:11px;color:#888;margin-bottom:16px;}';
   h += 'h2{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#888;border-bottom:1px solid #ddd;padding-bottom:4px;margin:16px 0 6px;}';
+  h += 'h3{font-size:11px;margin:10px 0 4px;}';
   h += 'p{font-size:11px;line-height:1.65;white-space:pre-wrap;margin:0 0 6px;}';
-  h += '.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}';
+  h += '.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}';
   h += '</style></head><body>';
-  h += '<h1>9-Month Plan</h1><div class="sub">May 2026 – January 2027 · Church @ The Springs</div>';
-  h += '<h2>The One Thing</h2><p>' + esc(get('plan-onething')) + '</p>';
-  h += '<h2>Theme</h2><p>' + esc(get('plan-theme')) + '</p>';
-  h += '<div class="grid">';
-  h += '<div><h2>Now (May–Jul)</h2><p>' + esc(get('plan-now')) + '</p></div>';
-  h += '<div><h2>Next (Aug–Oct)</h2><p>' + esc(get('plan-next')) + '</p></div>';
-  h += '<div><h2>Later (Nov–Jan)</h2><p>' + esc(get('plan-later')) + '</p></div>';
-  h += '<div><h2>Parking Lot</h2><p>' + esc(get('plan-parking')) + '</p></div>';
-  h += '</div>';
-  h += '<h2>Leading Indicators</h2><p>' + esc(get('plan-indicators')) + '</p>';
-  h += '<h2>Personal Development Focus</h2><p>' + esc(get('plan-personal')) + '</p>';
+  h += '<h1>Futurecast</h1><div class="sub">' + esc(fcFmt(st) + ' – ' + fcFmt(fcAddMonths(st, doc.years * 12 - 1))) + ' · Church @ The Springs</div>';
+  if(doc.onething) h += '<h2>The One Thing</h2><p>' + esc(doc.onething) + '</p>';
+  if(doc.theme) h += '<h2>Theme</h2><p>' + esc(doc.theme) + '</p>';
+  for(var k = 1; k <= doc.years; k++){
+    h += '<h2>' + esc(fcTitle(doc, 'y' + k)) + '</h2>';
+    if(txt('y' + k)) h += '<p>' + esc(txt('y' + k)) + '</p>';
+    if(k === 1){
+      var cells = '';
+      for(var q = 1; q <= 4; q++){
+        var id = 'y1q' + q;
+        if(txt(id) || (doc.sec[id] && doc.sec[id].title)) cells += '<div><h3>' + esc(fcTitle(doc, id)) + '</h3><p>' + esc(txt(id)) + '</p></div>';
+      }
+      if(cells) h += '<div class="grid">' + cells + '</div>';
+    }
+  }
+  if(doc.parking) h += '<h2>Parking Lot</h2><p>' + esc(doc.parking) + '</p>';
+  if(doc.indicators) h += '<h2>Leading Indicators</h2><p>' + esc(doc.indicators) + '</p>';
+  if(doc.personal) h += '<h2>Personal Development Focus</h2><p>' + esc(doc.personal) + '</p>';
   h += '<script>window.onload=function(){window.print();};<\/script></body></html>';
   var w = window.open('', '_blank');
   if(!w){ setStatus('plan-status', 'Popup blocked — allow popups for this site.', 'error'); return; }
   w.document.write(h);
   w.document.close();
 }
- 
+
+function wireFuturecast(){
+  var tab = document.getElementById('tab-plan');
+  if(!tab) return;
+  tab.addEventListener('input', function(e){
+    var t = e.target;
+    if(!fcData || !t) return;
+    var id = t.getAttribute('data-fc-title');
+    if(id){ fcSec(fcData, id).title = t.value; saveFuturecast(); return; }
+    id = t.getAttribute('data-fc-text');
+    if(id){ fcSec(fcData, id).text = t.value; saveFuturecast(); return; }
+    if(t.id && t.id.indexOf('fc-') === 0){
+      var f = t.id.substring(3);
+      if(FC_TEXT_FIELDS.indexOf(f) >= 0){ fcData[f] = t.value; saveFuturecast(); }
+    }
+  });
+  var onStart = function(){
+    var m = parseInt(document.getElementById('fc-start-month').value, 10);
+    var y = parseInt(document.getElementById('fc-start-year').value, 10);
+    if(isNaN(m) || isNaN(y)) return;
+    fcData.start = y + '-' + (m < 9 ? '0' : '') + (m + 1);
+    renderFuturecast();
+    saveFuturecast();
+  };
+  on('fc-start-month', 'change', onStart);
+  on('fc-start-year', 'change', onStart);
+  on('fc-years', 'change', function(){
+    fcData.years = Math.min(FC_MAX_YEARS, Math.max(1, parseInt(document.getElementById('fc-years').value, 10) || 1));
+    renderFuturecast();
+    saveFuturecast();
+  });
+  on('fc-roll', 'click', fcRollForward);
+  on('btn-export-plan', 'click', function(){ exportFuturecastPDF(fcData); });
+  on('fc-archive', 'click', function(e){
+    var t = e.target;
+    var i = t && t.getAttribute ? t.getAttribute('data-fc-print') : null;
+    if(i === null || i === undefined) return;
+    var a = fcData.archive[parseInt(i, 10)];
+    if(a) exportFuturecastPDF(normalizeFuturecast(a.doc));
+  });
+}
 
 /* ============ BIBLE READING PLAN (key: bible_plan) ============ */
 /* Each day: one OT chapter (Genesis to Malachi, minus Psalms and Proverbs, read once),
@@ -2610,8 +2915,7 @@ function wireButtons(){
  
   on('btn-fetch-otter-meetings', 'click', fetchOtterMeetings);
  
-  PLAN_FIELDS.forEach(function(id){ on(id, 'input', savePlan); });
-  on('btn-export-plan', 'click', exportPlanPDF);
+  wireFuturecast();
  
   wireDrHeaderFields();
   wireBiblePlan();
@@ -2688,9 +2992,13 @@ function loadAll(){
   }).then(function(val){
     if(val && typeof val === 'object' && !Array.isArray(val)) idealWeekData = val;
     renderIdealWeek();
-    return sbGet('plan');
+    return sbGet('futurecast');
   }).then(function(val){
-    if(val && typeof val === 'object') loadPlanIntoUI(val);
+    if(val && typeof val === 'object'){ fcData = normalizeFuturecast(val); return null; }
+    /* No Futurecast saved yet: start one from the old 9-month plan, which is left as it is. */
+    return sbGet('plan').then(function(old){ fcData = futurecastFromOldPlan(old); });
+  }).then(function(){
+    renderFuturecast();
     return sbGet('bible_plan');
   }).then(function(val){
     brData = normalizeBiblePlan(val);
@@ -2704,6 +3012,7 @@ function loadAll(){
     try { renderRituals(); } catch(e){}
     try { renderIdealWeek(); } catch(e){}
     try { renderBiblePlan(); } catch(e){}
+    try { renderFuturecast(); } catch(e){}
   });
 }
  
@@ -2722,6 +3031,7 @@ document.addEventListener('DOMContentLoaded', function(){
   try { renderRituals(); } catch(e){ console.error('rituals', e); }
   try { renderIdealWeek(); } catch(e){ console.error('ideal week', e); }
   try { renderBiblePlan(); } catch(e){ console.error('bible plan', e); }
+  try { renderFuturecast(); } catch(e){ console.error('futurecast', e); }
   try { renderDrChips(); } catch(e){ console.error('dr chips', e); }
   try {
     var af = document.getElementById('auth-form');
