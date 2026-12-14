@@ -678,7 +678,7 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 <div class="modal-bg" id="auth-bg">
   <form class="modal" id="auth-form" autocomplete="on">
     <h3>Sign in to your toolkit</h3>
-    <p id="auth-msg">Your agendas, 1:1 prep and plan load after you sign in.</p>
+    <p id="auth-msg">Your agendas, 1:1 prep, plans and Bible reading load after you sign in.</p>
     <div class="auth-field"><input type="email" id="auth-email" placeholder="Email" autocomplete="username" required></div>
     <div class="auth-field"><input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required></div>
     <div class="auth-err" id="auth-err"></div>
@@ -811,7 +811,7 @@ function handleSignedOut(msg){
 function showSignIn(msg){
   var bg = document.getElementById('auth-bg');
   if(!bg) return;
-  document.getElementById('auth-msg').textContent = msg || 'Your agendas, 1:1 prep and plan load after you sign in.';
+  document.getElementById('auth-msg').textContent = msg || 'Your agendas, 1:1 prep, plans and Bible reading load after you sign in.';
   document.getElementById('auth-err').textContent = '';
   var so = document.getElementById('btn-signout');
   if(so) so.style.display = 'none';
