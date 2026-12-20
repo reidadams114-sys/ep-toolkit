@@ -234,6 +234,50 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
 #tab-agenda .list-row input:focus{background:#f5f9fd;}
 #tab-agenda .sec-chooser{border-color:#a8cbe8;background:#f2f7fc;}
  
+/* Monthly Financials */
+.mf-details summary{cursor:pointer;font-size:13px;color:#555;font-weight:500;padding:4px 0;}
+.mf-steps{margin:8px 0 4px 20px;font-size:13px;line-height:1.6;color:#333;}
+.mf-steps li{margin-bottom:4px;}
+.mf-slot{display:flex;align-items:center;gap:10px;padding:10px 12px;border:.5px solid #e0ddd6;border-radius:10px;margin-bottom:8px;background:#fafaf8;}
+.mf-slot.ok{background:#eaf3de;border-color:#b9d79a;}
+.mf-slot.warn{background:#fdf3e3;border-color:#efc98a;}
+.mf-slot-main{flex:1;font-size:13px;min-width:0;}
+.mf-slot-main small{display:block;font-size:12px;color:#777;margin-top:2px;word-break:break-word;}
+.mf-opt{font-size:11px;color:#999;font-weight:400;}
+.mf-filebtn{cursor:pointer;}
+.mf-drop{border:1.5px dashed #ccc;border-radius:10px;padding:22px;text-align:center;font-size:13px;color:#777;margin-bottom:10px;background:#fff;}
+.mf-drop.over{border-color:#1a1a1a;background:#f5f4f0;}
+.mf-link{display:inline;color:#1a1a1a;text-decoration:underline;cursor:pointer;font-size:13px;font-weight:400;margin:0;}
+.mf-warn{font-size:13px;padding:8px 12px;border-radius:8px;margin-top:6px;background:#fdf3e3;color:#7a4b00;}
+.mf-warn.err{background:#fcebeb;color:#791F1F;}
+.mf-hint{font-size:12px;color:#888;margin:6px 0;}
+.mf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+@media(max-width:640px){.mf-grid{grid-template-columns:1fr 1fr;}}
+.mf-grid .field{margin-bottom:0;}
+.mf-sub{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#888;margin:14px 0 8px;}
+.mf-reimb{display:grid;grid-template-columns:2fr 1fr 1.4fr auto auto;gap:8px;align-items:center;margin-bottom:6px;}
+.mf-reimb label{margin:0;display:flex;align-items:center;gap:4px;font-size:12px;}
+.mf-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:6px 10px;border-radius:8px;margin-bottom:4px;background:#f5f4f0;}
+.mf-check b{flex:none;width:44px;font-size:11px;padding-top:1px;}
+.mf-check.ok b{color:#3B6D11;}.mf-check.diff{background:#fcebeb;}.mf-check.diff b{color:#A32D2D;}
+.mf-check.pend b{color:#9a6400;}.mf-check.info b{color:#555;}
+.mf-sum{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;font-variant-numeric:tabular-nums;}
+.mf-sum td,.mf-sum th{padding:6px 8px;border-bottom:.5px solid #eee;text-align:right;}
+.mf-sum td:first-child,.mf-sum th:first-child{text-align:left;}
+.mf-sum th{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.mf-after{display:none;}
+.mf-after.show{display:block;}
+.mf-nar{border:.5px solid #e0ddd6;border-radius:10px;padding:10px 12px;margin-bottom:10px;}
+.mf-nar input[type=text]{font-weight:600;margin-bottom:6px;}
+.mf-nar .mf-edited{font-size:11px;color:#9a6400;}
+.mf-hintbox{font-size:13px;background:#fdf3e3;color:#7a4b00;border-radius:8px;padding:8px 12px;margin-bottom:6px;}
+.mf-rrow{display:grid;grid-template-columns:auto 3fr 1.2fr 2fr;gap:8px;align-items:start;padding:8px 0;border-bottom:.5px solid #f0ede8;}
+.mf-rrow textarea{font-size:13px;padding:6px 8px;}
+.mf-rrow input[type=checkbox]{margin-top:10px;width:18px;height:18px;}
+.mf-rhead{display:grid;grid-template-columns:auto 3fr 1.2fr 2fr;gap:8px;font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-left:26px;}
+@media(max-width:640px){.mf-rrow,.mf-rhead{grid-template-columns:auto 1fr;}.mf-rhead span:nth-child(n+3){display:none;}}
+.mf-btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.mf-mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;}
 @media print {
   @page { margin: 0.6in; size: letter; }
   body { background:#fff !important; }
@@ -254,6 +298,7 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
   <button class="tab-btn" id="tbtn-dashboard">Dashboard</button>
   <button class="tab-btn" id="tbtn-plan">Futurecast</button>
   <button class="tab-btn" id="tbtn-bible">Bible Reading</button>
+  <button class="tab-btn" id="tbtn-finance">Monthly Financials</button>
 </div>
 <div class="sync-bar">
   <div class="sync-dot" id="sync-dot"></div>
@@ -707,6 +752,95 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
 
 </div>
 
+<!-- MONTHLY FINANCIALS -->
+<div id="tab-finance" class="panel">
+
+  <div class="card">
+    <span class="slabel">Monthly Financials</span>
+    <details class="mf-details">
+      <summary>Instructions</summary>
+      <ol class="mf-steps">
+        <li>Once a year (or when revised), load the Sage budget export and the prior-year Dimension report under Annual files.</li>
+        <li>Each month, drop in the Dimension report (01/01 to month end), the General Ledger CSV (Jan 1 to month end, all accounts, with vendor name, all journals), Cash by Fund, the CCB Pledge and Giving Summary, the Print Plant tracker and the Middleton Summary. AP aging and the Bill.com export are optional.</li>
+        <li>Review the inputs. Update the SOFR rate, and any release, reimbursement or loan changes.</li>
+        <li>Click <b>Generate</b>. Every check should be OK. Resolve any DIFF before using the report.</li>
+        <li>Review the narrative bullets and the close review, then download the board deck and the close review.</li>
+        <li>Save the month record. Next month depends on it.</li>
+        <li>Monthly files are read on this device only and are not kept. For report or rule changes, work with Claude in the Springs project; it will send updated settings or code.</li>
+      </ol>
+    </details>
+    <div class="sbar" id="mf-load-status"></div>
+  </div>
+
+  <div class="card">
+    <span class="slabel">Setup and annual files</span>
+    <div class="mf-slot" id="mf-slot-budget"><div class="mf-slot-main"><b>Sage budget export</b><small id="mf-budget-info">Not loaded</small></div>
+      <label class="btn btn-sm mf-filebtn">Replace<input type="file" id="mf-file-budget" accept=".xls,.xlsx" hidden></label></div>
+    <div class="mf-slot" id="mf-slot-prioryear"><div class="mf-slot-main"><b>Prior-year Dimension report</b> <span class="mf-opt">optional</span><small id="mf-prioryear-info">Not loaded</small></div>
+      <label class="btn btn-sm mf-filebtn">Replace<input type="file" id="mf-file-prioryear" accept=".xls,.xlsx" hidden></label></div>
+    <div class="mf-slot" id="mf-slot-setup"><div class="mf-slot-main"><b>Account names and month records</b><small id="mf-setup-info">Not loaded</small></div>
+      <label class="btn btn-sm mf-filebtn">Load setup file<input type="file" id="mf-file-setup" accept=".json,application/json" hidden></label></div>
+    <div class="sbar" id="mf-annual-status"></div>
+  </div>
+
+  <div class="card">
+    <span class="slabel">Monthly files</span>
+    <div class="mf-drop" id="mf-drop" tabindex="0">Drop this month&rsquo;s files here, or <label class="mf-link">choose files<input type="file" id="mf-file-monthly" multiple accept=".xls,.xlsx,.csv" hidden></label></div>
+    <div id="mf-monthly-slots"></div>
+    <div id="mf-monthly-warn"></div>
+    <div style="margin-top:10px;"><button class="btn btn-sm" type="button" id="mf-btn-reset">Clear monthly files</button></div>
+  </div>
+
+  <div class="card">
+    <span class="slabel">Inputs (not from the books)</span>
+    <div id="mf-inputs"></div>
+  </div>
+
+  <div class="card">
+    <span class="slabel">Generate</span>
+    <button class="btn btn-dark" type="button" id="mf-btn-generate">Generate</button>
+    <span class="mf-hint" id="mf-generate-hint"></span>
+    <div class="sbar" id="mf-gen-status"></div>
+    <div id="mf-checks"></div>
+    <div id="mf-summary"></div>
+  </div>
+
+  <div class="card mf-after" id="mf-narrative-card">
+    <span class="slabel">Narrative review</span>
+    <div id="mf-hints"></div>
+    <div id="mf-narrative"></div>
+    <button class="btn btn-sm" type="button" id="mf-btn-nar-reset">Reset bullets to the defaults</button>
+  </div>
+
+  <div class="card mf-after" id="mf-review-card">
+    <span class="slabel">Close review</span>
+    <div id="mf-review"></div>
+    <button class="btn btn-sm" type="button" id="mf-btn-rev-reset">Reset close review to the defaults</button>
+  </div>
+
+  <div class="card mf-after" id="mf-download-card">
+    <span class="slabel">Download</span>
+    <div class="mf-btnrow">
+      <button class="btn btn-dark" type="button" id="mf-btn-deck">Download board deck (.pptx)</button>
+      <button class="btn" type="button" id="mf-btn-review">Download close review (.docx)</button>
+      <button class="btn btn-green" type="button" id="mf-btn-save-month">Save month record</button>
+    </div>
+    <div class="sbar" id="mf-dl-status"></div>
+  </div>
+
+  <div class="card">
+    <details class="mf-details" id="mf-settings-details">
+      <summary>Settings (advanced)</summary>
+      <p class="mf-hint">The rule settings as JSON. Change these only with updated settings from Claude in the Springs project.</p>
+      <textarea id="mf-settings-json" rows="14" spellcheck="false" class="mf-mono"></textarea>
+      <div class="mf-btnrow"><button class="btn btn-sm btn-dark" type="button" id="mf-btn-settings-save">Save settings</button>
+        <button class="btn btn-sm" type="button" id="mf-btn-settings-reset">Reset to defaults</button></div>
+      <div class="sbar" id="mf-settings-status"></div>
+      <p class="mf-hint" id="mf-months-saved"></p>
+    </details>
+  </div>
+</div>
+
 <!-- MODAL -->
 <div class="modal-bg" id="auth-bg">
   <form class="modal" id="auth-form" autocomplete="on">
@@ -997,6 +1131,7 @@ function showTab(name){
   if(p) p.classList.add('active');
   var b = document.getElementById('tbtn-' + name);
   if(b) b.classList.add('active');
+  if(name === 'finance'){ try { mfOnShow(); } catch(e){ console.error('monthly financials', e); } }
 }
  
 function setStatus(id, msg, cls){
@@ -2838,6 +2973,1780 @@ function wireBiblePlan(){
 }
 
 /* ============ WIRING + INIT ============ */
+/* MF-ENGINE-START */
+/* ============ MONTHLY FINANCIALS: calculation engine (no DOM) ============
+   A line-by-line port of the Python reference (dimension_build.py, build_report.derive/default_narrative,
+   construction_calc.py, finance_review.py). Figures must match the reference to the dollar. */
+var MF = (function(){
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var NAVY = '#1F3A5F', TEAL = '#00808A', RED = '#B8322A', GREEN = '#2A7A47', GREY = '#5A626B', INK = '#1F2933', NOTE = '#00727B';
+
+  var DEFAULT_SETTINGS = {
+    version: 1,
+    accounts: { giving: 40000, personnel: [51000, 52000], allocation: 79900, release: 49999, transfer: 79005, expense_min: 50000, cip: 15900 },
+    locations: {
+      groups: { 'Ocala': ['Ocala'], 'Middleton': ['Middleton'], 'Lady Lake': ['Lady Lake'], 'Central Support': ['Central Support', 'Church at The Springs', 'Southwest'] },
+      campuses: ['Ocala', 'Middleton', 'Lady Lake'],
+      preschool: 'Preschool at the Springs',
+      gl_codes: { C100: 'Ocala', C200: 'Lady Lake', C400: 'Middleton', A100: 'Central Support', E100: 'Church at The Springs', C300: 'Southwest', S100: 'Preschool at the Springs', C500: 'Other' },
+      giving_check_codes: { C100: 'Ocala', C400: 'Middleton', C200: 'Lady Lake' },
+      middleton_code: 'C400'
+    },
+    ccb: { print_plant: 'Bold/ Dream Again', middleton: 'Bold (Uncharted)', dream_again: 'Dream Again Ocala', closed: 'Uncharted/Middleton' },
+    pledge_rate: 0.95,
+    review: {
+      campus_codes: { C100: 'Ocala', C200: 'Lady Lake', C400: 'Middleton', A100: 'Central Support', E100: 'Central Support', C300: 'Central Support', S100: 'Preschool at the Springs' },
+      non_campus_locations: ['E100'],
+      non_campus_min: 1000,
+      unbudgeted_min: 5000,
+      reclass_pattern: 'reclass|should be|correct|move[sd]? to',
+      housing_words: ['clergy housing', 'housing allowance'],
+      preselect_min: 10000
+    },
+    gl_missing_journals: [79900, 49999, 79005]
+  };
+
+  /* ---------------- small helpers (mirror build_report.py) ---------------- */
+  function s(v){
+    if(v === null || v === undefined) return '';
+    if(v instanceof Date) return fmtDate(v);
+    return String(v).trim();
+  }
+  function num(v){ return (typeof v === 'number' && isFinite(v)) ? v : 0; }
+  function rnd(v){
+    if(v === null || v === undefined) return 0;
+    var n = Math.floor(Math.abs(v) + 0.5);
+    return (v < 0 && n) ? -n : n;
+  }
+  function commas(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function money(v, plus){
+    if(v === null || v === undefined) return 'Pending';
+    var n = rnd(v);
+    return (n < 0 ? '\u2013' : (plus && n > 0 ? '+' : '')) + '$' + commas(Math.abs(n));
+  }
+  function absmoney(v){ return '$' + commas(Math.abs(rnd(v))); }
+  function round2(x){
+    /* Python round(x, 2): half-even on exact ties, otherwise nearest */
+    var t = x * 100, f = Math.floor(t), d = t - f;
+    if(d === 0.5 && Number.isFinite(t)){ return (f % 2 === 0 ? f : f + 1) / 100; }
+    return Number(x.toFixed(2));
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtDate(d){ return pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) + '/' + d.getFullYear(); }
+  function R(o){ var r = {}; for(var k in o){ r[k] = rnd(o[k]); } return r; }
+  function sub(a, b){ var r = {}; for(var k in a){ r[k] = a[k] - b[k]; } return r; }
+  function add(){
+    var xs = Array.prototype.slice.call(arguments), r = {};
+    for(var k in xs[0]){ var t = 0; for(var i = 0; i < xs.length; i++){ t += xs[i][k]; } r[k] = t; }
+    return r;
+  }
+  function stop(msg){ var e = new Error(msg); e.mfStop = true; throw e; }
+  function deepMerge(base, over){
+    if(!over || typeof over !== 'object' || Array.isArray(over)) return over === undefined ? base : over;
+    var out = {};
+    for(var k in base){ out[k] = base[k]; }
+    for(var j in over){
+      out[j] = (base && base[j] && typeof base[j] === 'object' && !Array.isArray(base[j])) ? deepMerge(base[j], over[j]) : over[j];
+    }
+    return out;
+  }
+  function settingsWith(over){ return deepMerge(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), over || {}); }
+  function startsWith(str, p){ return str.slice(0, p.length) === p; }
+  function inList(x, arr){ return arr.indexOf(x) >= 0; }
+
+  /* ---------------- spreadsheet reading (SheetJS) ---------------- */
+  function activeSheet(wb){
+    var idx = 0;
+    try { if(wb.Workbook && wb.Workbook.WBView && wb.Workbook.WBView[0] && wb.Workbook.WBView[0].activeTab){ idx = wb.Workbook.WBView[0].activeTab; } } catch(e){}
+    return wb.Sheets[wb.SheetNames[idx] || wb.SheetNames[0]];
+  }
+  /* Rows as arrays, row 0 = sheet row 1, column 0 = column A, blank rows kept */
+  function sheetRows(ws){
+    if(!ws || !ws['!ref']) return [];
+    var rg = XLSX.utils.decode_range(ws['!ref']);
+    var full = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: rg.e });
+    return XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null, blankrows: true, range: full });
+  }
+  function readBook(data){ return XLSX.read(data, { type: 'array', cellDates: true }); }
+  function cell(rows, r, c){ var row = rows[r]; return row ? (row[c] === undefined ? null : row[c]) : null; }
+
+  /* ---------------- CSV + General Ledger (glcsv.py) ---------------- */
+  function parseCSV(text){
+    if(text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    /* Same rules as Python's csv module: a quote only opens a quoted field at the start of the field */
+    var rows = [], row = [], field = '', i = 0, n = text.length, q = false, atStart = true;
+    while(i < n){
+      var ch = text[i];
+      if(q){
+        if(ch === '"'){
+          if(text[i + 1] === '"'){ field += '"'; i += 2; continue; }
+          q = false; i++; continue;
+        }
+        field += ch; i++; continue;
+      }
+      if(ch === '"' && atStart){ q = true; atStart = false; i++; continue; }
+      if(ch === ','){ row.push(field); field = ''; atStart = true; i++; continue; }
+      if(ch === '\r'){ if(text[i + 1] === '\n') i++; row.push(field); rows.push(row); row = []; field = ''; atStart = true; i++; continue; }
+      if(ch === '\n'){ row.push(field); rows.push(row); row = []; field = ''; atStart = true; i++; continue; }
+      field += ch; atStart = false; i++;
+    }
+    if(field !== '' || row.length){ row.push(field); rows.push(row); }
+    return rows;
+  }
+  function parseGL(text){
+    var rows = parseCSV(text);
+    var head = rows.shift() || [];
+    var f = function(x){ return (x && x.trim()) ? parseFloat(x.replace(/,/g, '')) : 0.0; };
+    var acct = null, recs = [], heads = {}, order = [];
+    for(var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      while(r.length < 15){ r.push(''); }
+      var a0 = r[0], m = /^(\d{5}) - (.*?) \(Balance forward/.exec(a0);
+      if(m){ acct = parseInt(m[1], 10); heads[acct] = { name: m[2].trim(), open: f(r[14]) }; order.push(acct); continue; }
+      m = /^Totals for (\d{5})/.exec(a0);
+      if(m){ var h = heads[parseInt(m[1], 10)]; h.dr = f(r[12]); h.cr = f(r[13]); h.close = f(r[14]); acct = null; continue; }
+      if(acct && /^\d\d\/\d\d\/\d{4}$/.test(a0)){
+        var mo = parseInt(a0.slice(0, 2), 10), dy = parseInt(a0.slice(3, 5), 10), yr = parseInt(a0.slice(6, 10), 10);
+        recs.push({ acct: acct, y: yr, m: mo, d: dy, date: yr + '-' + pad2(mo) + '-' + pad2(dy),
+          doc: r[2], memo: r[3], min: r[4], loc: r[5], fundname: r[6], fund: r[7], locname: r[8], minname: r[9], vendor: r[10], jnl: r[11],
+          dr: f(r[12]), cr: f(r[13]) });
+      }
+    }
+    var act = {};
+    for(var j = 0; j < recs.length; j++){ var x = recs[j]; act[x.acct] = (act[x.acct] || 0.0) + x.dr - x.cr; }
+    for(var k = 0; k < order.length; k++){ var hh = heads[order[k]]; if(hh.close === undefined){ hh.close = hh.open + (act[order[k]] || 0.0); } }
+    var maxDate = '', ym = null;
+    for(var t = 0; t < recs.length; t++){ if(recs[t].date > maxDate){ maxDate = recs[t].date; } }
+    if(maxDate){ ym = maxDate.slice(0, 7); }
+    return { recs: recs, heads: heads, order: order, header: head, maxDate: maxDate, ym: ym };
+  }
+
+  /* ---------------- file recognition (BUILD_SPEC section 3) ---------------- */
+  function fileDateFromName(name){
+    var m = /(\d{1,2})-(\d{1,2})-(\d{4}|\d{2})(?!\d)/.exec(name || '');
+    if(!m) return null;
+    var mo = parseInt(m[1], 10), dy = parseInt(m[2], 10), yr = parseInt(m[3], 10);
+    if(yr < 100) yr += 2000;
+    if(mo < 1 || mo > 12) return null;
+    return { y: yr, m: mo, d: dy, label: MONTHS[mo - 1].slice(0, 3) + ' ' + dy + ', ' + yr };
+  }
+  function parseUS(v){
+    if(v instanceof Date) return { y: v.getFullYear(), m: v.getMonth() + 1, d: v.getDate() };
+    var m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s(v));
+    return m ? { y: parseInt(m[3], 10), m: parseInt(m[1], 10), d: parseInt(m[2], 10) } : null;
+  }
+  function parseLong(v){
+    var m = /([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/.exec(s(v));
+    if(!m) return null;
+    for(var i = 0; i < 12; i++){ if(MONTHS[i].toLowerCase().indexOf(m[1].toLowerCase().slice(0, 3)) === 0) return { y: parseInt(m[3], 10), m: i + 1, d: parseInt(m[2], 10) }; }
+    return null;
+  }
+  function ymOf(d){ return d ? d.y + '-' + pad2(d.m) : null; }
+  /* Returns {kind, period, note} for a workbook's active-sheet rows */
+  function classifyRows(rows, fileName){
+    var a1 = s(cell(rows, 0, 0)), a2 = s(cell(rows, 1, 0)), b1 = s(cell(rows, 0, 1)), b2 = s(cell(rows, 1, 1)), a3 = s(cell(rows, 2, 0));
+    if(a2 === 'Report Name:' && b2 === 'Dimension balances report'){
+      var st = parseUS(cell(rows, 2, 1)), en = parseUS(cell(rows, 3, 1));
+      return { kind: 'dimension', start: st, end: en, period: ymOf(en) };
+    }
+    if(a2 === 'CBF' && startsWith(a3, 'As of')){ var d = parseUS(cell(rows, 2, 0)) || parseLong(a3) || parseUS(cell(rows, 3, 1)); return { kind: 'cbf', asof: d, period: ymOf(d) }; }
+    if(b1.toUpperCase().indexOf('PRINT PLANT') >= 0){ var fd = fileDateFromName(fileName); return { kind: 'toc', asof: fd }; }
+    if(b1.toUpperCase().indexOf('MIDDLETON') >= 0){ var md = fileDateFromName(fileName); return { kind: 'middleton', asof: md }; }
+    if(a1 === 'Company name:' && s(cell(rows, 1, 1)) === 'Account' && s(cell(rows, 1, 0)) === 'Budget'){
+      var mh = s(cell(rows, 1, 6)), ym = /(\d{4})/.exec(mh);
+      return { kind: 'budget', year: ym ? parseInt(ym[1], 10) : null };
+    }
+    for(var r = 0; r < Math.min(rows.length, 15); r++){
+      var row = rows[r] || [];
+      for(var c = 0; c < row.length; c++){ if(s(row[c]) === 'Pledge and Giving Summary'){ return { kind: 'ccb' }; } }
+    }
+    return { kind: 'unknown' };
+  }
+  function classifyCSVHeader(firstLine){
+    var h = firstLine.replace(/^\uFEFF/, '');
+    if(startsWith(h, 'Posted dt.,Doc dt.,Doc,Memo/Description')) return 'gl';
+    if(startsWith(h, 'Confirmation no.,Invoice no.,Process date')) return 'billcom';
+    return 'unknown';
+  }
+
+  /* ---------------- source parsers ---------------- */
+  function parseDimension(rows, names, lenient){
+    var hdr = {};
+    for(var i = 0; i < 4; i++){ hdr[s(cell(rows, i, 0))] = cell(rows, i, 1); }
+    var start = s(hdr['Start Date:']);
+    if(!startsWith(start, '01/01')){ stop('The Dimension report must start 01/01 (it starts ' + (start || 'blank') + ').'); }
+    var end = parseUS(hdr['End Date:']);
+    if(!end){ stop('The Dimension report has no End Date in B4.'); }
+    var out = [];
+    for(var r = 5; r < rows.length; r++){
+      var row = rows[r] || [];
+      if(!row[4]) continue;
+      var nm = s(row[4]);
+      var a = Object.prototype.hasOwnProperty.call(names, nm) ? names[nm] : null;
+      out.push({ fund: s(row[0]), loc: s(row[1]), name: nm, acct: a, per: num(row[6]), close: num(row[7]) });
+    }
+    var unm = [];
+    for(var k = 0; k < out.length; k++){
+      var x = out[k];
+      if(x.acct === null && Math.abs(x.per) > 0 && !/^(Cash|Petty|Bill\.com|Investments|Accum|Due to)/.test(x.name)){ if(unm.indexOf(x.name) < 0) unm.push(x.name); }
+    }
+    if(unm.length && !lenient){ stop('Unmapped income/expense accounts in the Dimension report: ' + unm.join(', ') + '. Add them to the account names in setup.'); }
+    return { end: end, start: start, rows: out };
+  }
+  /* Sage budget export: one row per account x location x ministry -> account x location x 12 months.
+     Insertion order is kept so sums run in the same order as the reference. */
+  function parseBudget(rows){
+    var keys = [], map = {};
+    for(var r = 2; r < rows.length; r++){
+      var row = rows[r] || [];
+      if(typeof row[1] !== 'number') continue;
+      var a = Math.trunc(row[1]), l = s(row[3]), k = a + '|' + l;
+      if(!map[k]){ map[k] = [a, l, [0,0,0,0,0,0,0,0,0,0,0,0]]; keys.push(k); }
+      for(var m = 0; m < 12; m++){ map[k][2][m] += num(row[6 + m]); }
+    }
+    var mh = s(cell(rows, 1, 6)), ym = /(\d{4})/.exec(mh);
+    return { year: ym ? parseInt(ym[1], 10) : null, lines: keys.map(function(k){ return map[k]; }) };
+  }
+  /* Prior-year Dimension report: stored as fund x location x account totals only */
+  function parseDimensionTotals(rows, names){
+    var d = parseDimension(rows, names, true);
+    var keys = [], map = {};
+    d.rows.forEach(function(x){
+      var k = x.fund + '|' + x.loc + '|' + x.name;
+      if(!map[k]){ map[k] = [x.fund, x.loc, x.name, x.acct, 0, 0]; keys.push(k); }
+      map[k][4] += x.per; map[k][5] += x.close;
+    });
+    return { year: d.end.y, end: d.end, totals: keys.map(function(k){ return map[k]; }) };
+  }
+  /* Ordered dict semantics: later duplicates overwrite the value but keep the first position */
+  function ODict(){ this.k = []; this.v = {}; }
+  ODict.prototype.set = function(k, v){ if(!Object.prototype.hasOwnProperty.call(this.v, k)) this.k.push(k); this.v[k] = v; };
+  ODict.prototype.get = function(k){ return this.v[k]; };
+  ODict.prototype.has = function(k){ return Object.prototype.hasOwnProperty.call(this.v, k); };
+  ODict.prototype.items = function(){ var self = this; return this.k.map(function(k){ return [k, self.v[k]]; }); };
+  function parseCBF(rows){
+    var d = new ODict();
+    for(var r = 8; r < rows.length; r++){ var lab = s(cell(rows, r, 0)); if(lab){ d.set(lab, num(cell(rows, r, 1))); } }
+    return d;
+  }
+  function parseCCB(rows){
+    var hdr = null, out = new ODict();
+    for(var r = 0; r < rows.length; r++){
+      var row = rows[r] || [];
+      if(s(row[0]) === 'COA Category'){ hdr = row.map(function(h){ return s(h).split(/\r\n|\n|\r/)[0]; }); continue; }
+      if(hdr && s(row[0])){
+        var rec = {}, n = Math.min(hdr.length, row.length);
+        for(var c = 0; c < n; c++){ rec[hdr[c]] = row[c]; }
+        var oi = hdr.indexOf('Outstanding');
+        out.set(s(row[0]), { pledged: num(rec['Total Pledged']), outstanding: num(oi >= 0 ? row[oi] : 0) });
+      }
+    }
+    if(!hdr){ stop('The CCB Pledge and Giving Summary has no "COA Category" header row.'); }
+    return out;
+  }
+  function parseTOC(rows){
+    for(var r = 0; r < rows.length; r++){
+      var row = rows[r] || [], lab = '';
+      for(var c = 0; c < row.length; c++){ if(typeof row[c] === 'string'){ lab = s(row[c]); break; } }
+      if(startsWith(lab, 'TOTAL PHASE 1 & 2')){
+        var nums = row.filter(function(v){ return typeof v === 'number'; });
+        return { budget: nums[0], spent: nums[1], remaining: nums[2] };
+      }
+    }
+    stop('Print Plant tracker: the TOTAL PHASE 1 & 2 row was not found.');
+  }
+
+  /* ---------------- core figures (dimension_build.read_dimension) ---------------- */
+  function buildCore(src, inp, S){
+    var CHECKS = [];
+    var chk = function(label, a, b, tol){ tol = (tol === undefined) ? 1.0 : tol; CHECKS.push((Math.abs(a - b) <= tol ? 'OK  ' : 'DIFF') + ' ' + label + ': ' + money(a) + ' vs ' + money(b)); };
+    var LOCS = S.locations.groups, LOCN = Object.keys(LOCS), PRESCHOOL = S.locations.preschool, A = S.accounts;
+    var rows = src.dim.rows, end = src.dim.end, prior = src.prior;
+    if(!prior || !prior.loc){ stop('No prior month record. Load last month\'s record (Setup) before generating.'); }
+    var B = src.budget.lines;
+    var mi = end.m - 1;
+    var d = { period: { month: MONTHS[mi], day: end.d, year: end.y, abbr: mi === 8 ? MONTHS[mi].slice(0, 4) : MONTHS[mi].slice(0, 3) } };
+    var ytd = function(pred){
+      var t = 0.0;
+      for(var i = 0; i < rows.length; i++){ var x = rows[i]; if(x.acct && x.acct >= A.giving && pred(x)){ t += (x.acct < A.expense_min) ? -x.per : x.per; } }
+      return rnd(t);
+    };
+    var bud = function(pred){
+      var m = 0.0, y = 0.0;
+      for(var i = 0; i < B.length; i++){
+        var a = B[i][0], l = B[i][1], v = B[i][2];
+        if(pred(a, l)){ m += v[mi]; var sy = 0; for(var j = 0; j <= mi; j++){ sy += v[j]; } y += sy; }
+      }
+      return [rnd(m), rnd(y)];
+    };
+    var gen = function(x){ return x.fund === 'General'; };
+    var pl = {}; LOCN.forEach(function(k){ if(!prior.loc[k]){ stop('The prior month record has no figures for ' + k + '.'); } pl[k] = prior.loc[k]; });
+    var gm = {}, code = S.locations.giving_check_codes;
+    src.gl.recs.forEach(function(x){
+      if(x.acct === A.giving && x.fund === 'GEN' && x.y === end.y && x.m === end.m){ var k = code[x.loc] || x.loc; gm[k] = (gm[k] || 0) + x.cr - x.dr; }
+    });
+    var loc = {};
+    LOCN.forEach(function(name){
+      var ls = LOCS[name];
+      var inl = function(x){ return inList(x.loc, ls) && gen(x); };
+      var gy = ytd(function(x){ return inl(x) && x.acct === A.giving; });
+      var ty = ytd(function(x){ return inl(x) && x.acct >= A.expense_min; });
+      var ay = ytd(function(x){ return inl(x) && x.acct === A.allocation; });
+      var dy = ty - ay;
+      var g_m = gy - pl[name].giving.y;
+      if(name !== 'Central Support'){ chk(name + ' ' + MONTHS[mi] + ' giving: YTD change vs ledger', g_m, rnd(gm[name] || 0)); }
+      var gb = bud(function(a, l){ return a === A.giving && inList(l, ls); });
+      var eb = bud(function(a, l){ return a >= A.expense_min && a !== A.allocation && inList(l, ls); });
+      var G = { m: g_m, mb: gb[0], y: gy, yb: gb[1] };
+      var D = { m: dy - pl[name].direct.y, mb: eb[0], y: dy, yb: eb[1] };
+      var AL = { m: ay - pl[name].alloc.y, mb: 0.0, y: ay, yb: 0.0 };
+      loc[name] = { giving: G, direct: D, total: add(D, AL), alloc: AL };
+      chk(name + ' prior-month budget YTD (budget file vs last report)', eb[1] - eb[0], pl[name].direct.yb, 2);
+    });
+    d.loc = loc;
+    d.expenses = add.apply(null, LOCN.map(function(n){ return loc[n].direct; }));
+    d.giving = add.apply(null, LOCN.map(function(n){ return loc[n].giving; }));
+    var py = ytd(function(x){ return gen(x) && x.acct >= A.personnel[0] && x.acct <= A.personnel[1] && x.loc !== PRESCHOOL; });
+    var pb = bud(function(a, l){ return a >= A.personnel[0] && a <= A.personnel[1] && l !== PRESCHOOL; });
+    d.personnel = { m: py - prior.personnel.y, mb: pb[0], y: py, yb: pb[1] };
+    var known = []; LOCN.forEach(function(n){ LOCS[n].forEach(function(c){ known.push(c); }); }); known.push(PRESCHOOL);
+    var oy = ytd(function(x){ return gen(x) && x.acct >= A.expense_min && !inList(x.loc, known); });
+    d.other_location_expense = { m: 0.0, mb: 0.0, y: oy, yb: 0.0 };
+    var am = 0, ayt = 0; LOCN.forEach(function(n){ am += loc[n].alloc.m; }); LOCN.forEach(function(n){ ayt += loc[n].alloc.y; });
+    CHECKS.push((Math.abs(am) <= 2 && Math.abs(ayt) <= 2 ? 'OK  ' : 'DIFF') + ' allocations net to zero (month ' + money(am) + ', ytd ' + money(ayt) + ')');
+    var cash = rows.filter(function(x){ return startsWith(x.name, 'Cash') || x.name === 'Petty Cash'; });
+    var ct0 = 0, sv = 0; cash.forEach(function(x){ ct0 += x.close; }); cash.forEach(function(x){ if(x.name.indexOf('MMkt') >= 0) sv += x.close; });
+    var total = rnd(ct0);
+    d.savings = rnd(sv);
+    if(src.cbf){
+      var cbf = src.cbf, items = cbf.items();
+      var tc = items.filter(function(kv){ return startsWith(kv[0], 'Total Cash'); });
+      if(!tc.length || !cbf.has('General')){ stop('Cash by Fund is missing the General or Total Cash row.'); }
+      chk('total cash: Cash by Fund vs Dimension cash accounts', rnd(tc[0][1]), total, 1);
+      var unch = 0, pp = 0;
+      items.forEach(function(kv){ if(startsWith(kv[0], 'Uncharted')) unch += kv[1]; });
+      items.forEach(function(kv){ if(startsWith(kv[0], 'Bold') || startsWith(kv[0], 'Print Plant')) pp += kv[1]; });
+      d.cash = R({ uncharted: unch, print_plant: pp, general: cbf.get('General'), total: total });
+      d.cash.other = d.cash.total - d.cash.uncharted - d.cash.print_plant - d.cash.general;
+    } else {
+      d.cash = { uncharted: null, print_plant: null, general: null, other: null, total: total };
+      CHECKS.push('PEND cash by fund: no CBF supplied (Dimension report cannot split cash by fund)');
+    }
+    var soa = {};
+    LOCN.forEach(function(name){
+      var ls = LOCS[name];
+      var rv = ytd(function(x){ return inList(x.loc, ls) && gen(x) && x.acct < A.expense_min; });
+      var ex = ytd(function(x){ return inList(x.loc, ls) && gen(x) && x.acct >= A.expense_min; });
+      soa[name] = { rev: rv, exp: ex, net: rv - ex };
+    });
+    var all = {}; ['rev', 'exp', 'net'].forEach(function(k){ var t = 0; LOCN.forEach(function(n){ t += soa[n][k]; }); all[k] = t; });
+    soa['All Locations'] = all;
+    d.soa = soa;
+    var pr = ytd(function(x){ return x.loc === PRESCHOOL && x.acct < A.expense_min; });
+    var pe = ytd(function(x){ return x.loc === PRESCHOOL && x.acct >= A.expense_min; });
+    var prb = bud(function(a, l){ return a < A.expense_min && l === PRESCHOOL; })[1];
+    var peb = bud(function(a, l){ return a >= A.expense_min && l === PRESCHOOL; })[1];
+    d.preschool = { rev: { y: pr, yb: prb }, exp: { y: pe, yb: peb }, net: { y: pr - pe, yb: prb - peb } };
+    var H = src.gl.heads, dimclose = {};
+    rows.forEach(function(x){ dimclose[x.name] = (dimclose[x.name] || 0.0) + x.close; });
+    var bsAccts = src.gl.order.filter(function(a){ return a < 40000; });
+    var bad = bsAccts.filter(function(a){ return Math.abs(H[a].close - (dimclose[H[a].name] || 0.0)) > 0.01; });
+    CHECKS.push((bad.length ? 'DIFF' : 'OK  ') + ' GL vs Dimension balance sheet: ' + bsAccts.length + ' accounts, ' + bad.length + ' differences' +
+      (bad.length ? ' ' + bad.slice(0, 5).map(function(a){ return a + ' ' + H[a].name + ' GL ' + H[a].close.toFixed(2) + ' vs Dimension ' + (dimclose[H[a].name] || 0).toFixed(2); }).join('; ') : ''));
+    CHECKS.push('INFO GL export omits 79900 / 49999 / 79005 journals; Dimension report supplies them. 71010 and 74225 share the name "Ministry Supplies".');
+    d.checks = CHECKS;
+    return d;
+  }
+
+  /* ---------------- build_report.derive ---------------- */
+  function derive(d, inp){
+    var ex = Number(inp.restricted_exclusion), g = d.giving, e = d.expenses;
+    d.exclusion = ex;
+    d.exp_adj_y = e.y - ex;
+    d.operating = sub(e, d.personnel);
+    d.operating_adj_y = d.operating.y - ex;
+    d.net = { m: g.m - e.m, mb: g.mb - e.mb, y: g.y - e.y + ex, yb: g.yb - e.yb, y_unadj: g.y - e.y };
+    d.reserve_required = Number(inp.reserve_required);
+    d.reserve_gap = d.savings - d.reserve_required;
+    for(var name in d.loc){
+      var L = d.loc[name];
+      L.gvar = { m: L.giving.m - L.giving.mb, y: L.giving.y - L.giving.yb };
+      L.evar = { m: L.direct.mb - L.direct.m, y: L.direct.yb - L.direct.y };
+      L.contrib = { m: L.giving.m - L.direct.m, y: L.giving.y - L.direct.y };
+      L.cvar = { m: L.gvar.m + L.evar.m, y: L.gvar.y + L.evar.y };
+    }
+    return d;
+  }
+  function fav(v){ return v >= 0 ? 'favorable' : 'unfavorable'; }
+
+  /* ---------------- build_report.default_narrative ---------------- */
+  function defaultNarrative(d, S){
+    var CAMPUSES = S.locations.campuses;
+    var P = d.period, g = d.giving, e = d.expenses, n = d.net, L = d.loc, mon = P.month;
+    var gy = g.y - g.yb, gm = g.m - g.mb;
+    var ey = e.y - d.exclusion - e.yb, em = e.m - e.mb;
+    var lead = CAMPUSES[0];
+    CAMPUSES.forEach(function(c){ if(L[c].gvar.m > L[lead].gvar.m) lead = c; });
+    var b1 = 'YTD giving of ' + money(g.y) + ' is ' + absmoney(gy) + ' ' + fav(gy) + ' to budget. ' + mon + ' giving of ' + money(g.m) + ' was ' + absmoney(gm) + ' ' + fav(gm);
+    b1 += (L[lead].gvar.m > 0) ? (', with ' + lead + ' leading the way at ' + absmoney(L[lead].gvar.m) + ' above plan.') : '.';
+    var over = CAMPUSES.concat(['Central Support']).filter(function(c){ return L[c].evar.m < 0; });
+    over = over.map(function(c, i){ return [c, i]; }).sort(function(a, b){ return (L[a[0]].evar.m - L[b[0]].evar.m) || (a[1] - b[1]); }).map(function(x){ return x[0]; }).slice(0, 2);
+    var b2 = 'YTD expenses of ' + money(d.exp_adj_y) + ' are ' + absmoney(ey) + ' ' + fav(-ey) + ' to budget. ' + mon + ' was ' + absmoney(em) + ' ' + fav(-em);
+    b2 += (over.length && em > 0) ? (', with ' + over.map(function(c){ return c.replace(' Support', '') + ' (' + absmoney(L[c].evar.m) + ')'; }).join(' and ') + (over.length > 1 ? ' as the main drivers.' : ' as the main driver.')) : '.';
+    var h2 = ey > 0 ? ('Expenses are running over budget' + ((0 < gy && gy < ey) ? ' and outweigh the giving gain.' : '.')) : 'Expenses are running under budget.';
+    var ex = [
+      [gy >= 0 ? 'Giving is ahead of budget.' : 'Giving is behind budget.', b1],
+      [h2, b2],
+      ['A cleanup item improves the year-to-date picture.',
+        absmoney(d.exclusion) + ' in project costs were moved out of the General Fund because they are covered by restricted giving. The adjusted YTD result is ' + money(n.y) + ', compared to ' + money(n.y_unadj) + ' before the cleanup.'],
+      (d.cash.general !== null && d.cash.general !== undefined) ?
+        [d.cash.general < 0 ? 'General Fund cash reserves remain low.' : 'General Fund cash is positive.',
+          'The General Fund cash balance is ' + money(d.cash.general) + '. The full church cash position of ' + money(d.cash.total) + ' includes funds set aside at each campus that are not available for general church use.'] :
+        ['Cash by fund is pending.', 'The full church cash position is ' + money(d.cash.total) + '. The General Fund balance will be added once the Cash by Fund report is in.']
+    ];
+    var camp = {};
+    CAMPUSES.forEach(function(c){
+      var gv = L[c].gvar, ev = L[c].evar, cv = L[c].cvar, h;
+      if(cv.y < 0){ h = c + ' is ' + absmoney(cv.y) + ' below budget year to date.'; }
+      else if(gv.y >= 0 && ev.y >= 0){ h = c + '\u2019s giving and expense control are both working.'; }
+      else if(gv.y >= 0){ h = c + '\u2019s giving strength is offset by higher expenses.'; }
+      else { h = c + ' is ' + absmoney(cv.y) + ' ahead of budget year to date.'; }
+      camp[c] = [h, 'YTD giving is ' + absmoney(gv.y) + ' ' + fav(gv.y) + ' and expenses are ' + absmoney(ev.y) + ' ' + fav(ev.y) + '. ' + mon + ' contribution of ' + money(L[c].contrib.m) + ' was ' + absmoney(cv.m) + ' ' + (cv.m >= 0 ? 'ahead of' : 'behind') + ' plan.'];
+    });
+    return { exec: ex, campus: camp };
+  }
+  function applyOverrides(nar, over){
+    if(!over) return nar;
+    var ex = over.exec || {};
+    for(var i in ex){ if(ex[i] && ex[i].length === 2){ nar.exec[parseInt(i, 10)] = [ex[i][0], ex[i][1]]; } }
+    var cp = over.campus || {};
+    for(var c in cp){ if(cp[c] && cp[c].length === 2){ nar.campus[c] = [cp[c][0], cp[c][1]]; } }
+    return nar;
+  }
+  /* Hints shown beside the narrative boxes (BUILD_SPEC 5.6) */
+  function narrativeHints(d, src, S){
+    var hints = [], end = src.dim.end, recs = src.gl.recs;
+    var byDate = {};
+    recs.forEach(function(x){ if(x.acct === 51100 && x.jnl === 'PYRJ' && x.y === end.y && x.m === end.m){ byDate[x.date] = (byDate[x.date] || 0) + x.dr - x.cr; } });
+    var runs = Object.keys(byDate).filter(function(k){ return byDate[k] > 50000; });
+    if(runs.length >= 3){ hints.push('Three-payroll month: ' + runs.length + ' payroll runs in ' + d.period.month + '.'); }
+    var bonus = 0; recs.forEach(function(x){ if(x.acct === 51200 && x.y === end.y && x.m === end.m){ bonus += x.dr - x.cr; } });
+    if(Math.abs(bonus) >= 1){ hints.push('Bonus payroll present: ' + money(bonus) + ' in 51200 this month.'); }
+    var g = d.giving, avg = g.yb / (end.m || 1);
+    if(g.mb > 1.5 * avg){ hints.push('The month giving budget (' + money(g.mb) + ') is above 1.5\u00d7 the average month (' + money(avg) + '): the budget front-loads year-end giving.'); }
+    var oc = d.loc['Ocala'];
+    if(oc && (oc.direct.y - oc.direct.yb) > 500000){ hints.push('Ocala YTD expenses are ' + absmoney(oc.direct.y - oc.direct.yb) + ' over budget: suggest a line-by-line review.'); }
+    return hints;
+  }
+
+  /* ---------------- construction_calc.py ---------------- */
+  function buildConstruction(d, src, inp, S){
+    var M = inp.middleton, rows = src.dim.rows, names = src.names, recs = src.gl.recs;
+    var close = function(pred){ var t = 0; for(var i = 0; i < rows.length; i++){ if(pred(rows[i])) t += rows[i].close; } return t; };
+    var endY = d.period.year, endM = MONTHS.indexOf(d.period.month) + 1, endD = d.period.day;
+    var cbf = src.cbf, items = cbf.items(), pl = src.ccb, rate95 = S.pledge_rate;
+    var ccbGet = function(k){ var v = pl.get(k); if(!v){ stop('The CCB Pledge and Giving Summary has no "' + k + '" row.'); } return v; };
+    var checks = [];
+    var t = src.toc;
+    var ppCash = 0; items.forEach(function(kv){ if(startsWith(kv[0], 'Bold') || startsWith(kv[0], 'Print Plant')) ppCash += kv[1]; });
+    var ppPl = ccbGet(M.print_plant_ccb || S.ccb.print_plant).outstanding * rate95;
+    var pp = { project: 'Print Plant (Bold Initiative)', spent: rnd(t.spent), cash: rnd(ppCash), pledges: rnd(ppPl), reimb: null, loan: null, remaining: -rnd(t.remaining), interest: null };
+    var mid = function(r){ return startsWith(r.fund, 'Uncharted') && r.loc === 'Middleton'; };
+    var cip = close(function(r){ return mid(r) && names[r.name] === S.accounts.cip; });
+    var locBal = -close(function(r){ return mid(r) && r.name === 'Line of Credit'; });
+    var unpaid = -close(function(r){ return mid(r) && (r.name === 'Accounts Payable' || r.name === 'Retainage Payable'); });
+    var reimbTotal = 0.0, reimbRecorded = 0.0, stale = 0.0;
+    var mcode = S.locations.middleton_code;
+    (M.reimbursements || []).forEach(function(rb){
+      var v = String(rb.vendor).toLowerCase();
+      var has = function(x){ return (x.vendor + x.memo).toLowerCase().indexOf(v) >= 0; };
+      var rec = 0, paid = 0, ret = 0;
+      recs.forEach(function(x){ if(x.acct === S.accounts.cip && x.loc === mcode && has(x)) rec += x.dr - x.cr; });
+      recs.forEach(function(x){ if(x.acct === 20000 && x.jnl === 'CDJ' && has(x)) paid += x.dr - x.cr; });
+      recs.forEach(function(x){ if(x.acct === 26000 && has(x)) ret += x.dr - x.cr; });
+      ret = -ret;
+      if(rb.paid_in_full){
+        stale += ret;
+        checks.push(rb.vendor + ': contract ' + money(rb.contract) + ', paid ' + money(paid) + ', recorded to Middleton ' + money(rec) + ', retainage still on books ' + money(ret) + ' (stale)');
+      }
+      reimbTotal += rb.contract; reimbRecorded += rec;
+    });
+    var costRec = cip + M.land_recorded + M.non_cip - reimbRecorded;
+    var unpaidProj = unpaid - stale;
+    var lenderRem = M.lender_budget - M.lender_land - (cip - reimbRecorded) - M.interest_reserve;
+    var need = lenderRem + unpaidProj;
+    var avail = M.loan_commitment - locBal;
+    var loan = Math.min(need, avail);
+    if(need > avail){ checks.push('DIFF loan: remaining need ' + money(need) + ' exceeds undrawn commitment ' + money(avail)); }
+    var remaining = lenderRem + unpaidProj + M.outside_items + M.release_remaining;
+    var cp = String(M.completion).split('-'), cy = parseInt(cp[0], 10), cm = parseInt(cp[1], 10);
+    var months = (cy - endY) * 12 + (cm - endM);
+    var rate = (M.sofr + M.spread) / 100;
+    var b = locBal, interest = 0.0;
+    for(var i = 0; i < months; i++){ var dr = loan / months; interest += (b + dr / 2) * rate / 12; b += dr; }
+    var uk = items.filter(function(kv){ return startsWith(kv[0], 'Uncharted'); });
+    if(!uk.length){ stop('Cash by Fund has no Uncharted row.'); }
+    var cash = uk[0][1];
+    var mp = ccbGet(M.middleton_ccb || S.ccb.middleton).outstanding * rate95;
+    var md = { project: 'Middleton (incl. Eastport)', spent: rnd(costRec), cash: rnd(cash), pledges: rnd(mp), reimb: rnd(reimbTotal), loan: rnd(loan), remaining: -rnd(remaining), interest: -rnd(interest) };
+    var da = function(r){ return startsWith(r.fund, 'Dream Again'); };
+    var daSpent = close(function(r){ return da(r) && names[r.name] === S.accounts.cip; });
+    var dcash = 0; items.forEach(function(kv){ if(startsWith(kv[0], 'Dream Again')) dcash += kv[1]; });
+    var dp = ccbGet(M.dream_again_ccb || S.ccb.dream_again).outstanding * rate95;
+    var db = M.dream_again_budget;
+    var dq = { project: 'Dream Again Ocala', spent: rnd(daSpent), cash: rnd(dcash), pledges: rnd(dp), reimb: null, loan: null, remaining: db ? -rnd(db - daSpent) : 'TBD', interest: null };
+    [pp, md, dq].forEach(function(r){
+      if(typeof r.remaining === 'string'){ r.at_completion = 'TBD'; }
+      else { var s2 = 0; ['cash', 'pledges', 'reimb', 'loan', 'remaining', 'interest'].forEach(function(k){ if(typeof r[k] === 'number') s2 += r[k]; }); r.at_completion = s2; }
+    });
+    var contrib = rnd(costRec) - rnd(locBal) - rnd(unpaidProj);
+    var endBal = locBal + loan;
+    var mon3 = function(m){ return MONTHS[m - 1].slice(0, 3); };
+    d.construction_funding = {
+      rows: [pp, md, dq],
+      contribution: [['Project cost recorded (construction, land, other)', rnd(costRec)], ['Less loan drawn', -rnd(locBal)],
+        ['Less bills not yet paid (A/P + retainage)', -rnd(unpaidProj)], ['Church cash contributed', contrib],
+        ['Lender-required equity', rnd(M.lender_equity)]],
+      loan: [['Loan commitment', rnd(M.loan_commitment)],
+        ['Drawn ' + mon3(endM) + ' ' + endD + ' (books) / ' + M.lender_drawn_as_of + ' (lender)', money(locBal) + ' / ' + money(M.lender_drawn)],
+        ['Projected drawn at completion (' + mon3(cm) + ' ' + cy + ')', rnd(endBal)],
+        ['Interest to completion (SOFR ' + Number(M.sofr).toFixed(2) + '% + ' + Number(M.spread).toFixed(2) + '%)', rnd(interest)],
+        ['Annual interest after conversion (' + Number(M.fixed).toFixed(2) + '% fixed)', rnd(endBal * M.fixed / 100)]],
+      note: M.note || '',
+      detail: { cip: cip, loc: locBal, unpaid: unpaid, stale_retainage: stale, reimb_recorded: reimbRecorded, lender_remaining: lenderRem,
+        loan_need: need, loan_available: avail, interest: interest, months: months, rate: rate },
+      checks: checks
+    };
+    return d;
+  }
+
+  /* ---------------- whole report ---------------- */
+  function buildReport(src, inp, S, overrides){
+    var d = buildCore(src, inp, S);
+    derive(d, inp);
+    var nar = applyOverrides(defaultNarrative(d, S), overrides);
+    d.narrative = nar;
+    buildConstruction(d, src, inp, S);
+    return d;
+  }
+
+  /* ---------------- finance_review.py ---------------- */
+  function buildReview(src, S){
+    var R0 = src.gl.recs, H = src.gl.heads, C = S.review;
+    var amt = function(x){ return x.dr - x.cr; };
+    var endMonth = parseInt(src.gl.maxDate.slice(5, 7), 10);
+    var f = {};
+    var nc = new ODict(), top = {};
+    R0.forEach(function(x){
+      if(x.acct >= 50000 && x.fund === 'GEN' && inList(x.loc, C.non_campus_locations)){
+        nc.set(x.acct, (nc.get(x.acct) || 0) + amt(x));
+        var m = /Divvy Credit Card: ([^|\\]+)/.exec(x.memo);
+        var who = x.vendor || (m ? m[1].trim() : '');
+        if(who && amt(x) > 0){ top[x.acct] = top[x.acct] || new ODict(); top[x.acct].set(who, (top[x.acct].get(who) || 0) + amt(x)); }
+      }
+    });
+    var ncItems = nc.items(), ncTot = 0; ncItems.forEach(function(kv){ ncTot += kv[1]; });
+    var mostCommon = function(od){ if(!od) return ''; var best = null; od.items().forEach(function(kv){ if(best === null || kv[1] > best[1]) best = kv; }); return best ? best[0] : ''; };
+    f.non_campus = { total: round2(ncTot), by_account: ncItems.map(function(kv, i){ return [kv, i]; })
+      .sort(function(a, b){ return (b[0][1] - a[0][1]) || (a[1] - b[1]); })
+      .filter(function(z){ return Math.abs(z[0][1]) >= C.non_campus_min; })
+      .map(function(z){ var a = parseInt(z[0][0], 10); return { account: a, name: (H[a] || {}).name || '', net: round2(z[0][1]), top_vendor: mostCommon(top[z[0][0]]) }; }) };
+    var ret = new ODict(), billed = {}, paid = {}, lastPaid = {};
+    R0.forEach(function(x){
+      var v = x.vendor;
+      if(!v) return;
+      if(x.acct === 26000) ret.set(v, (ret.get(v) || 0) - amt(x));
+      if(x.acct === 20000 && x.jnl === 'APJ') billed[v] = (billed[v] || 0) - amt(x);
+      if(x.acct === 20000 && x.jnl === 'CDJ'){ paid[v] = (paid[v] || 0) + amt(x); if(!lastPaid[v] || x.date > lastPaid[v]) lastPaid[v] = x.date; }
+    });
+    f.stale_retainage = ret.items().filter(function(kv){ return kv[1] > 1 && Math.abs((billed[kv[0]] || 0) - (paid[kv[0]] || 0)) < 1; })
+      .map(function(kv){ return { vendor: kv[0], retainage: round2(kv[1]), billed: round2(billed[kv[0]] || 0), paid: round2(paid[kv[0]] || 0), last_paid: lastPaid[kv[0]] || null }; });
+    var cams = [['C100', 'ocala'], ['C200', 'lady lake'], ['C400', 'middleton']], camOf = { C100: 'ocala', C200: 'lady lake', C400: 'middleton' };
+    var rx = new RegExp(C.reclass_pattern, 'i');
+    var mm = [];
+    R0.forEach(function(x){
+      if(x.acct < 15000) return;
+      var m = x.memo.toLowerCase();
+      for(var i = 0; i < cams.length; i++){
+        var c = cams[i][0], nm = cams[i][1];
+        if(m.indexOf(nm) >= 0 && camOf[x.loc] && x.loc !== c && m.indexOf(camOf[x.loc]) < 0){
+          mm.push({ date: x.date, account: x.acct, booked: x.loc, memo_campus: nm, amount: round2(amt(x)), memo: x.memo.slice(0, 80) });
+          break;
+        }
+      }
+    });
+    f.location_mismatch = mm.filter(function(z){ return Math.abs(z.amount) >= 1000 && ((z.account >= 15000 && z.account < 20000) || z.account >= 40000) && !rx.test(z.memo); });
+    var cr = {}, lab = {};
+    R0.forEach(function(x){ if(x.acct === 51100 && x.loc === 'A100' && x.memo.toLowerCase().indexOf('alloc') >= 0){ cr[x.m] = (cr[x.m] || 0) + amt(x); lab[x.m] = lab[x.m] || {}; lab[x.m][x.memo.slice(0, 12)] = 1; } });
+    f.central_payroll_reclass = Object.keys(cr).map(Number).sort(function(a, b){ return a - b; })
+      .map(function(k){ return { month: k, amount: round2(cr[k]), labels: Object.keys(lab[k]).sort() }; });
+    var runSum = {};
+    R0.forEach(function(x){ if(x.acct === 51100 && x.jnl === 'PYRJ') runSum[x.date] = (runSum[x.date] || 0) + amt(x); });
+    var runs = {};
+    R0.forEach(function(x){ if(x.acct === 51100 && x.jnl === 'PYRJ' && x.m === endMonth && runSum[x.date] > 50000) runs[x.date] = 1; });
+    f.payroll_runs = Object.keys(runs).sort();
+    var hw = R0.filter(function(x){ if(x.acct !== 51100) return false; var m = x.memo.toLowerCase(); return C.housing_words.some(function(w){ return m.indexOf(w) >= 0; }); });
+    var hwt = 0; hw.forEach(function(x){ hwt += amt(x); });
+    f.housing_in_wages = { ytd: round2(hwt), off_cycle: hw.filter(function(x){ return x.m === endMonth && !runs[x.date]; }).map(function(x){ return { date: x.date, amount: round2(amt(x)) }; }) };
+    var bon = 0; R0.forEach(function(x){ if(x.acct === 51200 && x.m === endMonth) bon += amt(x); });
+    f.bonus = round2(bon);
+    var bf = R0.filter(function(x){ return x.fund === '' && x.acct >= 10000 && x.acct < 11000; });
+    var bft = 0; bf.forEach(function(x){ bft += amt(x); });
+    var bfBill = bf.filter(function(x){ return x.jnl === 'BILL'; });
+    f.cash_no_fund = { lines: bf.length, amount: round2(bft), billcom_lines: bfBill.length };
+    f.ap_no_vendor = R0.filter(function(x){ return x.jnl === 'APJ' && !x.vendor; }).length;
+    var nmap = {}; src.gl.order.forEach(function(a){ var n = H[a].name; (nmap[n] = nmap[n] || []).push(a); });
+    f.duplicate_account_names = {}; Object.keys(nmap).forEach(function(n){ if(nmap[n].length > 1) f.duplicate_account_names[n] = nmap[n]; });
+    var rc = R0.filter(function(x){ return x.acct >= 40000 && rx.test(x.memo); });
+    var rcs = 0; rc.forEach(function(x){ rcs += Math.abs(amt(x)); });
+    var bym = {}; rc.forEach(function(x){ bym[x.m] = (bym[x.m] || 0) + 1; });
+    var bymS = {}; Object.keys(bym).map(Number).sort(function(a, b){ return a - b; }).forEach(function(k){ bymS[k] = bym[k]; });
+    f.reclass = { lines: rc.length, amount: round2(rcs / 2), by_month: bymS };
+    var act = new ODict();
+    R0.forEach(function(x){ if(x.acct >= 50000 && x.fund === 'GEN' && C.campus_codes[x.loc]){ var k = x.acct + '|' + C.campus_codes[x.loc]; act.set(k, (act.get(k) || 0) + amt(x)); } });
+    var budk = {};
+    src.budget.lines.forEach(function(ln){ var k = ln[0] + '|' + ln[1], t = 0; for(var i = 0; i < endMonth; i++){ t += ln[2][i]; } budk[k] = (budk[k] || 0) + t; });
+    var ub = act.items().filter(function(kv){ return kv[1] >= C.unbudgeted_min && Math.abs(budk[kv[0]] || 0) < 1; })
+      .map(function(kv, i){ var p = kv[0].split('|'), a = parseInt(p[0], 10); return [{ account: a, location: p.slice(1).join('|'), name: (H[a] || {}).name || '', amount: round2(kv[1]) }, i]; });
+    f.unbudgeted = ub.sort(function(a, b){ return (b[0].amount - a[0].amount) || (a[1] - b[1]); }).map(function(z){ return z[0]; });
+    f.gl_missing_journals = (S.gl_missing_journals || []).filter(function(a){ return !H[a]; });
+    f.end_month = endMonth;
+    return f;
+  }
+
+  return {
+    MONTHS: MONTHS, COLORS: { NAVY: NAVY, TEAL: TEAL, RED: RED, GREEN: GREEN, GREY: GREY, INK: INK, NOTE: NOTE },
+    DEFAULT_SETTINGS: DEFAULT_SETTINGS, settingsWith: settingsWith,
+    s: s, num: num, rnd: rnd, money: money, absmoney: absmoney, round2: round2, fav: fav, commas: commas,
+    readBook: readBook, activeSheet: activeSheet, sheetRows: sheetRows, parseCSV: parseCSV, parseGL: parseGL,
+    classifyRows: classifyRows, classifyCSVHeader: classifyCSVHeader, fileDateFromName: fileDateFromName,
+    parseDimension: parseDimension, parseDimensionTotals: parseDimensionTotals, parseBudget: parseBudget,
+    parseCBF: parseCBF, parseCCB: parseCCB, parseTOC: parseTOC, ODict: ODict,
+    buildReport: buildReport, defaultNarrative: defaultNarrative, applyOverrides: applyOverrides, narrativeHints: narrativeHints,
+    buildReview: buildReview
+  };
+})();
+/* MF-ENGINE-END */
+
+/* MF-RENDER-START */
+/* ============ MONTHLY FINANCIALS: board deck (PptxGenJS) and close review (docx) ============
+   The deck mirrors reference/render_pptx.py on a 1920 x 1080 px grid (1 px = 1/144 in, font pt = px / 2). */
+var MFR = (function(){
+  var C = MF.COLORS, NAVY = C.NAVY, TEAL = C.TEAL, RED = C.RED, GREEN = C.GREEN, GREY = C.GREY, INK = C.INK, NOTE = C.NOTE;
+  var money = MF.money, absmoney = MF.absmoney, rnd = MF.rnd;
+  var FONT = 'Calibri';
+  function IN(px){ return px / 144; }
+  function hex(h){ return String(h).replace('#', ''); }
+  function signColor(v){ if(v === null || v === undefined) return GREY; return rnd(v) < 0 ? RED : GREEN; }
+  function revDiff(v){ return [money(v, true), signColor(v)]; }
+  function expDiff(v){ var n = rnd(v); return n > 0 ? [absmoney(v) + ' over', RED] : (n < 0 ? [absmoney(v) + ' under', GREEN] : ['$0', null]); }
+  function neg(v){ return rnd(v) < 0 ? [money(v), RED] : money(v); }
+  function nlines(t, w, size, factor){ size = size || 24; factor = factor || 0.47; return Math.max(1, Math.ceil(t.length * size * factor / w)); }
+  function niceStep(span){
+    var k = Math.pow(10, Math.floor(Math.log10(span))), ms = [0.1, 0.2, 0.5, 1, 2, 5, 10];
+    for(var i = 0; i < ms.length; i++){ if(span / (ms[i] * k) <= 7) return ms[i] * k; }
+    return 10 * k;
+  }
+  function axisLabel(v, step){
+    if(v === 0) return '$0';
+    var a = Math.abs(v), t;
+    if(step >= 1e6 || a >= 1e6){ t = (a / 1e6).toFixed(1) + 'M'; }
+    else { t = String(Number((a / 1e3).toPrecision(6))) + 'K'; }
+    return (v < 0 ? '\u2013$' : '$') + t;
+  }
+
+  /* ---------------- deck ---------------- */
+  function Deck(){
+    var pptx = new PptxGenJS();
+    pptx.defineLayout({ name: 'MF1920', width: 1920 / 144, height: 1080 / 144 });
+    pptx.layout = 'MF1920';
+    this.pptx = pptx;
+  }
+  Deck.prototype.rect = function(s, x, y, w, h, fill){
+    s.addShape(this.pptx.ShapeType.rect, { x: IN(x), y: IN(y), w: IN(w), h: IN(h), fill: { color: hex(fill) }, line: { type: 'none' } });
+  };
+  Deck.prototype.line = function(s, x1, y1, x2, y2, color, wpx){
+    wpx = wpx || 2;
+    s.addShape(this.pptx.ShapeType.line, { x: IN(Math.min(x1, x2)), y: IN(Math.min(y1, y2)), w: IN(Math.abs(x2 - x1)), h: IN(Math.abs(y2 - y1)), line: { color: hex(color), width: wpx / 2 } });
+  };
+  /* runs: string, or [[text, {bold,color,italic,size}]]; paragraphs split on \n */
+  Deck.prototype.text = function(s, x, y, w, h, runs, o){
+    o = o || {};
+    var size = o.size || 24, color = o.color || INK, align = o.align || 'left', lh = o.lh || 1.4;
+    if(typeof runs === 'string') runs = [[runs, {}]];
+    var paras = [[]];
+    runs.forEach(function(r){
+      var parts = String(r[0]).split('\n');
+      parts.forEach(function(part, i){ if(i) paras.push([]); if(part) paras[paras.length - 1].push([part, r[1] || {}]); });
+    });
+    var out = [];
+    paras.forEach(function(pr, pi){
+      if(!pr.length) pr = [['', {}]];
+      pr.forEach(function(r, ri){
+        var f = r[1];
+        var opt = { fontFace: FONT, fontSize: (f.size || size) / 2, bold: f.bold !== undefined ? f.bold : !!o.bold, italic: f.italic !== undefined ? f.italic : !!o.italic,
+          color: hex(f.color || color), align: align, lineSpacingMultiple: lh * 0.83 };
+        if(o.spacing) opt.charSpacing = o.spacing / 100;
+        if(ri === pr.length - 1 && pi < paras.length - 1) opt.breakLine = true;
+        out.push({ text: r[0], options: opt });
+      });
+    });
+    s.addText(out, { x: IN(x), y: IN(y), w: IN(w), h: IN(h), margin: 0, valign: o.anchor || 'top', align: align, fit: 'none', wrap: true });
+  };
+  Deck.prototype.frame = function(P, title, subtitle){
+    var s = this.pptx.addSlide();
+    s.background = { color: 'FDFDFC' };
+    this.rect(s, 0, 1020, 1920, 60, '#F1F2F3');
+    this.text(s, 96, 1033, 1728, 34, 'Church at The Springs \u2022 ' + P.month + ' ' + P.year + ' financial report \u2022 Period ending ' + P.month + ' ' + P.day + ', ' + P.year, { color: GREY });
+    this.text(s, 96, 48, 1728, 66, title, { size: 60, bold: true, color: NAVY, lh: 1.1 });
+    this.text(s, 96, 120, 1728, 34, subtitle, { color: GREY });
+    this.rect(s, 96, 168, 1728, 6, TEAL);
+    return s;
+  };
+  Deck.prototype.kpi = function(s, x, y, w, value, label, color, size, pad, vgap){
+    size = size || 60; pad = pad || [24, 40, 28]; vgap = (vgap === undefined) ? 4 : vgap;
+    var vh = size * 1.1, h = pad[0] + vh + vgap + 34 + pad[2];
+    this.rect(s, x, y, w, h, '#EFEFF1');
+    this.text(s, x + pad[1], y + pad[0], w - 2 * pad[1], vh, money(value), { size: size, bold: true, color: color || signColor(value), lh: 1.1 });
+    this.text(s, x + pad[1], y + pad[0] + vh + vgap, w - 2 * pad[1], 34, label, { color: GREY });
+    return h;
+  };
+  Deck.prototype.kpiRow = function(s, y, items, o){
+    o = o || {};
+    var x = o.x === undefined ? 96 : o.x, w = o.w || 1728, gap = o.gap === undefined ? 32 : o.gap;
+    var bw = (w - gap * (items.length - 1)) / items.length, h = 0, self = this;
+    items.forEach(function(it, i){ h = self.kpi(s, x + i * (bw + gap), y, bw, it[0], it[1], it[2], o.size, o.pad, o.vgap); });
+    return h;
+  };
+  Deck.prototype.bullet = function(s, y, head, body){
+    var x = 96, w = 1728, tw = w - 34;
+    this.rect(s, x, y + 11, 14, 14, NAVY);
+    this.text(s, x + 34, y, tw, 37, head, { size: 28, bold: true, color: NAVY, lh: 1.3 });
+    var bh = nlines(body, tw) * 33.6;
+    this.text(s, x + 34, y + 41, tw, bh, body);
+    return 41 + bh;
+  };
+  Deck.prototype.note = function(s, y, t, size){
+    size = size || 24;
+    var h = nlines(t, 1728, size) * size * 1.4;
+    this.text(s, 96, y, 1728, h, t, { size: size, italic: true, color: NOTE });
+    return h;
+  };
+  Deck.prototype.band = function(s, x, y, w, t){
+    this.rect(s, x, y, w, 55, NAVY);
+    this.text(s, x + 20, y, w - 40, 55, t, { size: 28, bold: true, color: '#F4F6F8', anchor: 'middle' });
+    return 55;
+  };
+  /* cols: [[header, pct, align]]; rows: [[cells, shaded]]; cell = text or [text, color] */
+  Deck.prototype.table = function(s, x, y, w, cols, rows, size){
+    size = size || 24;
+    var rowh = size * 1.5, n = rows.length + 1;
+    var border = { type: 'solid', pt: 0.75, color: '9AA3AD' };
+    var all = [[cols.map(function(c){ return c[0]; }), true, true]].concat(rows.map(function(r){ return [r[0], r[1], false]; }));
+    var data = all.map(function(r){
+      return r[0].map(function(c, ci){
+        var t = Array.isArray(c) ? c[0] : c, col = Array.isArray(c) ? c[1] : null;
+        var opt = { fontFace: FONT, fontSize: size / 2, bold: r[2], color: hex(col || INK), align: cols[ci][2], valign: 'middle',
+          margin: [IN(2), IN(6), IN(2), IN(6)], border: [border, border, border, border] };
+        if(r[1]) opt.fill = { color: 'E9ECEF' };
+        return { text: String(t), options: opt };
+      });
+    });
+    s.addTable(data, { x: IN(x), y: IN(y), w: IN(w), colW: cols.map(function(c){ return IN(w * parseFloat(c[1]) / 100); }),
+      rowH: data.map(function(){ return IN(rowh); }), autoPage: false });
+    return rowh * n;
+  };
+  Deck.prototype.boxed = function(s, x, y, w, title, cols, rows, size){
+    var h = this.band(s, x, y, w, title);
+    return h + this.table(s, x, y + h, w, cols, rows, size);
+  };
+  Deck.prototype.chart = function(s, y0, bars, H){
+    var X = 96, n = bars.length, slot = (1728 - 120) / n, bw = n > 6 ? 88 : 180, lw = n > 6 ? Math.trunc(slot) : 320;
+    var top = 43.0, bottom = 45.0;
+    var maxpos = 0, maxneg = 0;
+    bars.forEach(function(b){ if(b[0] > 0) maxpos = Math.max(maxpos, b[0]); if(b[0] < 0) maxneg = Math.max(maxneg, -b[0]); });
+    var span = (maxpos + maxneg) || 1.0, sc = (H - top - bottom) / span, zero = top + maxpos * sc, step = niceStep(span);
+    var k = -Math.floor(maxneg / step);
+    while(k * step <= maxpos + 1e-9){
+      var yy = zero - k * step * sc;
+      if(yy >= 8 && yy <= H - 8){
+        if(k !== 0) this.line(s, X + 120, y0 + yy, X + 1728, y0 + yy, '#E3E6E9');
+        this.text(s, X, y0 + yy - 17, 104, 34, axisLabel(k * step, step), { color: GREY, align: 'right' });
+      }
+      k += 1;
+    }
+    this.line(s, X + 120, y0, X + 120, y0 + H, '#C9CED3');
+    var self = this;
+    bars.forEach(function(b, i){
+      var v = b[0], kind = b[1], name = b[2];
+      var cx = X + 120 + slot * (i + 0.5), h = Math.abs(v) * sc;
+      var color = kind === 'start' ? TEAL : kind === 'total' ? NAVY : (kind === 'cost' || v < 0) ? RED : GREEN;
+      self.rect(s, cx - bw / 2, y0 + (v >= 0 ? zero - h : zero), bw, Math.max(h, 1.0), color);
+      var ltop = v >= 0 ? zero - h - 34 : zero + h + 2;
+      self.text(s, cx - lw / 2, y0 + ltop, lw, 34, money(v, kind === 'delta'), { bold: true, color: kind === 'total' ? NAVY : INK, align: 'center' });
+      self.text(s, X + 120 + slot * i, y0 + H + 8, slot, 68, name.replace('<br>', '\n'), { color: '#3A4450', align: 'center' });
+    });
+    this.line(s, X + 120, y0 + zero, X + 1728, y0 + zero, '#3A4450');
+    return H + 8 + 68;
+  };
+  Deck.prototype.chartSlide = function(P, title, subtitle, bars, H, line1, line2){
+    var s = this.frame(P, title, subtitle), y = 174 + 16;
+    y += this.chart(s, y, bars, H) + 20;
+    this.text(s, 96, y, 1728, 34, line1);
+    this.note(s, y + 40, line2);
+    return s;
+  };
+  function waterfallBars(d, k, kb){
+    var L = d.loc, g = d.giving, e = d.expenses;
+    var planned = g[kb] - e[kb], actual = g[k] - e[k];
+    var word = k === 'y' ? function(v){ return v < 0 ? 'deficit' : 'surplus'; } : function(){ return 'month net'; };
+    var bars = [[g[kb], 'start', 'Budgeted<br>giving'], [-e[kb], 'cost', 'Budgeted<br>expenses'], [planned, 'total', 'Planned<br>' + word(planned)]];
+    ['Middleton', 'Lady Lake', 'Ocala'].forEach(function(c){ bars.push([L[c].gvar[k], 'delta', c + '<br>giving']); });
+    ['Middleton', 'Lady Lake', 'Central Support', 'Ocala'].forEach(function(c){ bars.push([L[c].evar[k], 'delta', c.replace(' Support', '') + '<br>exp']); });
+    bars.push([actual, 'total', 'Actual<br>' + word(actual)]);
+    return bars;
+  }
+
+  function buildDeck(d, inp, S){
+    var D = new Deck(), pptx = D.pptx;
+    var P = d.period, g = d.giving, e = d.expenses, n = d.net, L = d.loc, c = d.cash, nar = d.narrative;
+    var mon = P.month, yr = P.year, ab = P.abbr, CAMPUSES = S.locations.campuses;
+    pptx.title = mon + ' ' + yr + ' Financial Report';
+    pptx.company = 'Church at The Springs';
+    var s, y, cols, two, h;
+
+    /* 1 cover */
+    s = pptx.addSlide(); s.background = { color: hex(NAVY) };
+    D.text(s, 96, 128, 1728, 40, 'CHURCH AT THE SPRINGS', { size: 28, bold: true, color: '#7FD3D9', spacing: 200 });
+    D.text(s, 96, 330, 1728, 240, mon + ' ' + yr + '\nFinancial Report', { size: 112, bold: true, color: '#F4F6F8', lh: 1.05 });
+    D.rect(s, 96, 598, 1728, 6, '#2FA7B0');
+    D.text(s, 96, 632, 1728, 52, 'General Fund results, cash and reserves, campus contribution, construction, and preschool', { size: 36, color: '#D5DEE8' });
+    D.text(s, 96, 918, 1728, 34, 'For the month and year to date ending ' + mon + ' ' + P.day + ', ' + yr, { color: '#B9C6D4' });
+
+    /* 2 executive summary */
+    s = D.frame(P, 'Executive summary', mon + ' ' + yr + ' | General Fund operating results and liquidity');
+    y = 198;
+    y += D.kpiRow(s, y, [[n.m, mon + ' net revenue (General)', null], [n.y, 'YTD net revenue (General)', null], [n.y - n.yb, 'YTD net revenue vs budget', null]]) + 30;
+    nar.exec.forEach(function(hb){ y += D.bullet(s, y, hb[0], hb[1]) + 24; });
+
+    /* 3 General Fund at a glance */
+    s = D.frame(P, 'General Fund at a glance', 'Revenue \u2192 expenses \u2192 net revenue | ' + mon + ' and year to date, actual versus budget');
+    cols = [['', '22', 'left']].concat([ab + ' actual', ab + ' budget', ab + ' difference', 'YTD actual', 'YTD budget', 'YTD difference'].map(function(t){ return [t, '13', 'right']; }));
+    var op = d.operating, pe = d.personnel;
+    y = 198;
+    y += D.boxed(s, 96, y, 1728, 'Revenue', cols, [[['Giving (General)', money(g.m), money(g.mb), revDiff(g.m - g.mb), money(g.y), money(g.yb), revDiff(g.y - g.yb)], false]]) + 20;
+    y += D.boxed(s, 96, y, 1728, 'Less: expenses (General class)*', cols, [
+      [['Personnel', money(pe.m), money(pe.mb), expDiff(pe.m - pe.mb), money(pe.y), money(pe.yb), expDiff(pe.y - pe.yb)], false],
+      [['Operating (non-personnel)\u2020', money(op.m), money(op.mb), expDiff(op.m - op.mb), money(d.operating_adj_y), money(op.yb), expDiff(d.operating_adj_y - op.yb)], false],
+      [['Total expenses', money(e.m), money(e.mb), expDiff(e.m - e.mb), money(d.exp_adj_y), money(e.yb), expDiff(d.exp_adj_y - e.yb)], true]]) + 20;
+    y += D.boxed(s, 96, y, 1728, 'Equals: net revenue | (expense)*', cols, [[['Net revenue (General class)', neg(n.m), money(n.mb), revDiff(n.m - n.mb), neg(n.y), money(n.yb), revDiff(n.y - n.yb)], false]]) + 20;
+    D.note(s, y, '* YTD expenses and net exclude ' + absmoney(d.exclusion) + ' attributable to two large costs funded by restricted (non-general) giving. These expenses must be recorded in the General class but are fully offset by designated revenue and do not represent a burden on general operating funds. \u2020 Operating = total expenses less personnel (accounts 51000\u201352000, global level).');
+
+    /* 4 cash and reserves */
+    s = D.frame(P, 'Cash and reserves', 'Operating cash by fund and bank required reserves | as of ' + mon + ' ' + P.day + ', ' + yr);
+    y = 198;
+    y += D.kpiRow(s, y, [[c.total, 'Total operating cash balance', c.total >= 0 ? NAVY : RED], [c.general, 'General operating cash', null],
+      [d.reserve_gap, d.reserve_gap < 0 ? 'Bank required reserve shortfall' : 'Bank required reserve surplus', null]]) + 32;
+    two = [['Fund', '55', 'left'], ['Balance', '45', 'right']];
+    var h1 = D.boxed(s, 96, y, 848, 'Operating cash', two, [[['Uncharted', neg(c.uncharted)], false], [['Print Plant', neg(c.print_plant)], false],
+      [['Other', neg(c.other)], false], [['General', neg(c.general)], false], [['Total balance', neg(c.total)], true]], 28);
+    two = [['Item', '55', 'left'], ['Amount', '45', 'right']];
+    D.boxed(s, 976, y, 848, 'Bank required reserves', two, [[['Savings', money(d.savings)], false], [['Required', money(d.reserve_required)], false],
+      [[d.reserve_gap < 0 ? 'Shortfall' : 'Surplus', neg(d.reserve_gap)], true]], 28);
+    D.note(s, y + h1 + 32, 'The full church cash position of ' + money(c.total) + ' includes funds set aside at each campus that are not available for general church use.');
+
+    /* 5 construction */
+    var CF = d.construction_funding;
+    s = D.frame(P, 'Construction', inp.construction_subtitle || 'Project funding position');
+    var cv = function(v){ return (v === null || v === undefined) ? '\u2014' : (typeof v === 'string' ? v : money(v)); };
+    cols = [['Project', '17', 'left'], ['Spent to date', '11', 'right'], ['Cash on hand', '10', 'right'], ['+ Pledges', '9', 'right'], ['+ Reimb.', '9', 'right'],
+      ['+ Loan to draw', '11', 'right'], ['\u2212 Remaining cost', '12', 'right'], ['\u2212 Interest', '9', 'right'], ['= At completion', '12', 'right']];
+    var crow = CF.rows.map(function(r){
+      var ac = r.at_completion;
+      return [[r.project, cv(r.spent), neg(r.cash), cv(r.pledges), cv(r.reimb), cv(r.loan), cv(r.remaining), cv(r.interest), typeof ac === 'string' ? ac : [money(ac), signColor(ac)]], false];
+    });
+    y = 198;
+    y += D.boxed(s, 96, y, 1728, 'Funding position by project', cols, crow, 24) + 40;
+    two = [['Item', '62', 'left'], ['Amount', '38', 'right']];
+    h = D.boxed(s, 96, y, 848, 'Middleton: what the church has put in', two, CF.contribution.map(function(ab2, i){ return [[ab2[0], cv(ab2[1])], i === 3]; }), 22);
+    D.boxed(s, 976, y, 848, 'Middleton loan and interest', two, CF.loan.map(function(ab2, i){ return [[ab2[0], cv(ab2[1])], i === 4]; }), 22);
+    D.note(s, y + h + 22, CF.note || '', 20);
+
+    /* 6-8 waterfalls (published order: month, YTD, outlook) */
+    var gm = g.m - g.mb, em = e.m - e.mb;
+    D.chartSlide(P, mon + ' only waterfall', 'Current reported month | General Fund budget to actual', waterfallBars(d, 'm', 'mb'), 545,
+      mon + ' giving was ' + absmoney(gm) + ' ' + MF.fav(gm) + '; expenses were ' + absmoney(em) + ' ' + MF.fav(-em) + '.',
+      'Each source line is rounded to whole dollars before any arithmetic, so every figure on this page ties out exactly.');
+    var evsum = 0; Object.keys(L).forEach(function(x){ evsum += L[x].evar.y; });
+    D.chartSlide(P, 'YTD actual waterfall', 'Budgeted giving \u2192 planned result \u2192 campus variances \u2192 reported result | through ' + mon + ' ' + P.day,
+      waterfallBars(d, 'y', 'yb'), 545, 'Green bars are favorable (improve the result); red bars are unfavorable (reduce the result).',
+      'The campus expense variances add to ' + money(evsum) + ', consistent with the unadjusted YTD result of ' + money(n.y_unadj) + '.');
+    var gv = g.y - g.yb, ev = -(e.y - e.yb);
+    D.chartSlide(P, 'Budget vs adjusted YTD outlook', 'Conditional close through ' + mon + '; reflects ' + absmoney(d.exclusion) + ' project expense reclassification',
+      [[n.yb, 'total', 'Budgeted<br>net'], [gv, 'delta', (gv >= 0 ? 'Higher' : 'Lower') + '<br>giving'], [ev, 'delta', (ev < 0 ? 'Higher' : 'Lower') + '<br>expenses'],
+        [d.exclusion, 'delta', 'Project expense<br>cleanup'], [n.y, 'total', 'Adjusted<br>YTD net']], 525,
+      'Assumes all ' + absmoney(d.exclusion) + ' in identified project costs belongs outside the General Fund and has been fully recorded. This adjustment is reflected in the ' + mon + ' report.',
+      'The adjusted result of ' + money(n.y) + ' compares to ' + money(n.y_unadj) + ' before the cleanup.');
+
+    /* 9 campuses and preschool */
+    var SO = d.soa, ps = d.preschool;
+    s = D.frame(P, 'Campuses and preschool', 'Year to date through ' + mon + ' ' + P.day + ', ' + yr + ' | total revenue, expense, and net');
+    var order = ['Lady Lake', 'Middleton', 'Ocala', 'Central Support', 'All Locations'];
+    cols = [['', '15', 'left']].concat(order.map(function(x){ return [x.replace(' Support', '').replace('All Locations', 'Total'), '17', 'right']; }));
+    y = 202;
+    y += D.boxed(s, 96, y, 1728, inp.campus_band || 'Campuses (YTD)', cols, [
+      [['Revenue'].concat(order.map(function(x){ return money(SO[x].rev); })), false],
+      [['Expense'].concat(order.map(function(x){ return money(SO[x].exp); })), false],
+      [['Net'].concat(order.map(function(x){ return [money(SO[x].net), signColor(SO[x].net)]; })), true]], 26) + 16;
+    y += D.note(s, y, inp.campus_note || 'Campus totals are as reported in the monthly financials. They are broader than the General Fund contribution figures on the campus summary slide, so the two will not match.') + 32;
+    cols = [['', '15', 'left'], ['Actual', '21', 'right'], ['Budget', '21', 'right'], ['Difference', '21', 'right'], ['Status', '22', 'left']];
+    var st = function(good){ return good ? ['Favorable', GREEN] : ['Unfavorable', RED]; };
+    var rv = ps.rev.y - ps.rev.yb, xv = ps.exp.y - ps.exp.yb, nv = ps.net.y - ps.net.yb;
+    D.boxed(s, 96, y, 1728, 'Preschool (YTD)', cols, [
+      [['Revenue', money(ps.rev.y), money(ps.rev.yb), revDiff(rv), st(rv >= 0)], false],
+      [['Expense', money(ps.exp.y), money(ps.exp.yb), expDiff(xv), st(xv <= 0)], false],
+      [['Net', neg(ps.net.y), neg(ps.net.yb), revDiff(nv), st(nv >= 0)], true]], 26);
+
+    /* 10 campus executive summary */
+    s = D.frame(P, 'Campus executive summary', mon + ' ' + yr + ' campus contribution before allocations');
+    y = 194;
+    CAMPUSES.forEach(function(name){
+      D.text(s, 96, y, 200, 127, name, { size: 36, bold: true, color: NAVY, anchor: 'middle', lh: 1.2 });
+      var hh = D.kpiRow(s, y, [[L[name].contrib.y, 'YTD contribution', null], [L[name].cvar.y, 'YTD change vs budget', null], [L[name].contrib.m, mon + ' contribution', null]],
+        { x: 320, w: 1504, gap: 24, size: 52, pad: [16, 36, 18], vgap: 2 });
+      y += hh + 16;
+    });
+    y += 10;
+    CAMPUSES.forEach(function(name){
+      var hb = nar.campus[name];
+      D.rect(s, 96, y + 10, 14, 14, NAVY);
+      var bh = nlines(hb[0] + ' ' + hb[1], 1694) * 33.6;
+      D.text(s, 130, y, 1694, bh, [[hb[0] + ' ', { bold: true }], [hb[1], {}]]);
+      y += bh + 12;
+    });
+    D.note(s, y, 'Contribution = giving less direct campus expenses, before any allocations. Staffing costs are tracked at the church level and are not included here.');
+    return pptx;
+  }
+
+  /* ---------------- close review: wording (editable rows) ---------------- */
+  var MON3 = MF.MONTHS.map(function(m){ return m.slice(0, 3); });
+  function shortDate(iso){ if(!iso) return ''; var p = iso.split('-'); return MON3[parseInt(p[1], 10) - 1] + ' ' + parseInt(p[2], 10); }
+  function kfmt(v){ return '$' + (Math.abs(v) / 1000).toFixed(1) + 'K'; }
+  function kround(v){ return '$' + MF.commas(Math.round(Math.abs(v) / 1000)) + 'K'; }
+  function mfmt(v){ return '$' + (Math.abs(v) / 1e6).toFixed(2) + 'M'; }
+  function reviewDraft(rv, d, inp, S, ctx){
+    ctx = ctx || {};
+    var P = d.period, M = inp.middleton || {}, RS = S.review, codes = S.locations.gl_codes;
+    var mi = MF.MONTHS.indexOf(P.month), nextMonth = MF.MONTHS[(mi + 1) % 12];
+    var fix = [], habits = [], exports = [];
+    /* 1 General Fund charges at a non-campus location */
+    rv.non_campus.by_account.forEach(function(a){
+      var where = (RS.non_campus_locations || []).map(function(c){ return (codes[c] || c) + ' (' + c + ')'; }).join(' / ');
+      fix.push({ include: a.net >= RS.preselect_min, item: (a.top_vendor ? a.top_vendor + ' ' : '') + a.name + ' (' + a.account + ') coded to ' + where + ', not the campuses',
+        amount: money(a.net), action: 'Recode to campuses, or confirm it belongs to Central' });
+    });
+    /* 2 stale retainage */
+    rv.stale_retainage.forEach(function(r){
+      fix.push({ include: true, item: r.vendor + ' retainage still on the books after ' + r.vendor + ' was paid in full' + (r.last_paid ? ' (' + shortDate(r.last_paid) + ')' : ''),
+        amount: money(r.retainage), action: 'Reverse the retainage entry' });
+    });
+    /* 3 reimbursable vendors booked to Middleton */
+    (M.reimbursements || []).forEach(function(rb){
+      fix.push({ include: true, item: rb.vendor + ' invoices are booked to Middleton (' + S.locations.middleton_code + ') in the Uncharted fund and are due to be reimbursed' + (rb.due ? ' (' + rb.due + ')' : ''),
+        amount: money(rb.contract), action: 'Keep as is; book the reimbursement back to Middleton when it is paid' });
+    });
+    /* 4 off-cycle payroll items */
+    rv.housing_in_wages.off_cycle.forEach(function(h){
+      fix.push({ include: true, item: 'Off-cycle clergy housing entry on ' + shortDate(h.date) + (Math.abs(rv.bonus) >= 1 ? ', alongside the bonus payroll' : '') +
+        '. Housing runs through wages (51100) all year (' + money(rv.housing_in_wages.ytd) + ' YTD), which matches the budget', amount: money(h.amount), action: 'Confirm what it covers; no reclass needed' });
+    });
+    if(Math.abs(rv.bonus) >= 1){
+      fix.push({ include: false, item: 'Bonus wages (51200) posted in ' + P.month, amount: money(rv.bonus), action: 'Confirm it is coded to the right campuses' });
+    }
+    /* 5 central payroll reclass */
+    var cpr = rv.central_payroll_reclass, endM = mi + 1;
+    if(cpr.length){
+      var byM = {}; cpr.forEach(function(x){ byM[x.month] = x; });
+      var base = cpr.filter(function(x){ return x.month !== endM && !x.labels.some(function(l){ return /^Q\d/.test(l); }); }).map(function(x){ return x.amount; }).sort(function(a, b){ return a - b; });
+      var med = base.length ? (base.length % 2 ? base[(base.length - 1) / 2] : (base[base.length / 2 - 1] + base[base.length / 2]) / 2) : null;
+      var parts = [], amts = [];
+      var judge = function(m){
+        var x = byM[m]; if(!x || med === null) return null;
+        if(x.amount < 0.75 * med) return 'low'; if(x.amount > 1.25 * med) return 'high'; return null;
+      };
+      [endM, endM - 1].forEach(function(m){ var j = judge(m); if(j){ parts.push(j + ' in ' + MF.MONTHS[m - 1]); } });
+      var mis = [];
+      cpr.forEach(function(x){
+        if(x.month < endM - 2) return;
+        x.labels.forEach(function(l){
+          var w = /^([A-Za-z]{3,9})\b/.exec(l); if(!w) return;
+          var idx = MON3.map(function(t){ return t.toLowerCase(); }).indexOf(w[1].slice(0, 3).toLowerCase());
+          if(idx >= 0 && idx + 1 !== x.month){ mis.push('the ' + MF.MONTHS[x.month - 1] + ' entry is also labeled \u201c' + w[1] + '\u201d'); }
+        });
+      });
+      if(parts.length || mis.length){
+        var cur = byM[endM], prev = byM[endM - 1];
+        if(cur) amts.push(MON3[endM - 1] + ' ' + money(cur.amount) + (med !== null ? ' vs ~' + kround(Math.round(med / 10000) * 10000) + ' typical' : ''));
+        if(prev && judge(endM - 1)) amts.push(MON3[endM - 2] + ' ' + money(prev.amount));
+        fix.push({ include: true, item: 'Central payroll reclass' + (parts.length ? ' was ' + parts.join(' and ') : ' needs a look') + (mis.length ? '; ' + mis.join('; ') : ''),
+          amount: amts.join('; '), action: 'Confirm amounts; this shifts cost between Ocala and Central' });
+      }
+    }
+    /* 6 pending releases */
+    if(M.release_remaining && Number(M.release_remaining) > 0){
+      fix.push({ include: true, item: 'Personnel release from Uncharted-Middleton to General' + (M.release_due ? ', due in ' + M.release_due : ''),
+        amount: money(M.release_remaining), action: 'Book in ' + (M.release_due || nextMonth) });
+    }
+    /* coding habits */
+    var cnf = rv.cash_no_fund;
+    if(cnf.lines){
+      habits.push({ include: true, pattern: 'Cash lines with no fund' + (cnf.billcom_lines ? ' (' + MF.commas(cnf.billcom_lines) + ' are Bill.com payments)' : ''),
+        size: MF.commas(cnf.lines) + ' lines, ' + mfmt(cnf.amount), fix: 'Carry the bill\u2019s fund onto the payment, so Cash by Fund comes from the ledger' });
+    }
+    if(rv.ap_no_vendor){ habits.push({ include: true, pattern: 'AP bill lines with no vendor', size: MF.commas(rv.ap_no_vendor) + ' lines', fix: 'Require a vendor on every AP line' }); }
+    Object.keys(rv.duplicate_account_names).forEach(function(nm){
+      var ac = rv.duplicate_account_names[nm];
+      habits.push({ include: true, pattern: (ac.length === 2 ? 'Two accounts share' : ac.length + ' accounts share') + ' the name \u201c' + nm + '\u201d (' + ac.join(' and ') + ')',
+        size: ac.length + ' accounts', fix: 'Rename one, or retire it' });
+    });
+    if(rv.unbudgeted.length){
+      var ut = 0; rv.unbudgeted.forEach(function(u){ ut += u.amount; });
+      habits.push({ include: true, pattern: 'Spending in accounts with no budget line (' + rv.unbudgeted.length + ' lines over ' + kround(RS.unbudgeted_min) + ')', size: kround(ut) + ' YTD',
+        fix: 'Add budget lines in ' + (P.year + 1) + ': ' + rv.unbudgeted.slice(0, 6).map(function(u){ return u.location + ' ' + u.name.toLowerCase() + ' ' + kfmt(u.amount); }).join(', ') });
+    }
+    if(rv.reclass.lines){
+      var bm = rv.reclass.by_month, ms = Object.keys(bm).map(Number).sort(function(a, b){ return a - b; });
+      var lastBig = -1; ms.forEach(function(m, i){ if(bm[m] >= 10) lastBig = i; });
+      var trend;
+      if(lastBig >= 0 && lastBig < ms.length - 1){
+        var early = ms.slice(0, lastBig + 1).map(function(m){ return bm[m]; }), late = ms.slice(lastBig + 1).map(function(m){ return bm[m]; });
+        var rg = function(a){ var lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? String(lo) : lo + '\u2013' + hi; };
+        trend = 'Down from ' + rg(early) + ' lines a month (' + MON3[ms[0] - 1] + '\u2013' + MON3[ms[lastBig] - 1] + ') to ' + rg(late) + ' a month since ' + MF.MONTHS[ms[lastBig + 1] - 1] + '. Keep the trend going';
+      } else {
+        trend = 'By month: ' + ms.map(function(m){ return MON3[m - 1] + ' ' + bm[m]; }).join(', ');
+      }
+      habits.push({ include: true, pattern: 'Reclass and correction entries', size: MF.commas(rv.reclass.lines) + ' lines, ~' + kround(rv.reclass.amount), fix: trend });
+    }
+    /* export settings */
+    var jn = { 79900: 'central allocations (79900)', 49999: 'fund releases (49999)', 79005: 'interfund transfers (79005)' };
+    if(rv.gl_missing_journals.length){
+      exports.push({ include: true, label: 'General Ledger export:', text: 'include all journals. The current export leaves out ' + rv.gl_missing_journals.map(function(a){ return jn[a] || String(a); }).join(', ').replace(/, ([^,]*)$/, ' and $1') +
+        '. The Dimension report has them, so the report is still right, but the ledger should match on its own.' });
+    }
+    var miss = [];
+    if(!ctx.hasAging) miss.push('AP aging (accounting firm)');
+    if(!ctx.hasBillcom) miss.push('Bill.com payment detail');
+    if(miss.length){ exports.push({ include: true, label: 'New monthly files:', text: miss.join(' and ') + '.' }); }
+    if(!ctx.hasPriorYear){ exports.push({ include: true, label: 'Prior-year Dimension report:', text: 'load it once a year (Jan 1 to Dec 31); it powers the year-over-year view.' }); }
+    var bad = (d.checks || []).concat((d.construction_funding && d.construction_funding.checks) || []).filter(function(c){ return /^DIFF/.test(c); });
+    var status = bad.length ? (bad.length + (bad.length === 1 ? ' check needs' : ' checks need') + ' attention before close: ' + bad.map(function(c){ return c.replace(/^DIFF\s*/, ''); }).join('; ') + '.')
+      : 'the ledger, Dimension report and Cash by Fund all tie; every balance-sheet account matches.';
+    return {
+      title: 'Finance Team \u2014 ' + P.month + ' ' + P.year + ' Close Review (internal)',
+      sources: 'General Ledger (Jan 1\u2013' + MON3[mi] + ' ' + P.day + '), Dimension report, Cash by Fund, ' + P.year + ' Sage budget.',
+      status: status, fixHeading: 'Fix before the ' + nextMonth + ' close', fix: fix, habits: habits, exports: exports, extra: ''
+    };
+  }
+
+  /* ---------------- close review: Word document (docx.js) ---------------- */
+  function buildReviewDoc(R){
+    var X = docx, sz = 17;
+    var border = { style: X.BorderStyle.SINGLE, size: 4, color: 'A6B0BC' };
+    var borders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
+    var cellP = function(t, bold){ return new X.Paragraph({ spacing: { after: 0, before: 0 }, children: [new X.TextRun({ text: String(t || ''), bold: !!bold, size: sz, font: 'Calibri' })] }); };
+    var mkTable = function(widths, head, rows){
+      var total = widths.reduce(function(a, b){ return a + b; }, 0);
+      var tr = [new X.TableRow({ tableHeader: true, children: head.map(function(h, i){
+        return new X.TableCell({ width: { size: widths[i], type: X.WidthType.DXA }, shading: { type: X.ShadingType.CLEAR, color: 'auto', fill: 'E7ECF2' }, children: [cellP(h, true)] }); }) })];
+      rows.forEach(function(r){ tr.push(new X.TableRow({ children: r.map(function(c, i){ return new X.TableCell({ width: { size: widths[i], type: X.WidthType.DXA }, children: [cellP(c)] }); }) })); });
+      return new X.Table({ width: { size: total, type: X.WidthType.DXA }, columnWidths: widths, layout: X.TableLayoutType.FIXED, borders: borders, rows: tr });
+    };
+    var h = function(text, level){
+      return new X.Paragraph({ keepNext: true, spacing: { before: 140, after: 60 }, children: [new X.TextRun({ text: text, font: 'Calibri', color: '1F3A5F', size: level === 1 ? 31 : 24 })] });
+    };
+    var kids = [h(R.title, 1),
+      new X.Paragraph({ spacing: { after: 60 }, children: [new X.TextRun({ text: 'Sources:', bold: true, size: 19, font: 'Calibri' }), new X.TextRun({ text: ' ' + R.sources + ' ', size: 19, font: 'Calibri' }),
+        new X.TextRun({ text: 'Status:', bold: true, size: 19, font: 'Calibri' }), new X.TextRun({ text: ' ' + R.status, size: 19, font: 'Calibri' })] })];
+    var fix = R.fix.filter(function(r){ return r.include; });
+    if(fix.length){
+      kids.push(h(R.fixHeading, 2));
+      kids.push(mkTable([432, 5860, 2131, 2232], ['#', 'Item', 'Amount', 'Action'], fix.map(function(r, i){ return [String(i + 1), r.item, r.amount, r.action]; })));
+    }
+    var hab = R.habits.filter(function(r){ return r.include; });
+    if(hab.length){
+      kids.push(h('Coding habits to fix at the source', 2));
+      kids.push(mkTable([4049, 2344, 4262], ['Pattern', 'Size', 'Suggested fix'], hab.map(function(r){ return [r.pattern, r.size, r.fix]; })));
+    }
+    var ex = R.exports.filter(function(r){ return r.include; });
+    var extra = String(R.extra || '').split('\n').map(function(t){ return t.trim(); }).filter(Boolean);
+    if(ex.length || extra.length){
+      kids.push(h('Export settings needed', 2));
+      ex.forEach(function(e){ kids.push(new X.Paragraph({ bullet: { level: 0 }, spacing: { after: 60 }, children: [new X.TextRun({ text: e.label, bold: true, size: 19, font: 'Calibri' }), new X.TextRun({ text: ' ' + e.text, size: 19, font: 'Calibri' })] })); });
+      extra.forEach(function(t){ kids.push(new X.Paragraph({ bullet: { level: 0 }, spacing: { after: 60 }, children: [new X.TextRun({ text: t, size: 19, font: 'Calibri' })] })); });
+    }
+    return new X.Document({
+      creator: 'EP Toolkit', title: R.title,
+      styles: { default: { document: { run: { font: 'Calibri', size: 19 } } } },
+      sections: [{ properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 720, bottom: 720, left: 792, right: 792 } } }, children: kids }]
+    });
+  }
+
+  return { buildDeck: buildDeck, reviewDraft: reviewDraft, buildReviewDoc: buildReviewDoc, waterfallBars: waterfallBars, axisLabel: axisLabel, niceStep: niceStep };
+})();
+/* MF-RENDER-END */
+
+/* MF-UI-START */
+/* ============ MONTHLY FINANCIALS: tab ============
+   Monthly files stay in this page's memory only (never uploaded or saved). Saved to Supabase toolkit_data,
+   under the sign-in lock: mf_settings, mf_inputs, mf_names, mf_budget, mf_prior_year, mf_month_list, mf_month_YYYY-MM. */
+var MF_LIBS = [
+  { name: 'XLSX', src: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js', sri: 'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw' },
+  { name: 'PptxGenJS', src: 'https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js', sri: 'sha384-qb0Xhi7LLYpvW1HCK6oMrmDLSY9sy7vwm6ZlV6KjtrlL9yg30+YN4neTwnmX+Kp8' },
+  { name: 'docx', src: 'https://cdn.jsdelivr.net/npm/docx@9.18.0/dist/index.iife.js', sri: 'sha384-uA/a2oB94eT1eXDy6QztdCCl80B5V/gRqTFzAHgL8urvFcTfbtOndDJnGZYy+LOa' }
+];
+var mf = {
+  loaded: false, loading: null, libs: null,
+  settings: null, inputs: null, names: null, budget: null, priorYear: null, monthList: [],
+  files: {}, warnings: [], result: null, review: null, reviewDraft: null, src: null, ym: null, hints: []
+};
+var MF_SLOTS = [
+  { kind: 'dimension', label: 'Dimension report', req: true },
+  { kind: 'gl', label: 'General Ledger CSV', req: true },
+  { kind: 'cbf', label: 'Cash by Fund', req: true },
+  { kind: 'ccb', label: 'CCB Pledge and Giving Summary', req: true },
+  { kind: 'toc', label: 'Print Plant tracker', req: true },
+  { kind: 'middleton', label: 'Middleton Summary', req: false },
+  { kind: 'aging', label: 'AP aging', req: false },
+  { kind: 'billcom', label: 'Bill.com payment export', req: false }
+];
+
+function mfLoadLibs(){
+  if(mf.libs) return mf.libs;
+  mf.libs = Promise.all(MF_LIBS.map(function(lib){
+    return new Promise(function(resolve, reject){
+      if(window[lib.name]){ resolve(); return; }
+      var sc = document.createElement('script');
+      sc.src = lib.src; sc.integrity = lib.sri; sc.crossOrigin = 'anonymous'; sc.async = true;
+      sc.addEventListener('load', function(){ resolve(); });
+      sc.addEventListener('error', function(){ reject(new Error('Could not load ' + lib.name)); });
+      document.head.appendChild(sc);
+    });
+  }));
+  mf.libs.catch(function(){ mf.libs = null; });
+  return mf.libs;
+}
+
+function mfOnShow(){
+  mf.shown = true;
+  try { mfLoadLibs().catch(function(e){ setStatus('mf-load-status', e.message + '. Check your connection and open the tab again.', 'error'); }); } catch(e){ console.error('mf libs', e); }
+  if(!mf.loaded && !mf.loading && sbLoadOk){ mfLoad(); }
+}
+
+/* Loads the tab's saved data. Runs after the rest of the toolkit has loaded. */
+function mfLoad(){
+  if(mf.loading) return mf.loading;
+  setStatus('mf-load-status', 'Loading saved financial settings...', 'loading');
+  var got = {};
+  var keys = ['mf_settings', 'mf_inputs', 'mf_names', 'mf_budget', 'mf_prior_year', 'mf_month_list'];
+  mf.loading = keys.reduce(function(chain, k){
+    return chain.then(function(){ return sbGet(k).then(function(v){ got[k] = v; }); });
+  }, Promise.resolve()).then(function(){
+    mf.settings = MF.settingsWith(got.mf_settings || {});
+    mf.inputs = (got.mf_inputs && typeof got.mf_inputs === 'object') ? got.mf_inputs : mfDefaultInputs();
+    mf.names = got.mf_names || null;
+    mf.budget = got.mf_budget || null;
+    mf.priorYear = got.mf_prior_year || null;
+    mf.monthList = Array.isArray(got.mf_month_list) ? got.mf_month_list : [];
+    mf.loaded = true;
+    mf.loading = null;
+    document.getElementById('mf-load-status').className = 'sbar';
+    mfRenderAll();
+  }).catch(function(){
+    mf.loading = null;
+    setStatus('mf-load-status', 'Your saved financial settings did not load. Refresh the page before making changes here.', 'error');
+  });
+  return mf.loading;
+}
+
+function mfDefaultInputs(){
+  return { restricted_exclusion: 0, reserve_required: 0, print_plant_as_of: '', middleton_as_of: '', campus_band: 'Campuses \u2014 General Fund (YTD)', campus_note: '',
+    construction_subtitle: 'Print Plant as of {print_plant_as_of} | Middleton: books as of {books_as_of}, lender draws confirmed {lender_drawn_as_of} | completion {completion}',
+    middleton: { lender_budget: 0, lender_land: 0, interest_reserve: 0, lender_equity: 0, loan_commitment: 0, lender_drawn: 0, lender_drawn_as_of: '', land_recorded: 0,
+      non_cip: 0, outside_items: 0, release_remaining: 0, release_due: '', completion: '', sofr: 0, spread: 0, fixed: 0, reimbursements: [], dream_again_budget: null, note: '' },
+    narrative_overrides: {}, review_overrides: {} };
+}
+
+function mfSaveInputs(){ debounceSave('mf_inputs', function(){ sbSet('mf_inputs', mf.inputs); }); }
+
+function mfRenderAll(){
+  try { mfRenderAnnual(); } catch(e){ console.error('mf annual', e); }
+  try { mfRenderSlots(); } catch(e){ console.error('mf slots', e); }
+  try { mfRenderInputs(); } catch(e){ console.error('mf inputs', e); }
+  try { mfRenderSettings(); } catch(e){ console.error('mf settings', e); }
+  try { mfUpdateGenerateHint(); } catch(e){ console.error('mf hint', e); }
+}
+
+function mfWhen(iso){ try { return new Date(iso).toLocaleDateString(); } catch(e){ return ''; } }
+function mfRenderAnnual(){
+  var b = mf.budget, p = mf.priorYear;
+  document.getElementById('mf-budget-info').textContent = b ? (b.file + ' \u2022 ' + b.year + ' budget \u2022 ' + b.lines.length + ' account and location lines \u2022 loaded ' + mfWhen(b.loaded_at)) : 'Not loaded';
+  document.getElementById('mf-slot-budget').className = 'mf-slot' + (b ? ' ok' : '');
+  document.getElementById('mf-prioryear-info').textContent = p ? (p.file + ' \u2022 ' + p.year + ' \u2022 loaded ' + mfWhen(p.loaded_at)) : 'Not loaded';
+  document.getElementById('mf-slot-prioryear').className = 'mf-slot' + (p ? ' ok' : '');
+  var n = mf.names ? Object.keys(mf.names).length : 0;
+  document.getElementById('mf-setup-info').textContent = (n ? n + ' account names' : 'No account names yet') + ' \u2022 ' +
+    (mf.monthList.length ? 'month records: ' + mf.monthList.join(', ') : 'no month records yet');
+  document.getElementById('mf-slot-setup').className = 'mf-slot' + (n && mf.monthList.length ? ' ok' : '');
+  var ms = document.getElementById('mf-months-saved');
+  if(ms) ms.textContent = mf.monthList.length ? 'Saved month records: ' + mf.monthList.join(', ') : '';
+}
+
+function mfReadFile(file, asText){
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.addEventListener('load', function(){ resolve(r.result); });
+    r.addEventListener('error', function(){ reject(new Error('Could not read ' + file.name)); });
+    if(asText) r.readAsText(file); else r.readAsArrayBuffer(file);
+  });
+}
+function mfBookRows(buf){ var wb = MF.readBook(new Uint8Array(buf)); return { wb: wb, rows: MF.sheetRows(MF.activeSheet(wb)) }; }
+
+function mfRequireSaving(){
+  if(!mf.loaded){ throw new Error('Your saved financial settings have not loaded yet.'); }
+}
+
+/* ---------------- annual files ---------------- */
+function mfOnBudgetFile(file){
+  mfRequireSaving();
+  setStatus('mf-annual-status', 'Reading ' + file.name + '...', 'loading');
+  return mfLoadLibs().then(function(){ return mfReadFile(file); }).then(function(buf){
+    var bk = mfBookRows(buf), c = MF.classifyRows(bk.rows, file.name);
+    if(c.kind !== 'budget'){ throw new Error(file.name + ' is not a Sage budget export (A1 should read "Company name:" and row 2 should start Budget, Account).'); }
+    var b = MF.parseBudget(bk.rows);
+    if(!b.lines.length){ throw new Error('No budget lines were found in ' + file.name + '.'); }
+    mf.budget = { file: file.name, loaded_at: new Date().toISOString(), year: b.year, lines: b.lines };
+    return sbSet('mf_budget', mf.budget).then(function(ok){
+      mfRenderAnnual(); mfUpdateGenerateHint();
+      setStatus('mf-annual-status', ok ? 'Budget saved: ' + b.lines.length + ' account and location lines for ' + b.year + '.' : 'The budget was read but not saved. Check the sync message at the top.', ok ? 'success' : 'error');
+    });
+  }).catch(function(e){ setStatus('mf-annual-status', e.message, 'error'); });
+}
+function mfOnPriorYearFile(file){
+  mfRequireSaving();
+  if(!mf.names){ setStatus('mf-annual-status', 'Load the setup file (account names) first.', 'error'); return Promise.resolve(); }
+  setStatus('mf-annual-status', 'Reading ' + file.name + '...', 'loading');
+  return mfLoadLibs().then(function(){ return mfReadFile(file); }).then(function(buf){
+    var bk = mfBookRows(buf), c = MF.classifyRows(bk.rows, file.name);
+    if(c.kind !== 'dimension'){ throw new Error(file.name + ' is not a Dimension balances report.'); }
+    var t = MF.parseDimensionTotals(bk.rows, mf.names);
+    mf.priorYear = { file: file.name, loaded_at: new Date().toISOString(), year: t.year, end: t.end, totals: t.totals };
+    return sbSet('mf_prior_year', mf.priorYear).then(function(ok){
+      mfRenderAnnual();
+      setStatus('mf-annual-status', ok ? 'Prior-year totals saved (' + t.totals.length + ' lines, through ' + t.end.m + '/' + t.end.d + '/' + t.end.y + ').' : 'Read but not saved. Check the sync message at the top.', ok ? 'success' : 'error');
+    });
+  }).catch(function(e){ setStatus('mf-annual-status', e.message, 'error'); });
+}
+/* Setup file: account names, carried-forward inputs and month records (from Claude in the Springs project). */
+function mfOnSetupFile(file){
+  mfRequireSaving();
+  return mfReadFile(file, true).then(function(text){
+    var j;
+    try { j = JSON.parse(text); } catch(e){ throw new Error(file.name + ' is not a valid JSON file.'); }
+    var names = null, inputs = null, months = {}, settings = null;
+    if(j && j.kind === 'mf_setup'){ names = j.names || null; inputs = j.inputs || null; months = j.month_records || {}; settings = j.settings || null; }
+    else if(j && j.period && j.loc){ months[j.period.year + '-' + ('0' + (MF.MONTHS.indexOf(j.period.month) + 1)).slice(-2)] = j; }
+    else if(j && j.restricted_exclusion !== undefined){ inputs = j; }
+    else if(j && typeof j === 'object' && Object.keys(j).length && Object.keys(j).every(function(k){ return typeof j[k] === 'number'; })){ names = j; }
+    else { throw new Error(file.name + ' is not a setup file, account names, inputs or a month record.'); }
+    var exist = Object.keys(months).filter(function(ym){ return mf.monthList.indexOf(ym) >= 0; });
+    var go = function(){
+      var chain = Promise.resolve(true), done = [];
+      if(names){ chain = chain.then(function(ok){ mf.names = names; done.push(Object.keys(names).length + ' account names'); return sbSet('mf_names', names).then(function(o){ return ok && o; }); }); }
+      if(inputs){ chain = chain.then(function(ok){ mf.inputs = inputs; done.push('inputs'); return sbSet('mf_inputs', inputs).then(function(o){ return ok && o; }); }); }
+      if(settings){ chain = chain.then(function(ok){ mf.settings = MF.settingsWith(settings); done.push('settings'); return sbSet('mf_settings', settings).then(function(o){ return ok && o; }); }); }
+      Object.keys(months).sort().forEach(function(ym){
+        chain = chain.then(function(ok){ done.push(ym + ' record'); return sbSet('mf_month_' + ym, months[ym]).then(function(o){ return ok && o; }); });
+      });
+      if(Object.keys(months).length){
+        chain = chain.then(function(ok){
+          Object.keys(months).forEach(function(ym){ if(mf.monthList.indexOf(ym) < 0) mf.monthList.push(ym); });
+          mf.monthList.sort();
+          return sbSet('mf_month_list', mf.monthList).then(function(o){ return ok && o; });
+        });
+      }
+      return chain.then(function(ok){
+        mfRenderAll();
+        setStatus('mf-annual-status', ok ? 'Saved: ' + done.join(', ') + '.' : 'Some of the setup file was not saved. Check the sync message at the top.', ok ? 'success' : 'error');
+      });
+    };
+    if(exist.length){
+      showModal('Replace month record?', 'This replaces the saved record for ' + exist.join(', ') + '.', { okText: 'Replace' }, function(ok){ if(ok) go(); });
+      return null;
+    }
+    return go();
+  }).catch(function(e){ setStatus('mf-annual-status', e.message, 'error'); });
+}
+
+/* ---------------- monthly files ---------------- */
+function mfOnMonthlyFiles(list){
+  var files = Array.prototype.slice.call(list || []);
+  if(!files.length) return;
+  mfLoadLibs().then(function(){
+    return files.reduce(function(chain, file){ return chain.then(function(){ return mfAddMonthlyFile(file); }); }, Promise.resolve());
+  }).then(function(){ mfRenderSlots(); mfUpdateGenerateHint(); })
+    .catch(function(e){ mf.warnings.push({ err: true, text: e.message }); mfRenderSlots(); });
+}
+function mfAddMonthlyFile(file){
+  var isCSV = /\.csv$/i.test(file.name);
+  if(isCSV){
+    return mfReadFile(file, true).then(function(text){
+      var k = MF.classifyCSVHeader(text.slice(0, 300));
+      if(k === 'gl'){
+        var gl = MF.parseGL(text);
+        mf.files.gl = { name: file.name, gl: gl, period: gl.ym, note: gl.recs.length.toLocaleString() + ' ledger lines through ' + gl.maxDate };
+      } else if(k === 'billcom'){
+        mf.files.billcom = { name: file.name, note: 'Recognized (used in a later version)' };
+      } else {
+        mf.warnings.push({ err: true, text: file.name + ': not recognized. A General Ledger CSV starts with "Posted dt.,Doc dt.,Doc,Memo/Description".' });
+      }
+    });
+  }
+  return mfReadFile(file).then(function(buf){
+    var bk = mfBookRows(buf), c = MF.classifyRows(bk.rows, file.name), period = c.period || null;
+    var f = { name: file.name, rows: bk.rows, wb: bk.wb, period: period, info: c };
+    if(c.kind === 'dimension'){
+      if(c.start && !(c.start.m === 1 && c.start.d === 1)){ mf.warnings.push({ err: true, text: file.name + ': the Dimension report must start 01/01. Run it again from January 1.' }); return; }
+      var other = mf.files.dimension && mf.files.dimension.info.end;
+      if((mf.budget && mf.budget.year && c.end.y < mf.budget.year) || (other && c.end.y < other.y)){ mf.warnings.push({ err: false, text: file.name + ' looks like the prior-year Dimension report. Load it under Annual files instead.' }); return; }
+      f.note = 'Period ' + c.start.m + '/' + c.start.d + '/' + c.start.y + ' to ' + c.end.m + '/' + c.end.d + '/' + c.end.y;
+    } else if(c.kind === 'cbf'){ f.note = c.asof ? 'As of ' + c.asof.m + '/' + c.asof.d + '/' + c.asof.y : 'As-of date not found';
+    } else if(c.kind === 'toc' || c.kind === 'middleton'){
+      f.note = c.asof ? 'Dated ' + c.asof.label + ' (from the file name)' : 'No date in the file name';
+      if(c.asof && mf.inputs){ if(c.kind === 'toc') mf.inputs.print_plant_as_of = c.asof.label; else mf.inputs.middleton_as_of = c.asof.label; mfSaveInputs(); mfRenderInputs(); }
+    } else if(c.kind === 'ccb'){ f.note = 'Recognized';
+    } else if(c.kind === 'budget'){ mf.warnings.push({ err: false, text: file.name + ' is the budget export. Load it under Annual files.' }); return;
+    } else {
+      mf.warnings.push({ err: true, text: file.name + ': not recognized. Check it is one of the monthly files listed in the instructions.' }); return;
+    }
+    mf.files[c.kind] = f;
+  });
+}
+function mfRenderSlots(){
+  var el = document.getElementById('mf-monthly-slots');
+  if(!el) return;
+  var h = '';
+  MF_SLOTS.forEach(function(sl){
+    var f = mf.files[sl.kind];
+    h += '<div class="mf-slot' + (f ? ' ok' : '') + '"><div class="mf-slot-main"><b>' + esc(sl.label) + '</b>' + (sl.req ? '' : ' <span class="mf-opt">optional</span>') +
+      '<small>' + (f ? esc(f.name) + (f.note ? ' \u2022 ' + esc(f.note) : '') : (sl.req ? 'Needed' : 'Not supplied')) + '</small></div></div>';
+  });
+  el.innerHTML = h;
+  var w = mf.warnings.slice();
+  var dim = mf.files.dimension, ym = dim ? dim.period : null;
+  if(ym){
+    if(mf.files.gl && mf.files.gl.period !== ym){ w.push({ err: true, text: 'The General Ledger runs through ' + mf.files.gl.gl.maxDate + ', but the Dimension report ends in ' + ym + '.' }); }
+    if(mf.files.cbf && mf.files.cbf.period && mf.files.cbf.period !== ym){ w.push({ err: true, text: 'Cash by Fund is for ' + mf.files.cbf.period + ', but the Dimension report ends in ' + ym + '.' }); }
+    if(mf.budget && mf.budget.year && dim.info.end.y !== mf.budget.year){ w.push({ err: true, text: 'The saved budget is for ' + mf.budget.year + ', but the Dimension report is for ' + dim.info.end.y + '. Load this year\u2019s budget export.' }); }
+  }
+  document.getElementById('mf-monthly-warn').innerHTML = w.map(function(x){ return '<div class="mf-warn' + (x.err ? ' err' : '') + '">' + esc(x.text) + '</div>'; }).join('');
+}
+function mfResetMonthly(){
+  mf.files = {}; mf.warnings = []; mf.result = null; mf.review = null; mf.reviewDraft = null; mf.src = null; mf.ym = null;
+  ['mf-checks', 'mf-summary', 'mf-narrative', 'mf-review', 'mf-hints'].forEach(function(id){ var e = document.getElementById(id); if(e) e.innerHTML = ''; });
+  ['mf-narrative-card', 'mf-review-card', 'mf-download-card'].forEach(function(id){ document.getElementById(id).classList.remove('show'); });
+  document.getElementById('mf-gen-status').className = 'sbar';
+  mfRenderSlots(); mfUpdateGenerateHint();
+}
+
+/* ---------------- inputs form ---------------- */
+var MF_INPUT_FIELDS = [
+  { sub: 'Report' },
+  { p: 'restricted_exclusion', label: 'Cleanup exclusion ($)', num: true },
+  { p: 'reserve_required', label: 'Bank required reserve ($)', num: true },
+  { p: 'print_plant_as_of', label: 'Print Plant as of' },
+  { p: 'middleton_as_of', label: 'Middleton as of' },
+  { sub: 'Middleton loan' },
+  { p: 'middleton.sofr', label: 'SOFR % (update monthly)', num: true },
+  { p: 'middleton.spread', label: 'Spread %', num: true },
+  { p: 'middleton.fixed', label: 'Fixed % after conversion', num: true },
+  { p: 'middleton.completion', label: 'Completion (YYYY-MM)' },
+  { p: 'middleton.loan_commitment', label: 'Loan commitment ($)', num: true },
+  { p: 'middleton.lender_drawn', label: 'Lender-confirmed draws ($)', num: true },
+  { p: 'middleton.lender_drawn_as_of', label: 'Draws confirmed as of' },
+  { p: 'middleton.lender_budget', label: 'Lender draw budget ($)', num: true },
+  { p: 'middleton.lender_land', label: 'Lender land ($)', num: true },
+  { p: 'middleton.interest_reserve', label: 'Interest reserve ($)', num: true },
+  { p: 'middleton.lender_equity', label: 'Lender-required equity ($)', num: true },
+  { sub: 'Middleton project' },
+  { p: 'middleton.land_recorded', label: 'Land recorded ($)', num: true },
+  { p: 'middleton.non_cip', label: 'Non-CIP costs ($)', num: true },
+  { p: 'middleton.outside_items', label: 'Church-paid items outside the loan ($)', num: true },
+  { p: 'middleton.release_remaining', label: 'Personnel release still to book ($)', num: true },
+  { p: 'middleton.release_due', label: 'Release due (month)' },
+  { p: 'middleton.dream_again_budget', label: 'Dream Again budget ($, blank = TBD)', num: true, nullable: true }
+];
+var MF_TEXT_FIELDS = [
+  { p: 'construction_subtitle', label: 'Construction slide subtitle', hint: 'Fills in {print_plant_as_of}, {books_as_of}, {lender_drawn_as_of} and {completion}.' },
+  { p: 'middleton.note', label: 'Construction slide footnote' },
+  { p: 'campus_band', label: 'Campus table title' },
+  { p: 'campus_note', label: 'Campus table footnote' }
+];
+function mfGet(o, p){ var parts = p.split('.'); for(var i = 0; i < parts.length; i++){ if(o === null || o === undefined) return undefined; o = o[parts[i]]; } return o; }
+function mfSet(o, p, v){ var parts = p.split('.'); for(var i = 0; i < parts.length - 1; i++){ if(!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; } o[parts[parts.length - 1]] = v; }
+function mfParseNum(t){ var x = String(t).replace(/[$,\s]/g, ''); if(x === '') return null; var n = Number(x); return isFinite(n) ? n : NaN; }
+function mfRenderInputs(){
+  var el = document.getElementById('mf-inputs');
+  if(!el || !mf.inputs) return;
+  var I = mf.inputs, h = '', open = false;
+  MF_INPUT_FIELDS.forEach(function(f, i){
+    if(f.sub){ if(open) h += '</div>'; h += '<div class="mf-sub">' + esc(f.sub) + '</div><div class="mf-grid">'; open = true; return; }
+    var v = mfGet(I, f.p);
+    h += '<div class="field"><label for="mf-in-' + i + '">' + esc(f.label) + '</label><input type="text" id="mf-in-' + i + '" data-mfi="' + i + '"' + (f.num ? ' inputmode="decimal"' : '') +
+      ' value="' + esc(v === null || v === undefined ? '' : v) + '"></div>';
+  });
+  if(open) h += '</div>';
+  h += '<div class="mf-sub">Reimbursements due to Middleton</div><div id="mf-reimb"></div><button class="add-row-btn" type="button" id="mf-btn-reimb-add">+ Add reimbursement</button>';
+  h += '<div class="mf-sub">Slide text</div>';
+  MF_TEXT_FIELDS.forEach(function(f, i){
+    var v = mfGet(I, f.p);
+    h += '<div class="field"><label for="mf-tx-' + i + '">' + esc(f.label) + '</label><textarea id="mf-tx-' + i + '" data-mft="' + i + '" rows="2">' + esc(v || '') + '</textarea>' +
+      (f.hint ? '<div class="mf-hint">' + esc(f.hint) + '</div>' : '') + '</div>';
+  });
+  el.innerHTML = h;
+  mfRenderReimb();
+}
+function mfRenderReimb(){
+  var el = document.getElementById('mf-reimb');
+  if(!el) return;
+  var list = (mf.inputs.middleton && mf.inputs.middleton.reimbursements) || [];
+  el.innerHTML = list.map(function(r, i){
+    return '<div class="mf-reimb"><input type="text" placeholder="Vendor" data-rb="' + i + '" data-rk="vendor" value="' + esc(r.vendor || '') + '">' +
+      '<input type="text" placeholder="Contract $" inputmode="decimal" data-rb="' + i + '" data-rk="contract" value="' + esc(r.contract === undefined ? '' : r.contract) + '">' +
+      '<input type="text" placeholder="Due" data-rb="' + i + '" data-rk="due" value="' + esc(r.due || '') + '">' +
+      '<label><input type="checkbox" data-rb="' + i + '" data-rk="paid_in_full"' + (r.paid_in_full ? ' checked' : '') + '>Paid in full</label>' +
+      '<button class="row-x" type="button" data-rbx="' + i + '" title="Remove">&times;</button></div>';
+  }).join('') || '<div class="mf-hint">None</div>';
+}
+function mfOnInputEvent(e){
+  var t = e.target;
+  if(!mf.inputs) return;
+  if(t.hasAttribute('data-mfi')){
+    var f = MF_INPUT_FIELDS[parseInt(t.getAttribute('data-mfi'), 10)];
+    if(f.num){
+      var n = mfParseNum(t.value);
+      if(n === null && f.nullable){ mfSet(mf.inputs, f.p, null); t.style.borderColor = ''; }
+      else if(n === null || isNaN(n)){ t.style.borderColor = '#E24B4A'; return; }
+      else { mfSet(mf.inputs, f.p, n); t.style.borderColor = ''; }
+    } else { mfSet(mf.inputs, f.p, t.value); }
+    mfSaveInputs();
+  } else if(t.hasAttribute('data-mft')){
+    mfSet(mf.inputs, MF_TEXT_FIELDS[parseInt(t.getAttribute('data-mft'), 10)].p, t.value);
+    mfSaveInputs();
+  } else if(t.hasAttribute('data-rb')){
+    var r = mf.inputs.middleton.reimbursements[parseInt(t.getAttribute('data-rb'), 10)], k = t.getAttribute('data-rk');
+    if(k === 'paid_in_full'){ r.paid_in_full = t.checked; }
+    else if(k === 'contract'){ var c = mfParseNum(t.value); if(c === null || isNaN(c)){ t.style.borderColor = '#E24B4A'; return; } t.style.borderColor = ''; r.contract = c; }
+    else { r[k] = t.value; }
+    mfSaveInputs();
+  }
+}
+function mfOnInputsClick(e){
+  var t = e.target;
+  if(t.id === 'mf-btn-reimb-add'){
+    mf.inputs.middleton = mf.inputs.middleton || {};
+    mf.inputs.middleton.reimbursements = mf.inputs.middleton.reimbursements || [];
+    mf.inputs.middleton.reimbursements.push({ vendor: '', contract: 0, paid_in_full: false, due: '' });
+    mfRenderReimb(); mfSaveInputs();
+  } else if(t.hasAttribute && t.hasAttribute('data-rbx')){
+    var i = parseInt(t.getAttribute('data-rbx'), 10), r = mf.inputs.middleton.reimbursements[i];
+    showModal('Remove reimbursement?', 'Remove ' + (r.vendor || 'this row') + ' from the reimbursements?', { okText: 'Remove' }, function(ok){
+      if(!ok) return;
+      mf.inputs.middleton.reimbursements.splice(i, 1); mfRenderReimb(); mfSaveInputs();
+    });
+  }
+}
+
+/* ---------------- generate ---------------- */
+function mfMissing(){
+  var m = [];
+  if(!mf.loaded) m.push('saved settings (still loading)');
+  if(!mf.names) m.push('account names (setup file)');
+  if(!mf.budget) m.push('the budget export');
+  MF_SLOTS.forEach(function(sl){ if(sl.req && !mf.files[sl.kind]) m.push(sl.label); });
+  return m;
+}
+function mfUpdateGenerateHint(){
+  var el = document.getElementById('mf-generate-hint');
+  if(!el) return;
+  var m = mfMissing();
+  el.textContent = m.length ? 'Still needed: ' + m.join(', ') + '.' : 'Ready.';
+}
+function mfPrevYm(ym){ var y = parseInt(ym.slice(0, 4), 10), m = parseInt(ym.slice(5, 7), 10) - 1; if(m === 0){ m = 12; y -= 1; } return y + '-' + ('0' + m).slice(-2); }
+function mfZeroPrior(S){
+  var z = { giving: { y: 0 }, direct: { y: 0, yb: 0 }, alloc: { y: 0 } }, loc = {};
+  Object.keys(S.locations.groups).forEach(function(k){ loc[k] = JSON.parse(JSON.stringify(z)); });
+  return { loc: loc, personnel: { y: 0 } };
+}
+function mfFillTokens(t, d, I){
+  var P = d.period, M = I.middleton || {}, c = String(M.completion || '').split('-');
+  var comp = c.length === 2 ? MF.MONTHS[parseInt(c[1], 10) - 1] + ' ' + c[0] : '';
+  return String(t || '').replace(/\{print_plant_as_of\}/g, I.print_plant_as_of || '').replace(/\{middleton_as_of\}/g, I.middleton_as_of || '')
+    .replace(/\{books_as_of\}/g, P.month.slice(0, 3) + ' ' + P.day).replace(/\{lender_drawn_as_of\}/g, M.lender_drawn_as_of || '').replace(/\{completion\}/g, comp);
+}
+function mfGenerate(){
+  var miss = mfMissing();
+  if(miss.length){ setStatus('mf-gen-status', 'Still needed: ' + miss.join(', ') + '.', 'error'); return; }
+  setStatus('mf-gen-status', 'Generating...', 'loading');
+  var S = mf.settings, dim = mf.files.dimension;
+  var ym = dim.period, pym = mfPrevYm(ym);
+  var priorP = (parseInt(ym.slice(5, 7), 10) === 1) ? Promise.resolve(mfZeroPrior(S)) :
+    sbGet('mf_month_' + pym).then(function(v){ if(!v) throw new Error('There is no saved month record for ' + pym + '. Save last month\u2019s record (or load it from the setup file) first.'); return v; });
+  priorP.then(function(prior){
+    var src = {
+      names: mf.names, prior: prior,
+      dim: MF.parseDimension(dim.rows, mf.names),
+      gl: mf.files.gl.gl,
+      budget: mf.budget,
+      cbf: MF.parseCBF(mf.files.cbf.rows),
+      ccb: MF.parseCCB(mf.files.ccb.rows),
+      toc: MF.parseTOC(MF.sheetRows(mf.files.toc.wb.Sheets[mf.files.toc.wb.SheetNames[0]]))
+    };
+    var inp = JSON.parse(JSON.stringify(mf.inputs));
+    var d = MF.buildReport(src, inp, S, null);
+    mf.defaultNarrative = JSON.parse(JSON.stringify(d.narrative));
+    mf.src = src; mf.ym = ym; mf.result = d;
+    mf.review = MF.buildReview(src, S);
+    mf.hints = MF.narrativeHints(d, src, S);
+    mf.reviewDefault = MFR.reviewDraft(mf.review, d, inp, S, { hasPriorYear: !!mf.priorYear, hasAging: !!mf.files.aging, hasBillcom: !!mf.files.billcom });
+    var saved = mf.inputs.review_overrides && mf.inputs.review_overrides[ym];
+    mf.reviewDraft = saved ? JSON.parse(JSON.stringify(saved)) : JSON.parse(JSON.stringify(mf.reviewDefault));
+    mfRenderChecks(); mfRenderSummary(); mfRenderNarrative(); mfRenderReview();
+    ['mf-narrative-card', 'mf-review-card', 'mf-download-card'].forEach(function(id){ document.getElementById(id).classList.add('show'); });
+    var diffs = mfAllChecks().filter(function(c){ return c.k === 'DIFF'; }).length;
+    setStatus('mf-gen-status', diffs ? diffs + (diffs === 1 ? ' check shows' : ' checks show') + ' DIFF. Resolve before using the report.' : 'Generated. All checks are OK.', diffs ? 'error' : 'success');
+  }).catch(function(e){
+    console.error('mf generate', e);
+    setStatus('mf-gen-status', (e && e.mfStop ? 'Stopped: ' : 'Something went wrong: ') + (e && e.message ? e.message : e), 'error');
+  });
+}
+function mfAllChecks(){
+  var d = mf.result, out = [];
+  (d.checks || []).forEach(function(c){ var m = /^(OK|DIFF|PEND|INFO)\s+(.*)$/.exec(c); out.push(m ? { k: m[1], t: m[2] } : { k: 'INFO', t: c }); });
+  (d.construction_funding.checks || []).forEach(function(c){ var m = /^(OK|DIFF|PEND|INFO)\s+(.*)$/.exec(c); out.push(m ? { k: m[1], t: m[2] } : { k: 'INFO', t: c }); });
+  if(!mf.files.middleton) out.push({ k: 'PEND', t: 'Middleton Summary not supplied (context only; the figures come from the books and the inputs).' });
+  return out;
+}
+function mfRenderChecks(){
+  document.getElementById('mf-checks').innerHTML = '<div class="mf-sub">Checks</div>' + mfAllChecks().map(function(c){
+    return '<div class="mf-check ' + c.k.toLowerCase() + '"><b>' + c.k + '</b><span>' + esc(c.t) + '</span></div>';
+  }).join('');
+}
+function mfRenderSummary(){
+  var d = mf.result, M = MF.money, CF = d.construction_funding;
+  var row = function(l, a, b){ return '<tr><td>' + esc(l) + '</td><td>' + a + '</td><td>' + b + '</td></tr>'; };
+  var mid = CF.rows[1];
+  document.getElementById('mf-summary').innerHTML = '<table class="mf-sum"><tr><th>' + esc(d.period.month + ' ' + d.period.year) + '</th><th>Month</th><th>YTD</th></tr>' +
+    row('Giving', M(d.giving.m), M(d.giving.y)) + row('Budgeted giving', M(d.giving.mb), M(d.giving.yb)) +
+    row('Expenses (YTD adjusted)', M(d.expenses.m), M(d.exp_adj_y)) + row('Net', M(d.net.m), M(d.net.y)) +
+    row('Net vs budget', M(d.net.m - d.net.mb, true), M(d.net.y - d.net.yb, true)) +
+    row('Cash total / General', M(d.cash.total), M(d.cash.general)) +
+    row('Middleton loan to draw / at completion', M(mid.loan), M(mid.at_completion)) + '</table>';
+}
+
+/* ---------------- narrative review ---------------- */
+function mfNarrative(){
+  var nar = JSON.parse(JSON.stringify(mf.defaultNarrative));
+  var o = (mf.inputs.narrative_overrides || {})[mf.ym];
+  return MF.applyOverrides(nar, o);
+}
+function mfRenderNarrative(){
+  document.getElementById('mf-hints').innerHTML = mf.hints.map(function(t){ return '<div class="mfa-hint mf-hintbox">' + esc(t) + '</div>'; }).join('');
+  var nar = mfNarrative(), o = (mf.inputs.narrative_overrides || {})[mf.ym] || {}, h = '<div class="mf-sub">Executive summary</div>';
+  nar.exec.forEach(function(hb, i){
+    var ed = o.exec && o.exec[i];
+    h += '<div class="mf-nar"><input type="text" data-nar="exec" data-ni="' + i + '" data-np="0" value="' + esc(hb[0]) + '"><textarea rows="3" data-nar="exec" data-ni="' + i + '" data-np="1">' + esc(hb[1]) + '</textarea>' +
+      (ed ? '<div class="mf-edited">Edited for this month</div>' : '') + '</div>';
+  });
+  h += '<div class="mf-sub">Campus summary</div>';
+  mf.settings.locations.campuses.forEach(function(c){
+    var hb = nar.campus[c], ed = o.campus && o.campus[c];
+    h += '<div class="mf-nar"><label>' + esc(c) + '</label><input type="text" data-nar="campus" data-ni="' + esc(c) + '" data-np="0" value="' + esc(hb[0]) + '"><textarea rows="3" data-nar="campus" data-ni="' + esc(c) + '" data-np="1">' + esc(hb[1]) + '</textarea>' +
+      (ed ? '<div class="mf-edited">Edited for this month</div>' : '') + '</div>';
+  });
+  document.getElementById('mf-narrative').innerHTML = h;
+}
+function mfOnNarrativeInput(e){
+  var t = e.target;
+  if(!t.hasAttribute('data-nar') || !mf.ym) return;
+  var grp = t.getAttribute('data-nar'), key = t.getAttribute('data-ni'), part = parseInt(t.getAttribute('data-np'), 10);
+  mf.inputs.narrative_overrides = mf.inputs.narrative_overrides || {};
+  var o = mf.inputs.narrative_overrides[mf.ym] = mf.inputs.narrative_overrides[mf.ym] || {};
+  var cur = mfNarrative(), pair = grp === 'exec' ? cur.exec[parseInt(key, 10)] : cur.campus[key];
+  pair = [pair[0], pair[1]]; pair[part] = t.value;
+  var def = grp === 'exec' ? mf.defaultNarrative.exec[parseInt(key, 10)] : mf.defaultNarrative.campus[key];
+  o[grp] = o[grp] || {};
+  if(pair[0] === def[0] && pair[1] === def[1]){ delete o[grp][key]; } else { o[grp][key] = pair; }
+  mfSaveInputs();
+}
+function mfResetNarrative(){
+  if(!mf.ym) return;
+  showModal('Reset the bullets?', 'This replaces your edits for this month with the default wording.', { okText: 'Reset' }, function(ok){
+    if(!ok) return;
+    if(mf.inputs.narrative_overrides){ delete mf.inputs.narrative_overrides[mf.ym]; }
+    mfSaveInputs(); mfRenderNarrative();
+  });
+}
+
+/* ---------------- close review ---------------- */
+function mfRenderReview(){
+  var R = mf.reviewDraft, h = '';
+  h += '<div class="field"><label>Status line</label><textarea rows="2" data-rv="status">' + esc(R.status) + '</textarea></div>';
+  h += '<div class="mf-sub">' + esc(R.fixHeading) + '</div><div class="mf-rhead"><span>Item</span><span>Amount</span><span>Action</span></div>';
+  R.fix.forEach(function(r, i){
+    h += '<div class="mf-rrow"><input type="checkbox" data-rv="fix" data-ri="' + i + '" data-rk="include"' + (r.include ? ' checked' : '') + ' title="Include in the document">' +
+      '<textarea rows="2" data-rv="fix" data-ri="' + i + '" data-rk="item">' + esc(r.item) + '</textarea><textarea rows="2" data-rv="fix" data-ri="' + i + '" data-rk="amount">' + esc(r.amount) + '</textarea>' +
+      '<textarea rows="2" data-rv="fix" data-ri="' + i + '" data-rk="action">' + esc(r.action) + '</textarea></div>';
+  });
+  h += '<div class="mf-sub">Coding habits to fix at the source</div><div class="mf-rhead"><span>Pattern</span><span>Size</span><span>Suggested fix</span></div>';
+  R.habits.forEach(function(r, i){
+    h += '<div class="mf-rrow"><input type="checkbox" data-rv="habits" data-ri="' + i + '" data-rk="include"' + (r.include ? ' checked' : '') + ' title="Include in the document">' +
+      '<textarea rows="2" data-rv="habits" data-ri="' + i + '" data-rk="pattern">' + esc(r.pattern) + '</textarea><textarea rows="2" data-rv="habits" data-ri="' + i + '" data-rk="size">' + esc(r.size) + '</textarea>' +
+      '<textarea rows="2" data-rv="habits" data-ri="' + i + '" data-rk="fix">' + esc(r.fix) + '</textarea></div>';
+  });
+  h += '<div class="mf-sub">Export settings needed</div>';
+  R.exports.forEach(function(r, i){
+    h += '<div class="mf-rrow"><input type="checkbox" data-rv="exports" data-ri="' + i + '" data-rk="include"' + (r.include ? ' checked' : '') + '>' +
+      '<textarea rows="1" data-rv="exports" data-ri="' + i + '" data-rk="label">' + esc(r.label) + '</textarea><span></span><textarea rows="2" data-rv="exports" data-ri="' + i + '" data-rk="text">' + esc(r.text) + '</textarea></div>';
+  });
+  h += '<div class="field" style="margin-top:10px;"><label>More export notes (one per line)</label><textarea rows="2" data-rv="extra">' + esc(R.extra || '') + '</textarea></div>';
+  document.getElementById('mf-review').innerHTML = h;
+}
+function mfOnReviewInput(e){
+  var t = e.target;
+  if(!t.hasAttribute('data-rv') || !mf.reviewDraft) return;
+  var grp = t.getAttribute('data-rv');
+  if(grp === 'status' || grp === 'extra'){ mf.reviewDraft[grp] = t.value; }
+  else { var r = mf.reviewDraft[grp][parseInt(t.getAttribute('data-ri'), 10)], k = t.getAttribute('data-rk'); r[k] = (k === 'include') ? t.checked : t.value; }
+  mf.inputs.review_overrides = mf.inputs.review_overrides || {};
+  mf.inputs.review_overrides[mf.ym] = mf.reviewDraft;
+  mfSaveInputs();
+}
+function mfResetReview(){
+  if(!mf.ym) return;
+  showModal('Reset the close review?', 'This replaces your edits for this month with the default wording.', { okText: 'Reset' }, function(ok){
+    if(!ok) return;
+    if(mf.inputs.review_overrides){ delete mf.inputs.review_overrides[mf.ym]; }
+    mf.reviewDraft = JSON.parse(JSON.stringify(mf.reviewDefault));
+    mfSaveInputs(); mfRenderReview();
+  });
+}
+
+/* ---------------- downloads and month record ---------------- */
+function mfFinalData(){
+  var d = JSON.parse(JSON.stringify(mf.result));
+  d.narrative = mfNarrative();
+  return d;
+}
+function mfDownloadBlob(blob, name){
+  var url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+function mfDownloadDeck(){
+  if(!mf.result) return;
+  setStatus('mf-dl-status', 'Building the board deck...', 'loading');
+  var d = mfFinalData(), inp = JSON.parse(JSON.stringify(mf.inputs));
+  inp.construction_subtitle = mfFillTokens(inp.construction_subtitle, d, inp);
+  try {
+    var pptx = MFR.buildDeck(d, inp, mf.settings);
+    pptx.writeFile({ fileName: d.period.month + ' ' + d.period.year + ' Financial Report.pptx', compression: true }).then(function(){
+      setStatus('mf-dl-status', 'Board deck downloaded. It opens in PowerPoint and every slide can be edited.', 'success');
+    }).catch(function(e){ setStatus('mf-dl-status', 'The deck could not be built: ' + e.message, 'error'); });
+  } catch(e){ console.error('mf deck', e); setStatus('mf-dl-status', 'The deck could not be built: ' + e.message, 'error'); }
+}
+function mfDownloadReview(){
+  if(!mf.result) return;
+  try {
+    var doc = MFR.buildReviewDoc(mf.reviewDraft), P = mf.result.period;
+    docx.Packer.toBlob(doc).then(function(blob){
+      mfDownloadBlob(blob, P.month + ' ' + P.year + ' Finance Team Close Review.docx');
+      setStatus('mf-dl-status', 'Close review downloaded.', 'success');
+    }).catch(function(e){ setStatus('mf-dl-status', 'The close review could not be built: ' + e.message, 'error'); });
+  } catch(e){ console.error('mf review', e); setStatus('mf-dl-status', 'The close review could not be built: ' + e.message, 'error'); }
+}
+function mfSaveMonth(){
+  if(!mf.result) return;
+  var ym = mf.ym, d = mfFinalData();
+  var diffs = mfAllChecks().filter(function(c){ return c.k === 'DIFF'; }).length;
+  var go = function(){
+    setStatus('mf-dl-status', 'Saving the ' + ym + ' record...', 'loading');
+    sbSet('mf_month_' + ym, d).then(function(ok){
+      if(!ok){ setStatus('mf-dl-status', 'The month record was not saved. Check the sync message at the top.', 'error'); return; }
+      if(mf.monthList.indexOf(ym) < 0){ mf.monthList.push(ym); mf.monthList.sort(); }
+      return sbSet('mf_month_list', mf.monthList).then(function(ok2){
+        mfRenderAnnual();
+        setStatus('mf-dl-status', ok2 ? 'Saved the ' + d.period.month + ' ' + d.period.year + ' record. Next month uses it.' : 'The record saved, but the list of months did not. Try saving again.', ok2 ? 'success' : 'error');
+      });
+    });
+  };
+  var msg = (mf.monthList.indexOf(ym) >= 0 ? 'A record for ' + ym + ' is already saved and will be replaced. ' : '') + (diffs ? diffs + ' check(s) show DIFF. ' : '');
+  if(msg){ showModal('Save month record?', msg + 'Save anyway?', { okText: 'Save' }, function(ok){ if(ok) go(); }); }
+  else { go(); }
+}
+
+/* ---------------- settings ---------------- */
+function mfRenderSettings(){
+  var ta = document.getElementById('mf-settings-json');
+  if(ta && mf.settings) ta.value = JSON.stringify(mf.settings, null, 2);
+}
+function mfSaveSettings(){
+  var t = document.getElementById('mf-settings-json').value, j;
+  try { j = JSON.parse(t); } catch(e){ setStatus('mf-settings-status', 'That is not valid JSON: ' + e.message, 'error'); return; }
+  try { new RegExp(MF.settingsWith(j).review.reclass_pattern, 'i'); } catch(e){ setStatus('mf-settings-status', 'The reclass pattern is not valid: ' + e.message, 'error'); return; }
+  mf.settings = MF.settingsWith(j);
+  sbSet('mf_settings', j).then(function(ok){ setStatus('mf-settings-status', ok ? 'Settings saved. Generate again to use them.' : 'Not saved. Check the sync message at the top.', ok ? 'success' : 'error'); });
+}
+function mfResetSettings(){
+  showModal('Reset settings?', 'This replaces the saved rule settings with the built-in defaults.', { okText: 'Reset' }, function(ok){
+    if(!ok) return;
+    mf.settings = MF.settingsWith({});
+    mfRenderSettings();
+    sbSet('mf_settings', {}).then(function(ok2){ setStatus('mf-settings-status', ok2 ? 'Settings reset to the defaults.' : 'Not saved. Check the sync message at the top.', ok2 ? 'success' : 'error'); });
+  });
+}
+
+function wireMonthlyFinancials(){
+  var guard = function(fn){ return function(e){ try { fn(e); } catch(err){ setStatus('mf-annual-status', err.message, 'error'); } }; };
+  var fileInput = function(id, fn){ on(id, 'change', guard(function(e){ var f = e.target.files && e.target.files[0]; if(f) fn(f); e.target.value = ''; })); };
+  fileInput('mf-file-budget', mfOnBudgetFile);
+  fileInput('mf-file-prioryear', mfOnPriorYearFile);
+  fileInput('mf-file-setup', mfOnSetupFile);
+  on('mf-file-monthly', 'change', function(e){ mfOnMonthlyFiles(e.target.files); e.target.value = ''; });
+  var drop = document.getElementById('mf-drop');
+  if(drop){
+    drop.addEventListener('dragover', function(e){ e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', function(){ drop.classList.remove('over'); });
+    drop.addEventListener('drop', function(e){ e.preventDefault(); drop.classList.remove('over'); mfOnMonthlyFiles(e.dataTransfer && e.dataTransfer.files); });
+  }
+  on('mf-btn-reset', 'click', mfResetMonthly);
+  on('mf-inputs', 'input', mfOnInputEvent);
+  on('mf-inputs', 'change', mfOnInputEvent);
+  on('mf-inputs', 'click', mfOnInputsClick);
+  on('mf-btn-generate', 'click', mfGenerate);
+  on('mf-narrative', 'input', mfOnNarrativeInput);
+  on('mf-btn-nar-reset', 'click', mfResetNarrative);
+  on('mf-review', 'input', mfOnReviewInput);
+  on('mf-review', 'change', mfOnReviewInput);
+  on('mf-btn-rev-reset', 'click', mfResetReview);
+  on('mf-btn-deck', 'click', mfDownloadDeck);
+  on('mf-btn-review', 'click', mfDownloadReview);
+  on('mf-btn-save-month', 'click', mfSaveMonth);
+  on('mf-btn-settings-save', 'click', mfSaveSettings);
+  on('mf-btn-settings-reset', 'click', mfResetSettings);
+  window.addEventListener('pagehide', function(){ mf.files = {}; mf.src = null; });
+}
+/* MF-UI-END */
+
 function on(id, evt, fn){
   var el = document.getElementById(id);
   if(el){ el.addEventListener(evt, fn); }
@@ -3006,6 +4915,7 @@ function loadAll(){
     renderBiblePlan();
     sbLoadOk = true;
     setSync('synced', 'Synced');
+    try { if(mf.shown && !mf.loaded) mfLoad(); } catch(e){ console.error('monthly financials load', e); }
   }).catch(function(){
     setSync('error', 'Some data failed to load — refresh to retry');
     try { renderAgendaSections(); } catch(e){}
@@ -3019,6 +4929,7 @@ function loadAll(){
 document.addEventListener('DOMContentLoaded', function(){
   try { initTabsFallback(); } catch(e){ console.error('tabs fallback', e); }
   try { wireButtons(); } catch(e){ console.error('wireButtons', e); }
+  try { wireMonthlyFinancials(); } catch(e){ console.error('monthly financials wiring', e); }
   try {
     if(!agendaList.length){
       agendaList = [{key:'exec_agenda', name:'Executive Team Meeting'}];
