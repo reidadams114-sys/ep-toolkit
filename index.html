@@ -3013,6 +3013,15 @@ var MF = (function(){
     return String(v).trim();
   }
   function num(v){ return (typeof v === 'number' && isFinite(v)) ? v : 0; }
+  /* Budget cells: Sage writes negatives as "(257.48)". Some file formats reach us as that text,
+     so read accounting-style text as a number instead of dropping it as 0. */
+  function budNum(v){
+    if(typeof v !== 'string') return num(v);
+    var t = v.replace(/[$,\s]/g, ''), m = /^(\()?(-)?(\d+(?:\.\d+)?|\.\d+)(\))?$/.exec(t);
+    if(!m || !!m[1] !== !!m[4]) return 0;
+    var n = Number(m[3]);
+    return (m[1] || m[2]) ? -n : n;
+  }
   function rnd(v){
     if(v === null || v === undefined) return 0;
     var n = Math.floor(Math.abs(v) + 0.5);
@@ -3202,7 +3211,7 @@ var MF = (function(){
       if(typeof row[1] !== 'number') continue;
       var a = Math.trunc(row[1]), l = s(row[3]), k = a + '|' + l;
       if(!map[k]){ map[k] = [a, l, [0,0,0,0,0,0,0,0,0,0,0,0]]; keys.push(k); }
-      for(var m = 0; m < 12; m++){ map[k][2][m] += num(row[6 + m]); }
+      for(var m = 0; m < 12; m++){ map[k][2][m] += budNum(row[6 + m]); }
     }
     var mh = s(cell(rows, 1, 6)), ym = /(\d{4})/.exec(mh);
     return { year: ym ? parseInt(ym[1], 10) : null, lines: keys.map(function(k){ return map[k]; }) };
