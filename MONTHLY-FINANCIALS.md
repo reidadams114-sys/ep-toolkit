@@ -21,7 +21,7 @@ downloads and **Save month record**.
 - **Monthly files** are read in the browser and held in memory only. They are never uploaded or
   saved, and they are cleared by "Clear monthly files" or by closing the page.
 - **Saved to Supabase `toolkit_data`**, behind the same sign-in and row-level security as the rest of
-  the toolkit (see `SECURITY-SETUP.md`):
+  the toolkit:
 
   | Key | Contents |
   |---|---|

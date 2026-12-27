@@ -5,124 +5,124 @@ Index · HTML
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EP Leadership Toolkit</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f5f4f0;color:#1a1a1a;font-size:16px;}
-.top-bar{background:#1a1a1a;padding:0 20px;display:flex;align-items:center;overflow-x:auto;min-height:52px;}
-.top-bar h1{color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;margin-right:20px;padding:16px 0;}
-.tab-btn{background:none;border:none;border-bottom:2px solid transparent;color:#888;font-size:13px;padding:16px 13px;cursor:pointer;white-space:nowrap;font-family:inherit;}
-.tab-btn:hover{color:#ccc;}
-.tab-btn.active{color:#fff;border-bottom-color:#fff;}
-.sync-bar{background:#222;padding:4px 20px;display:flex;align-items:center;gap:8px;font-size:11px;color:#666;}
-.sync-dot{width:6px;height:6px;border-radius:50%;background:#aaa;flex-shrink:0;}
-.sync-dot.synced{background:#639922;}.sync-dot.syncing{background:#EF9F27;}.sync-dot.error{background:#E24B4A;}
-.panel{display:none;padding:20px;max-width:940px;margin:0 auto;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f5f1;color:#1c1c1c;font-size:16px;line-height:1.5;}
+body.locked .top-bar,body.locked .sync-bar,body.locked .unsaved-bar,body.locked .panel{visibility:hidden;}
+.top-bar{background:#f7f5f1;padding:10px 24px 0;display:flex;align-items:flex-end;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid #e8e5df;min-height:58px;}
+.top-bar h1{color:#1a1a1a;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;margin-right:18px;padding:14px 0 16px;}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;color:#9a958c;font-size:13px;padding:14px 12px 12px;cursor:pointer;white-space:nowrap;font-family:inherit;}
+.tab-btn:hover{color:#1a1a1a;}
+.tab-btn.active{color:#1a1a1a;border-bottom-color:#1a1a1a;}
+.sync-bar{background:#f7f5f1;padding:8px 24px;display:flex;align-items:center;gap:8px;font-size:12px;color:#9a958c;border-bottom:1px solid #efece6;}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:#c8c2b8;flex-shrink:0;}
+.sync-dot.synced{background:#639922;}.sync-dot.syncing{background:#b0893e;}.sync-dot.error{background:#a33b32;}
+.panel{display:none;padding:28px 20px 56px;max-width:820px;margin:0 auto;}
 .panel.active{display:block;}
-.card{background:#fff;border-radius:12px;border:.5px solid #e0ddd6;padding:16px 18px;margin-bottom:14px;}
-.slabel{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#666;margin-bottom:10px;padding-bottom:8px;border-bottom:.5px solid #eee;display:block;}
-input[type=text],textarea,select{width:100%;border:.5px solid #ddd;border-radius:8px;padding:10px 12px;font-size:16px;font-family:inherit;color:#1a1a1a;background:#fff;outline:none;-webkit-appearance:none;}
-input[type=text]:focus,textarea:focus,select:focus{border-color:#1a1a1a;}
-textarea{resize:vertical;line-height:1.6;}
-label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;}
-.field{margin-bottom:12px;}
-.btn{display:inline-flex;align-items:center;padding:10px 16px;font-size:13px;font-family:inherit;border-radius:8px;cursor:pointer;border:.5px solid #ccc;background:#fff;color:#1a1a1a;min-height:44px;}
-.btn:hover{background:#f5f4f0;}
+.card{background:transparent;border:none;border-radius:0;padding:0 0 26px;margin-bottom:8px;border-bottom:1px solid #e8e5df;}
+.card:last-child{border-bottom:none;}
+.slabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#b0aaa0;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #e8e5df;display:block;}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],textarea,select{width:100%;border:none;border-bottom:1px solid #e4e0d8;border-radius:0;padding:10px 2px;font-size:16px;font-family:inherit;color:#1a1a1a;background:transparent;outline:none;-webkit-appearance:none;}
+input[type=text]:focus,input[type=email]:focus,input[type=password]:focus,input[type=date]:focus,input[type=number]:focus,textarea:focus,select:focus{border-bottom-color:#1a1a1a;}
+textarea{resize:vertical;line-height:1.7;}
+label{font-size:12px;color:#8a847a;display:block;margin-bottom:4px;font-weight:500;}
+.field{margin-bottom:16px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;font-size:13px;font-family:inherit;border-radius:0;cursor:pointer;border:1px solid #d9d3c9;background:transparent;color:#1a1a1a;min-height:44px;}
+.btn:hover{background:#efece6;}
 .btn-dark{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
 .btn-dark:hover{background:#333;}
-.btn-green{background:#639922;color:#fff;border-color:#639922;}
-.btn-green:hover{background:#527a1b;}
+.btn-green{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
+.btn-green:hover{background:#333;}
 .btn-sm{padding:7px 12px;font-size:12px;min-height:36px;}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
-.chip{padding:8px 14px;border-radius:99px;font-size:13px;font-weight:500;border:.5px solid #ddd;background:#fff;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:7px;font-family:inherit;}
-.chip.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
-.chip .chip-x{font-size:12px;color:#bbb;cursor:pointer;padding:0 2px;line-height:1;}
-.chip.active .chip-x{color:#777;}
-.chip .chip-x:hover{color:#E24B4A;}
-.chip-add{border-style:dashed;color:#888;}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.chips{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:22px;border-bottom:1px solid #e8e5df;padding-bottom:8px;}
+.chip{padding:8px 0;border-radius:0;font-size:14px;font-weight:500;border:none;border-bottom:2px solid transparent;background:transparent;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:7px;font-family:inherit;color:#8a847a;}
+.chip.active{background:transparent;color:#1a1a1a;border-bottom-color:#1a1a1a;}
+.chip .chip-x{font-size:12px;color:#c2bbb0;cursor:pointer;padding:0 2px;line-height:1;}
+.chip.active .chip-x{color:#8a847a;}
+.chip .chip-x:hover{color:#a33b32;}
+.chip-add{border:none;color:#8a847a;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;}
 @media(max-width:640px){.two-col{grid-template-columns:1fr;}}
-.sbar{padding:10px 14px;border-radius:8px;font-size:13px;margin-top:10px;display:none;}
+.sbar{padding:10px 0;border-radius:0;font-size:13px;margin-top:10px;display:none;}
 .sbar.show{display:block;}
-.sbar.success{background:#eaf3de;color:#3B6D11;}
-.sbar.error{background:#fcebeb;color:#791F1F;}
-.sbar.loading{background:#f5f4f0;color:#666;}
-.mi{border:.5px solid #e0ddd6;border-radius:10px;margin-bottom:10px;overflow:hidden;}
-.mi-hdr{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fafaf8;cursor:pointer;}
-.mi-hdr span{font-size:13px;font-weight:500;flex:1;}
-.mi-hdr small{font-size:11px;color:#999;}
-.mi-body{padding:12px 14px;border-top:.5px solid #e0ddd6;}
-.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+.sbar.success{background:transparent;color:#3B6D11;}
+.sbar.error{background:transparent;color:#791F1F;}
+.sbar.loading{background:transparent;color:#8a847a;}
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(28,28,28,.45);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
 .modal-bg.open{display:flex;}
-.modal{background:#fff;border-radius:14px;padding:20px;max-width:420px;width:100%;}
-.modal h3{font-size:16px;font-weight:600;margin-bottom:8px;}
-.modal p{font-size:14px;color:#555;margin-bottom:16px;}
+.modal{background:#fff;border-radius:0;padding:24px;max-width:420px;width:100%;}
+.modal h3{font-size:18px;font-weight:600;margin-bottom:8px;}
+.modal p{font-size:14px;color:#555;margin-bottom:16px;line-height:1.6;}
 .modal-btns{display:flex;gap:8px;justify-content:flex-end;}
-.auth-field{margin-bottom:10px;}.auth-field input{width:100%;}
-.auth-err{font-size:13px;color:#E24B4A;min-height:18px;margin-bottom:8px;}
-.unsaved-bar{display:none;background:#FCEBEB;color:#A32D2D;padding:8px 20px;font-size:13px;align-items:center;gap:12px;flex-wrap:wrap;}.unsaved-bar.show{display:flex;}.unsaved-bar button{font-size:12px;padding:4px 10px;border-radius:6px;border:.5px solid #A32D2D;background:#fff;color:#A32D2D;cursor:pointer;font-family:inherit;}
-.sync-signout{margin-left:auto;font-size:12px;color:#888;background:none;border:none;cursor:pointer;text-decoration:underline;display:none;}
-.otter-list{max-height:260px;overflow-y:auto;margin-top:8px;}
-.oi{padding:10px 12px;border:.5px solid #e0ddd6;border-radius:8px;margin-bottom:6px;cursor:pointer;}
-.oi:hover{background:#f5f4f0;}
-.oi.selected{border-color:#1a1a1a;background:#f9f8f5;}
-.oi-title{font-size:13px;font-weight:500;}
-.oi-date{font-size:11px;color:#999;}
-.copy-box{background:#f9f8f5;border:.5px solid #e0ddd6;border-radius:8px;padding:14px;font-size:13px;line-height:1.7;color:#333;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow-y:auto;}
-.copy-success{color:#639922;font-size:12px;display:none;}
- 
+.auth-field{margin-bottom:12px;}.auth-field input{width:100%;}
+.auth-err{font-size:13px;color:#a33b32;min-height:18px;margin-bottom:8px;}
+.unsaved-bar{display:none;background:#f8ece8;color:#8a332c;padding:10px 24px;font-size:13px;align-items:center;gap:12px;flex-wrap:wrap;}.unsaved-bar.show{display:flex;}.unsaved-bar button{font-size:12px;padding:4px 10px;border-radius:0;border:1px solid #8a332c;background:transparent;color:#8a332c;cursor:pointer;font-family:inherit;}
+.sync-signout{margin-left:auto;font-size:12px;color:#8a847a;background:none;border:none;cursor:pointer;text-decoration:underline;display:none;}
+.copy-box{background:#f9f8f5;border:none;border-left:2px solid #ddd;border-radius:0;padding:14px;font-size:13px;line-height:1.7;color:#333;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow-y:auto;}
+.copy-success{color:#3B6D11;font-size:12px;display:none;}
+.mi{border:none;border-bottom:1px solid #e8e5df;border-radius:0;margin-bottom:0;overflow:visible;}
+.mi-hdr{display:flex;align-items:center;gap:10px;padding:12px 0;background:transparent;cursor:pointer;}
+.mi-hdr span{font-size:14px;font-weight:600;flex:1;}
+.mi-hdr small{font-size:12px;color:#9a958c;}
+.mi-body{padding:4px 0 12px;border-top:none;}
+.list-row input,.iw-row input{border-bottom:1px solid #efece6;}
+.muted-note{font-size:13px;color:#8a847a;line-height:1.6;}
+
 /* Metrics */
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-@media(max-width:640px){.mgrid{grid-template-columns:1fr 1fr;}}
-.mcell{background:#f9f8f5;border-radius:10px;padding:12px;position:relative;}
-.mlbl-input{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#888;border:none;background:transparent;outline:none;width:100%;padding:0;font-family:inherit;display:block;margin-bottom:6px;}
-.mval-row{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
-.mval-input{font-size:17px;font-weight:600;color:#1a1a1a;border:none;background:transparent;outline:none;flex:1;font-family:inherit;padding:0;}
-.mval-input.red{color:#E24B4A;}
-.msub-input{font-size:11px;color:#999;border:none;background:transparent;outline:none;width:100%;font-family:inherit;padding:0;display:block;}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;}
+.mcell{background:transparent;border-radius:0;padding:0 0 8px;position:relative;min-width:0;}
+textarea.mlbl-input,.mlbl-input{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#9a958c;border:none;background:transparent;outline:none;width:100%;padding:0;font-family:inherit;display:block;margin-bottom:6px;resize:none;line-height:1.35;overflow:hidden;min-height:28px;}
+.mval-row{display:flex;align-items:center;gap:6px;margin-bottom:3px;min-width:0;}
+.mval-input{font-size:18px;font-weight:600;color:#1a1a1a;border:none;background:transparent;outline:none;flex:1;min-width:0;font-family:inherit;padding:0;}
+.mval-input.red{color:#a33b32;}
+.msub-input{font-size:12px;color:#9a958c;border:none;background:transparent;outline:none;width:100%;font-family:inherit;padding:0;display:block;}
 .dot-btn{width:10px;height:10px;border-radius:50%;cursor:pointer;border:none;padding:0;outline:none;flex-shrink:0;}
-.dn{background:#ccc;}.dg{background:#639922;}.da{background:#EF9F27;}.dr{background:#E24B4A;}
-.mdivider{grid-column:1/-1;border:none;border-top:.5px solid #e0ddd6;margin:2px 0;}
-.mremove{position:absolute;bottom:5px;right:8px;font-size:10px;color:#ccc;cursor:pointer;background:none;border:none;padding:0;display:none;font-family:inherit;}
-.mcell:hover .mremove{display:block;}
-.mfooter{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:6px;}
-.mfooter-input{font-size:11px;color:#aaa;border:none;background:transparent;outline:none;flex:1;padding:0;font-family:inherit;}
-.addm-btn{font-size:11px;color:#888;border:.5px solid #ddd;border-radius:6px;padding:5px 10px;cursor:pointer;background:#fff;white-space:nowrap;font-family:inherit;}
-.addm-btn:hover{background:#f5f4f0;}
-.mtitle-input{font-size:18px;font-weight:600;border:none;background:transparent;outline:none;width:100%;font-family:inherit;color:#1a1a1a;padding:0;display:block;}
+.dn{background:#ccc;}.dg{background:#639922;}.da{background:#c4923a;}.dr{background:#a33b32;}
+.mdivider{grid-column:1/-1;border:none;border-top:1px solid #e8e5df;margin:2px 0;}
+.mremove{position:absolute;bottom:0;right:0;font-size:10px;color:#c2bbb0;cursor:pointer;background:none;border:none;padding:0;display:none;font-family:inherit;}
+.mcell:hover .mremove,.mcell:focus-within .mremove{display:block;}
+.mfooter{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding-top:6px;flex-wrap:wrap;}
+.mfooter-input{font-size:12px;color:#9a958c;border:none;background:transparent;outline:none;flex:1;min-width:140px;padding:0;font-family:inherit;}
+.addm-btn{font-size:12px;color:#8a847a;border:none;border-bottom:1px solid #d9d3c9;border-radius:0;padding:5px 0;cursor:pointer;background:transparent;white-space:nowrap;font-family:inherit;}
+.addm-btn:hover{color:#1a1a1a;}
+.mtitle-input{font-size:22px;font-weight:600;border:none;background:transparent;outline:none;width:100%;font-family:inherit;color:#1a1a1a;padding:0;display:block;line-height:1.3;}
 .mtitle-input:focus{border-bottom:1.5px solid #1a1a1a;}
- 
+.ag-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b0aaa0;margin-bottom:6px;}
+
 /* Generic sections engine (tab 2 + tab 3) */
-.sec{border:.5px solid #e0ddd6;border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden;}
-.sec-hdr{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#fafaf8;border-bottom:.5px solid #eee;}
-.sec-title-input{flex:1;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#555;border:none;background:transparent;outline:none;padding:4px 0;font-family:inherit;min-width:60px;}
-.sec-btn{background:none;border:none;color:#bbb;cursor:pointer;font-size:13px;padding:4px 6px;line-height:1;font-family:inherit;border-radius:5px;}
-.sec-btn:hover{color:#1a1a1a;background:#f0ede8;}
-.sec-btn.sec-del:hover{color:#E24B4A;}
-.sec-body{padding:10px 12px;}
+.sec{border:none;border-radius:0;margin-bottom:22px;background:transparent;overflow:visible;}
+.sec-hdr{display:flex;align-items:center;gap:6px;padding:8px 0;background:transparent;border-bottom:1px solid #e8e5df;}
+.sec-title-input{flex:1;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#b0aaa0;border:none;background:transparent;outline:none;padding:4px 0;font-family:inherit;min-width:60px;}
+.sec-btn{background:none;border:none;color:#c2bbb0;cursor:pointer;font-size:13px;padding:4px 6px;line-height:1;font-family:inherit;border-radius:0;}
+.sec-btn:hover{color:#1a1a1a;background:transparent;}
+.sec-btn.sec-del:hover{color:#a33b32;}
+.sec-body{padding:8px 0 4px;}
 .sec-tbl{width:100%;border-collapse:collapse;}
-.sec-tbl th{padding:0 6px 4px 6px;border-bottom:.5px solid #e0ddd6;}
-.sec-th-input{width:100%;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#888;border:none;background:transparent;outline:none;padding:2px 0;font-family:inherit;text-align:left;}
+.sec-tbl th{padding:0 6px 4px 0;border-bottom:1px solid #e8e5df;}
+.sec-th-input{width:100%;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#9a958c;border:none;background:transparent;outline:none;padding:2px 0;font-family:inherit;text-align:left;}
 .sec-tbl td{padding:0;}
-.sec-tbl td input{border:none;border-bottom:.5px solid #f0ede8;border-radius:0;padding:9px 6px;font-size:14px;width:100%;font-family:inherit;background:#fff;color:#1a1a1a;outline:none;}
-.sec-tbl td input:focus{border-bottom-color:#1a1a1a;background:#fafaf8;}
+.sec-tbl td input{border:none;border-bottom:1px solid #f0ede8;border-radius:0;padding:10px 6px 10px 0;font-size:15px;width:100%;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;}
+.sec-tbl td input:focus{border-bottom-color:#1a1a1a;background:transparent;}
 .sec-tbl tr:last-child td input{border-bottom:none;}
 .sec-tbl td.td-x{width:26px;text-align:center;vertical-align:middle;}
-.row-x{background:none;border:none;color:#ddd;cursor:pointer;font-size:15px;padding:0 3px;line-height:1;font-family:inherit;}
-.row-x:hover{color:#E24B4A;}
-.list-row{display:flex;align-items:center;gap:8px;padding:2px 0;border-bottom:.5px solid #f0ede8;}
+.row-x{background:none;border:none;color:#d5cfc4;cursor:pointer;font-size:15px;padding:0 3px;line-height:1;font-family:inherit;}
+.row-x:hover{color:#a33b32;}
+.list-row{display:flex;align-items:center;gap:8px;padding:2px 0;border-bottom:1px solid #f0ede8;}
 .list-row:last-of-type{border-bottom:none;}
-.list-dot{color:#ccc;font-size:9px;flex-shrink:0;}
-.list-row input{border:none;border-radius:0;padding:9px 2px;font-size:14px;width:100%;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;flex:1;}
-.list-row input:focus{background:#fafaf8;}
-.add-row-btn{font-size:12px;color:#888;border:none;background:none;cursor:pointer;padding:8px 2px 2px;font-family:inherit;}
+.list-dot{color:#cfc8bc;font-size:9px;flex-shrink:0;}
+.list-row input{border:none;border-bottom:1px solid #efece6;border-radius:0;padding:10px 2px;font-size:15px;width:100%;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;flex:1;}
+.list-row input:focus{background:transparent;}
+.add-row-btn{font-size:12px;color:#8a847a;border:none;background:none;cursor:pointer;padding:10px 2px 2px;font-family:inherit;}
 .add-row-btn:hover{color:#1a1a1a;}
-.sec-chooser{display:none;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding:12px;border:.5px dashed #ccc;border-radius:10px;background:#fafaf8;}
+.sec-chooser{display:none;gap:8px;flex-wrap:wrap;margin:12px 0;padding:0;border:none;border-radius:0;background:transparent;}
 .sec-chooser.open{display:flex;}
-.sec-text{width:100%;border:none;padding:4px 2px;font-size:14px;line-height:1.7;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;resize:vertical;min-height:70px;}
- 
-/* Manifesto */
+.sec-text{width:100%;border:none;padding:4px 2px;font-size:15px;line-height:1.7;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;resize:vertical;min-height:70px;}
+
+/* Manifesto — keep the reading design Reid already likes */
+#tab-manifesto .card{background:#fff;border-radius:12px;border:.5px solid #e0ddd6;padding:16px 18px;margin-bottom:14px;}
+#tab-manifesto .slabel{font-size:11px;font-weight:600;letter-spacing:.07em;color:#666;border-bottom:.5px solid #eee;}
 .affirmation{padding:11px 0;border-bottom:.5px solid #f0ede8;font-size:14px;line-height:1.7;color:#222;}
 .affirmation:last-child{border-bottom:none;}
 .scripture{font-size:12px;color:#aaa;font-style:italic;margin-top:4px;letter-spacing:.01em;}
@@ -140,8 +140,6 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 .stat-row{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:.5px solid #f0ede8;font-size:13px;line-height:1.6;}
 .stat-row:last-child{border-bottom:none;}
 .stat-num{font-size:20px;font-weight:700;color:#1a1a1a;min-width:64px;}
- 
-/* Clarity pyramid */
 .pyr{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 0 6px;}
 .pyr-row{color:#fff;border-radius:7px;padding:10px 14px;text-align:center;line-height:1.35;}
 .pyr-name{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
@@ -153,131 +151,134 @@ label{font-size:12px;color:#666;display:block;margin-bottom:4px;font-weight:500;
 .pyr-step.s2{margin-left:8px;}
 .pyr-step.s1{margin-left:16px;}
 .pyr-arrow{font-size:10px;color:#aaa;padding-left:2px;}
- 
+
 /* Ideal week */
-.iw-quote{font-size:12px;color:#999;font-style:italic;text-align:center;padding:4px 0 14px;line-height:1.6;}
-.iw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;}
-.iw-day{border:.5px solid #e0ddd6;border-radius:10px;overflow:hidden;background:#fff;}
-.iw-day-hdr{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#555;background:#fafaf8;border-bottom:.5px solid #eee;padding:8px 12px;text-align:center;}
-.iw-day-body{padding:8px 10px;}
-.iw-row{display:flex;align-items:center;gap:5px;border-bottom:.5px solid #f0ede8;padding:1px 0;}
+.iw-quote{font-size:13px;color:#8a847a;font-style:italic;text-align:left;padding:4px 0 16px;line-height:1.7;}
+.iw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 22px;}
+.iw-day{border:none;border-radius:0;overflow:visible;background:transparent;border-top:1px solid #e8e5df;}
+.iw-day-hdr{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#b0aaa0;background:transparent;border-bottom:none;padding:10px 0 4px;text-align:left;}
+.iw-day-body{padding:0;}
+.iw-row{display:flex;align-items:center;gap:5px;border-bottom:1px solid #f0ede8;padding:1px 0;}
 .iw-row:last-of-type{border-bottom:none;}
 .iw-time{width:64px;flex-shrink:0;}
-.iw-time input{border:none;padding:8px 2px;font-size:12px;color:#888;width:100%;font-family:inherit;background:transparent;outline:none;}
-.iw-act{flex:1;}
-.iw-act input{border:none;padding:8px 2px;font-size:13px;width:100%;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;}
-.iw-row input:focus{background:#fafaf8;}
- 
+.iw-time input{border:none;padding:8px 2px;font-size:12px;color:#8a847a;width:100%;font-family:inherit;background:transparent;outline:none;}
+.iw-act{flex:1;min-width:0;}
+.iw-act input{border:none;padding:8px 2px;font-size:14px;width:100%;font-family:inherit;background:transparent;color:#1a1a1a;outline:none;}
+.iw-row input:focus{background:transparent;}
+
 /* Bible reading plan */
 .br-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
-.br-day{font-size:18px;font-weight:600;}
-.br-when{font-size:12px;color:#999;}
-.br-refs-today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px;}
-@media(max-width:640px){.br-refs-today{grid-template-columns:1fr;}}
-.br-ref{background:#f9f8f5;border-radius:10px;padding:12px;}
-.br-ref small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#888;margin-bottom:4px;}
-.br-ref a{font-size:16px;font-weight:600;color:#1a1a1a;text-decoration:none;}
+.br-day{font-size:22px;font-weight:600;}
+.br-when{font-size:12px;color:#9a958c;}
+.br-refs-today{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 18px;}
+.br-ref{background:transparent;border-radius:0;padding:0;}
+.br-ref small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#b0aaa0;margin-bottom:4px;}
+.br-ref a{font-size:18px;font-weight:600;color:#1a1a1a;text-decoration:none;}
 .br-ref a:hover{text-decoration:underline;}
 .br-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
 .br-status{font-size:13px;font-weight:500;}
-.br-status.ok{color:#3B6D11;}.br-status.behind{color:#A86A0C;}
-.br-progress{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin:14px 0 6px;}
+.br-status.ok{color:#3B6D11;}.br-status.behind{color:#8a5a12;}
+.br-progress{height:4px;background:#e8e5df;border-radius:0;overflow:hidden;margin:16px 0 6px;}
 .br-progress div{height:100%;background:#639922;width:0;}
-.br-meta{font-size:12px;color:#888;}
-.br-row{display:grid;grid-template-columns:30px 112px 1fr;align-items:center;gap:8px;padding:8px 0;border-bottom:.5px solid #f0ede8;font-size:13px;line-height:1.5;}
+.br-meta{font-size:12px;color:#8a847a;}
+.br-row{display:grid;grid-template-columns:30px 112px 1fr;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f0ede8;font-size:14px;line-height:1.5;}
 .br-row:last-child{border-bottom:none;}
 .br-row input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:#639922;}
 .br-row .br-n{font-weight:600;}
-.br-row .br-d{font-size:11px;color:#999;display:block;font-weight:400;}
+.br-row .br-d{font-size:11px;color:#9a958c;display:block;font-weight:400;}
 .br-row a{color:#1a1a1a;text-decoration:none;}
 .br-row a:hover{text-decoration:underline;}
 .br-row .br-sep{color:#ccc;margin:0 4px;}
 .br-row.done .br-list-refs a{color:#aaa;text-decoration:line-through;}
-.br-row.next{background:#f5f9ef;}
-.br-group-count{font-size:11px;color:#999;}
+.br-row.next{background:transparent;}
+.br-group-count{font-size:11px;color:#9a958c;}
 .br-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.br-inline input{flex:1;min-width:120px;border:.5px solid #ddd;border-radius:8px;padding:9px 12px;font-size:16px;font-family:inherit;color:#1a1a1a;background:#fff;outline:none;min-height:40px;}
-.br-inline input:focus{border-color:#1a1a1a;}
+.br-inline input{flex:1;min-width:120px;border:none;border-bottom:1px solid #e4e0d8;border-radius:0;padding:9px 2px;font-size:16px;font-family:inherit;color:#1a1a1a;background:transparent;outline:none;min-height:40px;}
+.br-inline input:focus{border-bottom-color:#1a1a1a;}
+#br-mark-next{background:#3B6D11;color:#fff;border-color:#3B6D11;}
+#br-mark-next:hover{background:#2f5710;}
 
 /* Futurecast */
 .fc-inline{display:flex;gap:8px;}
 .fc-inline select{flex:1;min-width:0;}
-input[type=text].fc-title{border:none;border-bottom:.5px dashed #ccc;border-radius:0;padding:6px 2px;font-size:15px;font-weight:600;margin-bottom:10px;}
+input[type=text].fc-title{border:none;border-bottom:1px solid #e8e5df;border-radius:0;padding:6px 2px;font-size:18px;font-weight:600;margin-bottom:10px;}
 input[type=text].fc-title:focus{border-bottom-color:#1a1a1a;}
-input[type=text].fc-qtitle{border:none;border-bottom:.5px dashed #ddd;border-radius:0;padding:4px 2px;font-size:13px;font-weight:600;color:#444;margin-bottom:6px;}
+input[type=text].fc-qtitle{border:none;border-bottom:1px solid #efece6;border-radius:0;padding:4px 2px;font-size:13px;font-weight:600;color:#444;margin-bottom:6px;}
 input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
-.fc-sub{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#999;margin:4px 0 8px;}
-.fc-note{font-size:12px;color:#999;margin:-6px 0 14px;}
-.fc-arch{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:.5px solid #f0ede8;font-size:13px;}
+.fc-sub{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#b0aaa0;margin:8px 0 10px;}
+.fc-note{font-size:12px;color:#9a958c;margin:-6px 0 14px;}
+.fc-arch{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0ede8;font-size:14px;}
 .fc-arch:last-child{border-bottom:none;}
 .fc-arch span{flex:1;}
-.fc-arch small{color:#999;}
+.fc-arch small{color:#9a958c;}
 
 /* Rituals */
-.rit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-@media(max-width:640px){.rit-grid{grid-template-columns:1fr;}}
- 
-/* Brand accents — Meeting Agendas tab ONLY (Church @ The Springs brand guide) */
-#tab-agenda .card{border-top:3px solid #1c75bc;}
-#tab-agenda .ag-eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1c75bc;margin-bottom:3px;}
-#tab-agenda .mtitle-input{color:#22364a;font-weight:700;}
-#tab-agenda .sec{border-color:#d9e6f2;}
-#tab-agenda .sec-hdr{background:#eaf2f9;border-bottom:.5px solid #d9e6f2;}
-#tab-agenda .sec-title-input{color:#235498;}
-#tab-agenda .sec-tbl th{border-bottom-color:#c7dcef;}
-#tab-agenda .sec-th-input{color:#5b83ad;}
-#tab-agenda .chip.active{background:#235498;border-color:#235498;color:#fff;}
-#tab-agenda .chip-add{color:#1c75bc;border-color:#a8cbe8;}
-#tab-agenda .btn-dark{background:#235498;border-color:#235498;}
-#tab-agenda .btn-dark:hover{background:#1c75bc;}
-#tab-agenda .sec-tbl td input:focus{border-bottom-color:#1c75bc;background:#f5f9fd;}
-#tab-agenda .list-row input:focus{background:#f5f9fd;}
-#tab-agenda .sec-chooser{border-color:#a8cbe8;background:#f2f7fc;}
- 
+.rit-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;}
+
 /* Monthly Financials */
 .mf-details summary{cursor:pointer;font-size:13px;color:#555;font-weight:500;padding:4px 0;}
-.mf-steps{margin:8px 0 4px 20px;font-size:13px;line-height:1.6;color:#333;}
+.mf-steps{margin:8px 0 4px 20px;font-size:13px;line-height:1.7;color:#333;}
 .mf-steps li{margin-bottom:4px;}
-.mf-slot{display:flex;align-items:center;gap:10px;padding:10px 12px;border:.5px solid #e0ddd6;border-radius:10px;margin-bottom:8px;background:#fafaf8;}
-.mf-slot.ok{background:#eaf3de;border-color:#b9d79a;}
-.mf-slot.warn{background:#fdf3e3;border-color:#efc98a;}
-.mf-slot-main{flex:1;font-size:13px;min-width:0;}
-.mf-slot-main small{display:block;font-size:12px;color:#777;margin-top:2px;word-break:break-word;}
-.mf-opt{font-size:11px;color:#999;font-weight:400;}
+.mf-slot{display:flex;align-items:center;gap:10px;padding:12px 0;border:none;border-bottom:1px solid #f0ede8;border-radius:0;margin-bottom:0;background:transparent;}
+.mf-slot.ok{background:transparent;border-color:#f0ede8;}
+.mf-slot.ok .mf-slot-main b{color:#3B6D11;}
+.mf-slot.warn{background:transparent;border-color:#efc98a;}
+.mf-slot-main{flex:1;font-size:14px;min-width:0;}
+.mf-slot-main small{display:block;font-size:12px;color:#8a847a;margin-top:2px;word-break:break-word;}
+.mf-opt{font-size:11px;color:#9a958c;font-weight:400;}
 .mf-filebtn{cursor:pointer;}
-.mf-drop{border:1.5px dashed #ccc;border-radius:10px;padding:22px;text-align:center;font-size:13px;color:#777;margin-bottom:10px;background:#fff;}
-.mf-drop.over{border-color:#1a1a1a;background:#f5f4f0;}
+.mf-drop{border:none;border-top:1px dashed #d9d3c9;border-bottom:1px dashed #d9d3c9;border-radius:0;padding:22px 8px;text-align:center;font-size:13px;color:#8a847a;margin-bottom:10px;background:transparent;}
+.mf-drop.over{border-color:#1a1a1a;background:transparent;}
 .mf-link{display:inline;color:#1a1a1a;text-decoration:underline;cursor:pointer;font-size:13px;font-weight:400;margin:0;}
-.mf-warn{font-size:13px;padding:8px 12px;border-radius:8px;margin-top:6px;background:#fdf3e3;color:#7a4b00;}
-.mf-warn.err{background:#fcebeb;color:#791F1F;}
-.mf-hint{font-size:12px;color:#888;margin:6px 0;}
-.mf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
-@media(max-width:640px){.mf-grid{grid-template-columns:1fr 1fr;}}
+.mf-warn{font-size:13px;padding:8px 0;border-radius:0;margin-top:6px;background:transparent;color:#7a4b00;}
+.mf-warn.err{background:transparent;color:#791F1F;}
+.mf-hint{font-size:12px;color:#8a847a;margin:6px 0;}
+.mf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
 .mf-grid .field{margin-bottom:0;}
-.mf-sub{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#888;margin:14px 0 8px;}
+.mf-sub{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#b0aaa0;margin:16px 0 8px;}
 .mf-reimb{display:grid;grid-template-columns:2fr 1fr 1.4fr auto auto;gap:8px;align-items:center;margin-bottom:6px;}
 .mf-reimb label{margin:0;display:flex;align-items:center;gap:4px;font-size:12px;}
-.mf-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:6px 10px;border-radius:8px;margin-bottom:4px;background:#f5f4f0;}
+.mf-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:8px 0;border-radius:0;margin-bottom:0;background:transparent;border-bottom:1px solid #f0ede8;}
 .mf-check b{flex:none;width:44px;font-size:11px;padding-top:1px;}
-.mf-check.ok b{color:#3B6D11;}.mf-check.diff{background:#fcebeb;}.mf-check.diff b{color:#A32D2D;}
+.mf-check.ok b{color:#3B6D11;}.mf-check.diff{background:transparent;}.mf-check.diff b{color:#A32D2D;}
 .mf-check.pend b{color:#9a6400;}.mf-check.info b{color:#555;}
 .mf-sum{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;font-variant-numeric:tabular-nums;}
-.mf-sum td,.mf-sum th{padding:6px 8px;border-bottom:.5px solid #eee;text-align:right;}
+.mf-sum td,.mf-sum th{padding:8px 8px;border-bottom:1px solid #f0ede8;text-align:right;}
 .mf-sum td:first-child,.mf-sum th:first-child{text-align:left;}
-.mf-sum th{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.mf-sum th{font-size:10px;color:#9a958c;font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
 .mf-after{display:none;}
 .mf-after.show{display:block;}
-.mf-nar{border:.5px solid #e0ddd6;border-radius:10px;padding:10px 12px;margin-bottom:10px;}
+.mf-nar{border:none;border-bottom:1px solid #f0ede8;border-radius:0;padding:10px 0;margin-bottom:0;}
 .mf-nar input[type=text]{font-weight:600;margin-bottom:6px;}
 .mf-nar .mf-edited{font-size:11px;color:#9a6400;}
-.mf-hintbox{font-size:13px;background:#fdf3e3;color:#7a4b00;border-radius:8px;padding:8px 12px;margin-bottom:6px;}
-.mf-rrow{display:grid;grid-template-columns:auto 3fr 1.2fr 2fr;gap:8px;align-items:start;padding:8px 0;border-bottom:.5px solid #f0ede8;}
-.mf-rrow textarea{font-size:13px;padding:6px 8px;}
+.mf-hintbox{font-size:13px;background:transparent;color:#7a4b00;border-radius:0;padding:8px 0;margin-bottom:6px;}
+.mf-rrow{display:grid;grid-template-columns:auto 3fr 1.2fr 2fr;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid #f0ede8;}
+.mf-rrow textarea{font-size:13px;padding:6px 2px;}
 .mf-rrow input[type=checkbox]{margin-top:10px;width:18px;height:18px;}
-.mf-rhead{display:grid;grid-template-columns:auto 3fr 1.2fr 2fr;gap:8px;font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-left:26px;}
-@media(max-width:640px){.mf-rrow,.mf-rhead{grid-template-columns:auto 1fr;}.mf-rhead span:nth-child(n+3){display:none;}}
+.mf-rhead{display:grid;grid-template-columns:auto 3fr 1.2fr 2fr;gap:8px;font-size:10px;color:#9a958c;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding-left:26px;}
 .mf-btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .mf-mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;}
+
+@media(max-width:720px){
+  .top-bar{padding:8px 14px 0;align-items:stretch;}
+  .top-bar h1{width:100%;margin-right:0;padding:8px 0 4px;}
+  .tab-btn{flex:1 1 30%;padding:10px 6px;font-size:12px;white-space:normal;text-align:center;line-height:1.3;}
+  .sync-bar{padding:8px 14px;}
+  .panel{padding:20px 14px 40px;}
+  .mgrid{grid-template-columns:1fr;}
+  .mlbl-input{font-size:11px;letter-spacing:.04em;}
+  .or-row{grid-template-columns:1fr;gap:2px;}
+  .or-left,.or-mid,.or-right{text-align:left;}
+  .br-refs-today{grid-template-columns:1fr;}
+  .br-row{grid-template-columns:30px 1fr;}
+  .br-row .br-list-refs{grid-column:2;}
+  .mf-grid{grid-template-columns:1fr;}
+  .mf-rrow,.mf-rhead{grid-template-columns:auto 1fr;}
+  .mf-rhead span:nth-child(n+3){display:none;}
+  .mf-reimb{grid-template-columns:1fr 1fr;}
+  .rit-grid{grid-template-columns:1fr;}
+  .mremove{display:block;}
+}
 @media print {
   @page { margin: 0.6in; size: letter; }
   body { background:#fff !important; }
@@ -288,7 +289,7 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
 }
 </style>
 </head>
-<body>
+<body class="locked">
  
 <div class="top-bar">
   <h1>EP Toolkit</h1>
@@ -312,229 +313,14 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
  
 <!-- MANIFESTO -->
 <div id="tab-manifesto" class="panel active">
- 
-  <div class="card">
-    <span class="slabel">Morning Affirmations</span>
-    <div style="font-size:11px;color:#bbb;margin-bottom:12px;font-style:italic;">Read daily &mdash; slow down on the one that grabs you</div>
-    <div class="m-section">
-      <div class="affirmation">Jesus is first in my life. I exist to serve and glorify Him.</div>
-      <div class="affirmation">I love my wife and will lay down my life to serve her.<div class="scripture">Ephesians 5:25</div></div>
-      <div class="affirmation">I love people and believe the best about others even when inclined to do otherwise.<div class="scripture">Romans 12:10</div></div>
-      <div class="affirmation">I am disciplined. Christ in me is stronger than the wrong desires in me.<div class="scripture">1 Thessalonians 4:4 &middot; Romans 7:24&ndash;25</div></div>
-      <div class="affirmation">I am growing closer to Jesus every day. Because of Christ, my family is closer, my body is stronger, my faith is deeper, and my leadership is sharper.<div class="scripture">2 Peter 3:18</div></div>
-      <div class="affirmation">I am anointed, empowered, equipped, and called to reach people far from God.<div class="scripture">Matthew 28:19&ndash;20</div></div>
-      <div class="affirmation">I am creative, innovative, driven, focused, and blessed beyond measure because the Holy Spirit is inside of me.<div class="scripture">Ephesians 1:3 &middot; 2 Timothy 1:14</div></div>
-      <div class="affirmation">I develop leaders. That&rsquo;s not something I do. It&rsquo;s who I am.<div class="scripture">1 Peter 4:10</div></div>
-      <div class="affirmation">I wake up with purpose, direction, and meaning every day of my life.<div class="scripture">Romans 8:28</div></div>
-      <div class="affirmation">Pain is my friend. I rejoice in suffering because Christ suffered for me.<div class="scripture">1 Peter 4:13</div></div>
-      <div class="affirmation">I bring my best and then some. It&rsquo;s what I bring after I do my best that makes the difference.<div class="scripture">2 Timothy 2:15</div></div>
-      <div class="affirmation">The world will be different and better because I served Jesus today.<div class="scripture">2 Corinthians 5:18&ndash;19</div></div>
-      <div class="affirmation">I am strong and mighty. I have the same power that raised Christ from the dead living inside of me.<div class="scripture">Ephesians 1:18&ndash;20</div></div>
-      <div class="affirmation">I am a weapon of righteousness and goodness in a world of darkness.<div class="scripture">2 Corinthians 6:7</div></div>
-      <div class="affirmation">I am not a slave to my habits. I am not a prisoner to an addiction. I have been rescued from the power of darkness and brought into the kingdom of God&rsquo;s light.<div class="scripture">Colossians 1:13&ndash;14</div></div>
-      <div class="affirmation">I am not my past. I am not what I did. I am who God says I am &mdash; forgiven, redeemed, and free.<div class="scripture">Ephesians 1:7 &middot; Galatians 5:1</div></div>
-      <div class="affirmation">Worry is not my master. I trust in God. His peace guards my heart, mind, and soul in Christ Jesus.<div class="scripture">John 14:1 &middot; Philippians 4:6&ndash;7</div></div>
-      <div class="affirmation">I have the mind of Jesus Christ directing my thoughts. I have the Word of God guiding my steps.<div class="scripture">1 Corinthians 2:16 &middot; Psalms 119:105</div></div>
-      <div class="affirmation">My God will bless me abundantly, so that in all things, at all times, having all I need, I will abound in every good work.<div class="scripture">2 Peter 1:3 &middot; 2 Corinthians 9:8</div></div>
+  <div id="manifesto-root">
+    <div class="card">
+      <span class="slabel">Manifesto</span>
+      <p class="muted-note">Sign in to open your manifesto.</p>
     </div>
-  </div>
- 
-  <div class="card">
-    <span class="slabel">My Leadership Manifesto</span>
-    <div style="font-size:11px;color:#bbb;margin-bottom:16px;font-style:italic;">Read weekly &mdash; as needed review</div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#127919; Leadership Priorities</div>
-      <div class="affirmation">Define success clearly</div>
-      <div class="affirmation">The right people in the right seat</div>
-      <div class="affirmation">Establish irreducible simplicity and excellence</div>
-      <div class="affirmation">Mobilize people to reach their ones</div>
-      <div class="affirmation">Communicate constantly</div>
-      <div class="affirmation">Apply constant. gentle. pressure</div>
-      <div class="affirmation">Stay humble and hungry</div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#129517; Core Strategy</div>
-      <div class="affirmation">Develop a culture that equips our people to reach their ONES</div>
-      <div class="affirmation">Narrow our focus to multiply our impact</div>
-      <div class="affirmation">Build neighborhood small groups that lay foundations for campuses</div>
-      <div class="affirmation">Move people from visitor to volunteer as fast as possible</div>
-      <div class="affirmation">Become the best in the world at follow up and next steps</div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#128200; Pain + Reflection = Progress</div>
-      <div class="m-section-subtitle">An accurate understanding of reality is the essential foundation for producing good outcomes.</div>
-      <div class="affirmation">Have clear goals</div>
-      <div class="affirmation">Identify and don&rsquo;t tolerate problems that stand in the way of goals</div>
-      <div class="affirmation">Accurately diagnose those problems</div>
-      <div class="affirmation">Design plans that explicitly lay out tasks that will get you around your problems</div>
-      <div class="affirmation">Implement these plans &mdash; do the tasks</div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#128269; Basis for Tension &amp; Opportunity</div>
-      <div class="two-col" style="gap:0 20px;">
-        <div>
-          <div class="m-sub-hdr">Basis for Tension &amp; Opportunity</div>
-          <div class="affirmation">Culture</div>
-          <div class="affirmation">Teams</div>
-          <div class="affirmation">Systems</div>
-        </div>
-        <div>
-          <div class="m-sub-hdr">Questions for Self-Evaluation</div>
-          <div class="affirmation">Is there anything I can let go of?</div>
-          <div class="affirmation">Where is good enough, good enough?</div>
-          <div class="affirmation">What do I truly need to know?</div>
-          <div class="affirmation">What deserves my attention?</div>
-        </div>
-      </div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#127942; Pillars of a Killer Team</div>
-      <div class="affirmation">Foster togetherness &mdash; 10 million resigned; primary reasons: leaders don&rsquo;t know them and we don&rsquo;t celebrate wins</div>
-      <div class="affirmation">Recruit and keep the best talent</div>
-      <div class="affirmation">Bolster accountability</div>
-      <div class="affirmation">Structure for growth and peace</div>
-      <div class="affirmation">Maintain rhythms and finish lines</div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#128330; Leading While Grieving</div>
-      <div class="affirmation">Acknowledge the loss (loss of my self-confidence)</div>
-      <div class="affirmation">Accept the gift of mourning</div>
-      <div class="affirmation">Adjust your expectations. When you or your team are in a season of loss, it&rsquo;s not the time to add a lot &mdash; personally or in the ministry</div>
-      <div class="affirmation">Embrace the waves of grief and productivity. It comes and goes</div>
-      <div class="affirmation">Communicate to your team, family, and friends</div>
-      <div class="affirmation">It&rsquo;s never time for perfectionism, but especially not when there is grieving happening</div>
-      <div class="affirmation">Build your replenishment cycle: Spiritual (the state of my inner world) &middot; Physical (moving my body, nutrition) &middot; Intellectual &middot; Emotional &middot; Social (friends and community)</div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#10024; Principles of Excellence</div>
-      <div class="affirmation">The aggregation of marginal gains &mdash; 1% improvement in everything we do</div>
-      <div class="affirmation">Excellence is not about radical changes, but about accruing small improvements over time</div>
-      <div class="affirmation">Time will magnify whatever you feed it</div>
-      <div class="affirmation">If you are struggling to improve, the problem isn&rsquo;t you &mdash; it&rsquo;s your systems</div>
-      <div class="affirmation">You do not rise to the level of your goals; you fall to the level of your systems</div>
-      <div class="affirmation">The more things we chase, the slower progress will be</div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#9878;&#65039; Mediocre Leaders vs. Great Leaders</div>
-      <div class="or-row"><div class="or-left">allow pain to stand in the way of progress</div><div class="or-mid">or</div><div class="or-right">understand how to manage pain to produce progress</div></div>
-      <div class="or-row"><div class="or-left">avoid facing &ldquo;harsh&rdquo; realities</div><div class="or-mid">or</div><div class="or-right">face &ldquo;harsh&rdquo; realities</div></div>
-      <div class="or-row"><div class="or-left">worry about appearing good</div><div class="or-mid">or</div><div class="or-right">worry about achieving the good</div></div>
-      <div class="or-row"><div class="or-left">make decisions based on 1st order consequences only</div><div class="or-mid">or</div><div class="or-right">make decisions based on 1st, 2nd, and 3rd order consequences</div></div>
-      <div class="or-row"><div class="or-left">don&rsquo;t hold themselves accountable</div><div class="or-mid">or</div><div class="or-right">hold themselves accountable</div></div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#128101; Hiring Philosophy</div>
-      <div class="m-sub-hdr">Hire people who:</div>
-      <div class="affirmation">Work for what they want and not what others want of them</div>
-      <div class="affirmation">Come up with the best independent opinions they can muster to move toward their goal</div>
-      <div class="affirmation">Stress-test opinions by having the smartest people they can find challenge them</div>
-      <div class="affirmation">Are wary of over-confidence, and good at not knowing</div>
-      <div class="affirmation">Wrestle with reality, experiencing the results of their decisions and reflecting on what they did to produce them so that they can improve</div>
-      <div class="m-quote">24 hours a day, 365 days a year, you should be able to answer the following questions: what are the key seats in my organization? what % of those seats can I say with confidence are filled with the right people? what are my plans for increasing that %? what are my backup plans if a right person leaves a key seat? &mdash; Jim Collins</div>
-      <div class="m-quote">It&rsquo;s pretty easy to spot an overwhelmingly strong candidate or even an overwhelmingly weak one. It&rsquo;s the whelming candidate you must avoid at all costs, because that&rsquo;s the one who can and will do your organization the most long-lasting harm. Overwhelmers earn you raves. Underwhelmers leave on their own or are terminated. Whelmers, sadly, are like a stubborn stain you can&rsquo;t get out of the carpet. They infuse an organization and its staff with mediocrity; they&rsquo;re comfortable, and so they never leave; and frustratingly, they never do anything that rises to the level of getting them promoted or sinks to the level of getting them fired. And because you either can&rsquo;t or don&rsquo;t fire them, you and they conspire to send a dangerous message to your staff and guests that average is acceptable. &mdash; Danny Meyer</div>
-      <div class="m-section-subtitle" style="margin-top:8px;">Without the right people in the right seats in the right roles with the right perspective in the right environment, effective and efficient progress will be elusive and any progress will cost exponentially more than it should.</div>
-      <div class="m-sub-hdr">Hunt for:</div>
-      <div class="affirmation">Passion to develop and empower others</div>
-      <div class="affirmation">Obsessed with outcomes</div>
-      <div class="affirmation">Humble and hungry</div>
-      <div class="affirmation">2 out of every 3 hires should be from the outside</div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#127793; Culture, Care &amp; Continuous Improvement</div>
-      <div class="m-quote">An organization&rsquo;s culture is complex. But it&rsquo;s not hard to describe. It&rsquo;s often explained as being &ldquo;the way we do things around here&rdquo; &mdash; what does and what doesn&rsquo;t. &mdash; James Heskett, The Culture Cycle</div>
-      <div class="m-quote">When I see things I don&rsquo;t like, I ask &ldquo;Why does it have to be that way?&rdquo; &mdash; Walt Disney</div>
-      <div class="m-sub-hdr">In 200 disproportionate conflicts (one side 10x stronger than the other):</div>
-      <div class="stat-row"><div class="stat-num">71%</div><div>When conventional methods are used, the stronger power wins 71% of the time</div></div>
-      <div class="stat-row"><div class="stat-num">63%</div><div>When unconventional methods and strategies are used, the smaller force wins 63% of the time</div></div>
-      <div class="m-sub-hdr">Output of unconventional minds:</div>
-      <div class="stat-row"><div class="stat-num">251</div><div>Richard Branson &mdash; companies founded</div></div>
-      <div class="stat-row"><div class="stat-num">240</div><div>Einstein &mdash; published papers</div></div>
-      <div class="stat-row"><div class="stat-num">1,039</div><div>Thomas Edison &mdash; patents</div></div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#128506;&#65039; The Clarity Framework &mdash; What Joe Experiences</div>
-      <div class="pyr">
-        <div class="pyr-apex-wrap">
-          <div class="pyr-row" style="background:#1a1a1a;width:44%;min-width:190px;">
-            <div class="pyr-name">Mission Measures</div>
-            <div class="pyr-joe">&ldquo;What Joe Becomes&rdquo;</div>
-          </div>
-          <div class="pyr-steps">
-            <div class="pyr-step s3">Impact</div>
-            <div class="pyr-step s2">Output</div>
-            <div class="pyr-step s1">Input</div>
-            <div class="pyr-arrow">&#8593; the measures ladder</div>
-          </div>
-        </div>
-        <div class="pyr-row" style="background:#3d3d3b;width:58%;min-width:220px;">
-          <div class="pyr-name">Vision</div>
-          <div class="pyr-joe">&ldquo;What Joe Sees&rdquo;</div>
-        </div>
-        <div class="pyr-row" style="background:#5c5c58;width:72%;min-width:250px;">
-          <div class="pyr-name">Values</div>
-          <div class="pyr-joe">&ldquo;What Joe Feels&rdquo;</div>
-        </div>
-        <div class="pyr-row" style="background:#7d7d77;width:86%;min-width:280px;">
-          <div class="pyr-name">Mission</div>
-          <div class="pyr-joe">&ldquo;What Joe Hears&rdquo;</div>
-        </div>
-        <div class="pyr-row" style="background:#9c9c94;width:100%;">
-          <div class="pyr-name">Strategy</div>
-          <div class="pyr-joe">&ldquo;Where Joe Goes&rdquo;</div>
-        </div>
-      </div>
-    </div>
- 
-    <div class="m-section">
-      <div class="m-section-title">&#128161; Leadership Learnings</div>
-      <div class="m-section-subtitle">A weekly read-through. Slow down on the one that grabs you.</div>
-      <div class="affirmation">&ldquo;The one with the most hope in the room has the greatest authority.&rdquo;</div>
-      <div class="affirmation">&ldquo;Behind this wall is a big, beautiful future.&rdquo;</div>
-      <div class="affirmation">Think critically, but don&rsquo;t become critical.</div>
-      <div class="affirmation">Walk around with a towel not a clipboard.</div>
-      <div class="affirmation">Never accept that you can&rsquo;t change something.</div>
-      <div class="affirmation">Positivity changes things. It creates energy. When you are handed a decision, you must choose to let it fly or fail.</div>
-      <div class="affirmation">You don&rsquo;t keep people smarter than you by trying to be smarter than them. You do it by loving them and caring for them.</div>
-      <div class="affirmation">Change is inevitable. People don&rsquo;t really fight change. They fight loss. When they feel emotional loss that&rsquo;s when they grab the pitchforks.</div>
-      <div class="affirmation">Don&rsquo;t be consumed with running the organization of the church. Remember the gospel is a people business. A reaching and growing people business.</div>
-      <div class="affirmation">You cannot be emotionally immature and be spiritually mature. A sign of emotional maturity is that the time between my first response and my best response is getting shorter.</div>
-      <div class="affirmation">What if sometimes disappointing people is just a natural part of us living out our calling? If you live life trying not to disappoint others you will burn out.</div>
-      <div class="affirmation">How will I feel about this in 10 minutes? How about 10 weeks? 10 months?</div>
-      <div class="affirmation">Work hard at elevating others&rsquo; strengths and wins.</div>
-      <div class="affirmation">Am I living like I believe I am enough?</div>
-      <div class="affirmation">Define run hard periods and cooldown periods. Rhythm is crucial for longevity.</div>
-      <div class="affirmation">If you don&rsquo;t put parameters around when your slow season is, you will never get out of your busy season.</div>
-      <div class="affirmation">62% of employees leave or consider leaving due to toxic culture. 86% of job seekers avoid companies with a reputation for a toxic culture.</div>
-      <div class="affirmation">A well led organization cannot survive bad management. Management will be the lid of how far you can move your mission and organization forward.</div>
-      <div class="affirmation">The biggest mistake companies and leaders make is thinking all of the best ideas are in the room.</div>
-      <div class="affirmation">You impress at a distance, but you impact at short-range. You won&rsquo;t be effective or have impact if you don&rsquo;t love those you work with.</div>
-      <div class="affirmation">The best minute I spend each day is the minute I spend investing in people.</div>
-      <div class="affirmation">Leaders bend the curve. Where can we get more return for equal or less investment of time, energy, and resources?</div>
-      <div class="affirmation">The best and most ideas win.</div>
-      <div class="affirmation">Love everyone, but move with the movers.</div>
-      <div class="affirmation">Anything that has &lsquo;continue&rsquo; or &lsquo;help&rsquo; is a garbage goal.</div>
-      <div class="affirmation">I have never heard a pastor say they had a difficult conversation too soon.</div>
-      <div class="affirmation">The job of a leader is to get all the disparate independent parts of ministries and people and pull them together at the table and inspire them to something bigger than the little sandbox they are playing in.</div>
-      <div class="affirmation">Performers see under-performers. They just wonder if you have the EQ to see it and the courage to confront it.</div>
-      <div class="affirmation">People feel cared for, and behave differently, when you make their life easier &mdash; when you remove workplace irritations.</div>
-      <div class="affirmation">The opposite of conflict is not peace; it&rsquo;s artificial harmony. You can&rsquo;t get to unity through artificial harmony.</div>
-      <div class="affirmation">Vision leaks every 6 weeks.</div>
-    </div>
- 
   </div>
 </div>
- 
+
 <!-- MEETING AGENDAS (tab 2) -->
 <div id="tab-agenda" class="panel">
   <div class="chips" id="agenda-chips"></div>
@@ -561,19 +347,6 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
     </div>
   </div>
   <div id="ag-sections"></div>
-  <div class="card">
-    <span class="slabel">Import from Plaud</span>
-    <div style="font-size:12px;color:#999;margin-bottom:10px;">Pulls action items from a Plaud recording into this agenda&rsquo;s Next Steps.</div>
-    <button class="btn btn-dark" id="btn-fetch-plaud-agenda">&#127908; Pull Plaud Action Items</button>
-    <div id="plaud-picker-ag" style="display:none;margin-top:10px;">
-      <div style="font-size:12px;color:#666;margin-bottom:4px;">Select the recording:</div>
-      <div class="otter-list" id="plaud-list-ag"></div>
-      <div style="display:flex;gap:8px;margin-top:8px;">
-        <button class="btn btn-sm btn-dark" id="btn-confirm-plaud-ag">Import Selected</button>
-        <button class="btn btn-sm" id="btn-cancel-plaud-ag">Cancel</button>
-      </div>
-    </div>
-  </div>
   <div class="sbar" id="ag-status"></div>
 </div>
  
@@ -603,25 +376,12 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
     <button class="btn btn-sm" id="btn-add-dr-section">+ Section</button>
   </div>
  
-  <div class="card">
-    <span class="slabel">Import from Plaud</span>
-    <div style="font-size:12px;color:#999;margin-bottom:10px;">Pull talking points from your last 1:1 recording. Items land in matching sections.</div>
-    <button class="btn btn-dark" id="btn-fetch-otter-dr">&#127908; Import from Last 1:1</button>
-    <div id="otter-picker" style="display:none;margin-top:10px;">
-      <div style="font-size:12px;color:#666;margin-bottom:4px;">Select the meeting:</div>
-      <div class="otter-list" id="otter-list-dr"></div>
-      <div style="display:flex;gap:8px;margin-top:8px;">
-        <button class="btn btn-sm btn-dark" id="btn-confirm-otter">Import Selected</button>
-        <button class="btn btn-sm" id="btn-cancel-otter">Cancel</button>
-      </div>
-    </div>
-    <div class="sbar" id="dr-status"></div>
-  </div>
+  <div class="sbar" id="dr-status"></div>
  
   <div class="card">
     <span class="slabel">Pre-Meeting Brief</span>
     <div style="font-size:12px;color:#999;margin-bottom:10px;">Assembles a scannable ~3-minute brief from this report&rsquo;s sections.</div>
-    <button class="btn btn-green" id="btn-gen-brief">&#9889; Generate Brief</button>
+    <button class="btn btn-dark" id="btn-gen-brief">Generate Brief</button>
     <div id="brief-output" style="display:none;margin-top:12px;">
       <div class="copy-box" id="brief-text"></div>
       <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
@@ -634,14 +394,6 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
  
 <!-- DASHBOARD (tab 4) -->
 <div id="tab-dashboard" class="panel">
- 
-  <div class="card">
-    <span class="slabel">Meeting &rarr; Asana</span>
-    <div style="font-size:12px;color:#999;margin-bottom:10px;">Pull action items from recent Plaud recordings and push them to Asana with owners and due dates.</div>
-    <button class="btn btn-dark" id="btn-fetch-otter-meetings">&#127908; Fetch Recent Recordings</button>
-    <div class="sbar" id="asana-status"></div>
-    <div id="asana-meetings" style="margin-top:10px;"></div>
-  </div>
  
   <div class="card">
     <span class="slabel">Daily Rituals</span>
@@ -823,7 +575,7 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
     <div class="mf-btnrow">
       <button class="btn btn-dark" type="button" id="mf-btn-deck">Download board deck (.pptx)</button>
       <button class="btn" type="button" id="mf-btn-review">Download close review (.docx)</button>
-      <button class="btn btn-green" type="button" id="mf-btn-save-month">Save month record</button>
+      <button class="btn btn-dark" type="button" id="mf-btn-save-month">Save month record</button>
     </div>
     <div class="sbar" id="mf-dl-status"></div>
   </div>
@@ -845,7 +597,7 @@ input[type=text].fc-qtitle:focus{border-bottom-color:#1a1a1a;}
 <div class="modal-bg" id="auth-bg">
   <form class="modal" id="auth-form" autocomplete="on">
     <h3>Sign in to your toolkit</h3>
-    <p id="auth-msg">Your agendas, 1:1 prep, plans and Bible reading load after you sign in.</p>
+    <p id="auth-msg">Your manifesto, agendas, 1:1 prep, plans and Bible reading load after you sign in.</p>
     <div class="auth-field"><input type="email" id="auth-email" placeholder="Email" autocomplete="username" required></div>
     <div class="auth-field"><input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" required></div>
     <div class="auth-err" id="auth-err"></div>
@@ -975,10 +727,14 @@ function handleSignedOut(msg){
   setSync('error', 'Signed out');
   showSignIn(msg);
 }
+function setLocked(locked){
+  document.body.classList.toggle('locked', !!locked);
+}
 function showSignIn(msg){
   var bg = document.getElementById('auth-bg');
   if(!bg) return;
-  document.getElementById('auth-msg').textContent = msg || 'Your agendas, 1:1 prep, plans and Bible reading load after you sign in.';
+  setLocked(true);
+  document.getElementById('auth-msg').textContent = msg || 'Your manifesto, agendas, 1:1 prep, plans and Bible reading load after you sign in.';
   document.getElementById('auth-err').textContent = '';
   var so = document.getElementById('btn-signout');
   if(so) so.style.display = 'none';
@@ -990,6 +746,7 @@ function hideSignIn(){
   if(bg) bg.classList.remove('open');
   var so = document.getElementById('btn-signout');
   if(so) so.style.display = 'inline';
+  setLocked(false);
 }
 function submitSignIn(ev){
   if(ev) ev.preventDefault();
@@ -1009,9 +766,15 @@ function submitSignIn(ev){
     err.textContent = (e && e.message) ? e.message : 'Sign-in failed';
   });
 }
+function clearLocalPrivateCopies(){
+  try { localStorage.removeItem(SB_PENDING_KEY); } catch(e){}
+  try { localStorage.removeItem(SB_SESSION_KEY); } catch(e){}
+  renderPending({});
+}
 function signOut(){
   var token = sbSession ? sbSession.access_token : null;
   saveSession(null);
+  clearLocalPrivateCopies();
   var done = function(){ window.location.reload(); };
   if(!token){ done(); return; }
   fetch(SB_URL + '/auth/v1/logout', { method: 'POST', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token } })
@@ -1022,13 +785,27 @@ function signOut(){
    so a half-loaded or stale screen can never be saved over real data. */
 var sbLoadOk = false;
 var sbFailedKeys = {};
-function sbSet(key, value, at, force){
-  at = at || Date.now();
-  if(!force && (!sbLoadOk || sbFailedKeys[key])){
-    setSync('error', 'Not saved — this didn\'t load. Refresh the page, then make the change again.');
-    return Promise.resolve(false);
-  }
-  setSync('syncing', 'Saving...');
+var sbSnapshot = {};
+var sbConflictOpen = false;
+function rawValue(v){
+  if(v === undefined || v === null) return null;
+  return (typeof v === 'string') ? v : JSON.stringify(v);
+}
+function fetchRow(key){
+  return getToken().then(function(token){
+    return fetch(SB_URL + '/rest/v1/toolkit_data?key=eq.' + encodeURIComponent(key) + '&select=value', {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token }
+    });
+  }).then(function(r){
+    if(r.status === 401){ handleSignedOut('Please sign in again.'); throw new Error('unauthorized'); }
+    if(!r.ok){ throw new Error('load failed: ' + r.status); }
+    return r.json();
+  }).then(function(rows){
+    if(!rows || !rows.length) return null;
+    return rows[0].value;
+  });
+}
+function writeRow(key, value){
   return getToken().then(function(token){
     return fetch(SB_URL + '/rest/v1/toolkit_data', {
       method: 'POST',
@@ -1040,12 +817,50 @@ function sbSet(key, value, at, force){
       },
       body: JSON.stringify({ key: key, value: JSON.stringify(value) })
     });
-  }).then(function(r){
-    if(r.ok){ markSaved(key, at); setSync('synced', 'Synced'); return true; }
-    markUnsaved(key, value, at);
-    if(r.status === 401){ handleSignedOut('Please sign in again. Your changes are kept and will save after you sign in.'); return false; }
-    setSync('error', 'Not saved (error ' + r.status + ')');
-    return false;
+  });
+}
+function confirmOverwrite(){
+  return new Promise(function(resolve){
+    if(sbConflictOpen){ resolve(false); return; }
+    sbConflictOpen = true;
+    showModal(
+      'A newer copy was saved',
+      'This item was changed somewhere else after you opened it. Save anyway and replace that newer copy, or cancel and refresh the page to load it.',
+      { okText: 'Save anyway' },
+      function(ok){ sbConflictOpen = false; resolve(!!ok); }
+    );
+  });
+}
+
+function sbSet(key, value, at, force, allowOverwrite){
+  at = at || Date.now();
+  if(!force && (!sbLoadOk || sbFailedKeys[key])){
+    setSync('error', 'Not saved — this didn\'t load. Refresh the page, then make the change again.');
+    return Promise.resolve(false);
+  }
+  setSync('syncing', 'Saving...');
+  var payload = JSON.stringify(value);
+  return fetchRow(key).then(function(remote){
+    var remoteRaw = rawValue(remote);
+    var known = Object.prototype.hasOwnProperty.call(sbSnapshot, key) ? sbSnapshot[key] : null;
+    var changedElsewhere = remoteRaw !== null && remoteRaw !== known && remoteRaw !== payload;
+    if(changedElsewhere && !allowOverwrite){
+      return confirmOverwrite().then(function(ok){
+        if(!ok){
+          markUnsaved(key, value, at);
+          setSync('error', 'Not saved — a newer copy is already stored. Refresh to load it.');
+          return false;
+        }
+        return sbSet(key, value, at, force, true);
+      });
+    }
+    return writeRow(key, value).then(function(r){
+      if(r.ok){ sbSnapshot[key] = payload; markSaved(key, at); setSync('synced', 'Synced'); return true; }
+      markUnsaved(key, value, at);
+      if(r.status === 401){ handleSignedOut('Please sign in again. Your changes are kept and will save after you sign in.'); return false; }
+      setSync('error', 'Not saved (error ' + r.status + ')');
+      return false;
+    });
   }).catch(function(e){
     markUnsaved(key, value, at);
     if(e && e.message === 'signed-out'){ setSync('error', 'Signed out — changes kept, not saved yet'); return false; }
@@ -1056,17 +871,9 @@ function sbSet(key, value, at, force){
 
 /* Rejects on any failure, so callers never mistake a failed load for empty data and overwrite it. */
 function sbGet(key){
-  return getToken().then(function(token){
-    return fetch(SB_URL + '/rest/v1/toolkit_data?key=eq.' + encodeURIComponent(key) + '&select=value', {
-      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token }
-    });
-  }).then(function(r){
-    if(r.status === 401){ handleSignedOut('Please sign in again.'); throw new Error('unauthorized'); }
-    if(!r.ok){ throw new Error('load failed: ' + r.status); }
-    return r.json();
-  }).then(function(rows){
-    if(!rows || !rows.length) return null;
-    var v = rows[0].value;
+  return fetchRow(key).then(function(v){
+    sbSnapshot[key] = rawValue(v);
+    if(v === null || v === undefined) return null;
     if(typeof v === 'string'){
       try { return JSON.parse(v); } catch(e){ return v; }
     }
@@ -1151,18 +958,12 @@ function defaultMetrics(){
     title: 'Executive Team Meeting',
     date: '',
     items: [
-      {label:'Weekly Attendance Avg', value:'4,500', sub:'All campuses', dot:'dn'},
-      {label:'MTD Giving', value:'$487,547', sub:'Budget: $438,047', dot:'dg'},
-      {label:'YTD Giving', value:'$1,964,896', sub:'Budget: $1,808,237', dot:'dg'},
-      {label:'MTD Expenses', value:'$624,985', sub:'Budget: $494,862', dot:'dr'},
-      {label:'MTD Net', value:'($137,438)', sub:'', dot:'dr'},
-      {label:'YTD Net', value:'($282,275)', sub:'', dot:'dr'},
-      {type:'div'},
-      {label:'General Cash', value:'$79,268', sub:'', dot:'da'},
-      {label:'Bank Reserve Shortfall', value:'($759,691)', sub:'Required: $838,959', dot:'dr'},
-      {label:'Total Operating Cash', value:'$3,132,649', sub:'', dot:'dg'}
+      {label:'Weekly Attendance', value:'', sub:'', dot:'dn'},
+      {label:'Giving', value:'', sub:'', dot:'dn'},
+      {label:'Expenses', value:'', sub:'', dot:'dn'},
+      {label:'Net', value:'', sub:'', dot:'dn'}
     ],
-    footer: 'Conservative posture: hold discretionary spend until net trend reverses.'
+    footer: ''
   };
 }
  
@@ -1202,8 +1003,8 @@ function renderMetricsInto(container, sec){
     }
     var cell = document.createElement('div');
     cell.className = 'mcell';
-    var lbl = document.createElement('input');
-    lbl.type = 'text'; lbl.className = 'mlbl-input'; lbl.value = item.label || '';
+    var lbl = document.createElement('textarea');
+    lbl.className = 'mlbl-input'; lbl.rows = 2; lbl.value = item.label || '';
     lbl.addEventListener('input', function(){ item.label = lbl.value; saveAgendaDoc(); });
     var vrow = document.createElement('div');
     vrow.className = 'mval-row';
@@ -1613,10 +1414,10 @@ function exportAgendaPDF(){
   var h = '';
   h += '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + esc(agendaDoc.title) + '</title><style>';
   h += '@page{margin:0;size:letter;} body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#1a1a1a;padding:0.7in 0.75in;font-size:12px;}';
-  h += '.eyebrow{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1c75bc;margin-bottom:2px;}';
-  h += 'h1{font-size:20px;margin:0 0 2px;color:#22364a;} .date{font-size:11px;color:#888;margin-bottom:18px;}';
-  h += 'h2{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#235498;border-bottom:2px solid #1c75bc;padding-bottom:4px;margin:18px 0 8px;}';
-  h += 'table{width:100%;border-collapse:collapse;} th{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:#5b83ad;text-align:left;padding:4px 6px;border-bottom:1px solid #c7dcef;}';
+  h += '.eyebrow{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a847a;margin-bottom:2px;}';
+  h += 'h1{font-size:20px;margin:0 0 2px;color:#1a1a1a;} .date{font-size:11px;color:#888;margin-bottom:18px;}';
+  h += 'h2{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#8a847a;border-bottom:1px solid #e8e5df;padding-bottom:4px;margin:18px 0 8px;}';
+  h += 'table{width:100%;border-collapse:collapse;} th{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:#8a847a;text-align:left;padding:4px 6px;border-bottom:1px solid #e8e5df;}';
   h += 'td{font-size:11px;padding:5px 6px;border-bottom:0.5px solid #eee;vertical-align:top;}';
   h += '.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;} .mc{border:0.5px solid #ddd;border-radius:6px;padding:7px 9px;}';
   h += '.ml{font-size:8px;text-transform:uppercase;letter-spacing:.05em;color:#999;} .mv{font-size:13px;font-weight:600;margin:2px 0;} .mv.red{color:#E24B4A;} .ms{font-size:9px;color:#999;}';
@@ -1869,122 +1670,6 @@ function wireDrHeaderFields(){
   });
 }
  
-/* ---- Plaud import (1:1) ---- */
-var otterMeetingsCache = [];
-var selectedOtterId = null;
- 
-function callClaude(prompt, useOtter){
-  var body = {
-    model: 'claude-sonnet-4-6',
-    max_tokens: 1000,
-    messages: [ { role:'user', content: prompt } ]
-  };
-  if(useOtter){
-    body.mcp_servers = [ { type:'url', url:'https://mcp.plaud.ai/mcp', name:'plaud' } ];
-  }
-  return fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  }).then(function(r){ return r.json(); });
-}
- 
-function extractText(data){
-  if(!data || !data.content) return '';
-  return data.content.filter(function(b){ return b.type === 'text'; })
-    .map(function(b){ return b.text; }).join('\n');
-}
- 
-function fetchOtterForDr(){
-  var doc = currentDrKey ? drData[currentDrKey] : null;
-  if(!doc || !doc.name){
-    setStatus('dr-status', 'Select a report and enter their name first.', 'error');
-    return;
-  }
-  setStatus('dr-status', 'Searching Plaud for recent recordings...', 'loading');
-  var prompt = 'List my recent Plaud recordings from the last 21 days, prioritizing 1:1 meetings, especially any mentioning ' + doc.name + ' in the title or summary. Respond ONLY with a JSON array (no markdown, no preamble) of up to 6 recordings: [{"id":"...","title":"...","date":"..."}]';
-  callClaude(prompt, true).then(function(data){
-    var txt = extractText(data).replace(/```json|```/g, '').trim();
-    var arr = [];
-    try { arr = JSON.parse(txt); } catch(e){ arr = []; }
-    if(!arr.length){
-      setStatus('dr-status', 'No recordings found. Check your Plaud connection.', 'error');
-      return;
-    }
-    otterMeetingsCache = arr;
-    selectedOtterId = null;
-    var list = document.getElementById('otter-list-dr');
-    list.innerHTML = '';
-    arr.forEach(function(m){
-      var item = document.createElement('div');
-      item.className = 'oi';
-      item.innerHTML = '<div class="oi-title">' + esc(m.title) + '</div><div class="oi-date">' + esc(m.date || '') + '</div>';
-      item.addEventListener('click', function(){
-        selectedOtterId = m.id;
-        var all = list.querySelectorAll('.oi');
-        for(var i=0;i<all.length;i++){ all[i].classList.remove('selected'); }
-        item.classList.add('selected');
-      });
-      list.appendChild(item);
-    });
-    document.getElementById('otter-picker').style.display = 'block';
-    setStatus('dr-status', 'Select the meeting to import from.', 'loading');
-  }).catch(function(){
-    setStatus('dr-status', 'Could not reach Plaud. Try again.', 'error');
-  });
-}
- 
-function importSelectedOtter(){
-  if(!selectedOtterId){
-    setStatus('dr-status', 'Tap a meeting first.', 'error');
-    return;
-  }
-  var doc = drData[currentDrKey];
-  setStatus('dr-status', 'Reading transcript and extracting talking points...', 'loading');
-  var prompt = 'Fetch the Plaud recording with id "' + selectedOtterId + '" including its transcript and AI summary. Extract 1:1 prep points about ' + doc.name + '. Respond ONLY with JSON (no markdown): {"projects":["..."],"wins":["..."],"blockers":["..."],"coaching":["..."],"concerns":["..."],"nextsteps":["..."],"personal":["..."],"energy":"green|yellow|red or empty"}';
-  callClaude(prompt, true).then(function(data){
-    var txt = extractText(data).replace(/```json|```/g, '').trim();
-    var obj = null;
-    try { obj = JSON.parse(txt); } catch(e){ obj = null; }
-    if(!obj){
-      setStatus('dr-status', 'Could not parse the transcript. Try again.', 'error');
-      return;
-    }
-    var mapping = [
-      ['projects','Current Projects & Ownership'],
-      ['wins','Wins to Affirm'],
-      ['blockers','Blockers & Role Diffusion Risks'],
-      ['coaching','Coaching / Development Focus'],
-      ['concerns','Concerns to Address'],
-      ['nextsteps','Next Steps (Owner + Due Date)'],
-      ['personal','Personal / Family Notes']
-    ];
-    mapping.forEach(function(pair){
-      var items = obj[pair[0]];
-      if(!items || !items.length) return;
-      var target = null;
-      doc.sections.forEach(function(s){ if(s.title === pair[1]) target = s; });
-      if(!target){
-        target = {id:newSecId(), title:pair[1], rows:[]};
-        doc.sections.push(target);
-      }
-      if(target.rows.length === 1 && (target.rows[0] || '').trim() === ''){ target.rows = []; }
-      items.forEach(function(it){ if(it && String(it).trim() !== '') target.rows.push(String(it).trim()); });
-    });
-    if(obj.energy && ['green','yellow','red'].indexOf(obj.energy) >= 0){
-      doc.energy = obj.energy;
-      var enEl = document.getElementById('dr-energy');
-      if(enEl) enEl.value = obj.energy;
-    }
-    renderDrSections();
-    saveCurrentDr();
-    document.getElementById('otter-picker').style.display = 'none';
-    setStatus('dr-status', 'Imported. Review each section before the 1:1.', 'success');
-  }).catch(function(){
-    setStatus('dr-status', 'Import failed. Try again.', 'error');
-  });
-}
- 
 /* ---- Generate Brief ---- */
 function generateBrief(){
   var doc = currentDrKey ? drData[currentDrKey] : null;
@@ -2033,102 +1718,6 @@ function fallbackCopy(txt){
   ta.focus(); ta.select();
   try { document.execCommand('copy'); } catch(e){}
   document.body.removeChild(ta);
-}
- 
-/* ---- Plaud import (Meeting Agendas) ---- */
-var agPlaudCache = [];
-var agPlaudSelected = null;
- 
-function fetchPlaudForAgenda(){
-  if(!agendaDoc){
-    setStatus('ag-status', 'Select an agenda first.', 'error');
-    return;
-  }
-  setStatus('ag-status', 'Searching Plaud for recent recordings...', 'loading');
-  var t = agendaDoc.title || 'meeting';
-  var prompt = 'List my recent Plaud recordings from the last 21 days, prioritizing any whose title or summary matches "' + t + '". Respond ONLY with a JSON array (no markdown, no preamble) of up to 8 recordings: [{"id":"...","title":"...","date":"..."}]';
-  callClaude(prompt, true).then(function(data){
-    var txt = extractText(data).replace(/```json|```/g, '').trim();
-    var arr = [];
-    try { arr = JSON.parse(txt); } catch(e){ arr = []; }
-    if(!arr.length){
-      setStatus('ag-status', 'No recordings found. Check your Plaud connection.', 'error');
-      return;
-    }
-    agPlaudCache = arr;
-    agPlaudSelected = null;
-    var list = document.getElementById('plaud-list-ag');
-    list.innerHTML = '';
-    arr.forEach(function(m){
-      var item = document.createElement('div');
-      item.className = 'oi';
-      item.innerHTML = '<div class="oi-title">' + esc(m.title) + '</div><div class="oi-date">' + esc(m.date || '') + '</div>';
-      item.addEventListener('click', function(){
-        agPlaudSelected = m.id;
-        var all = list.querySelectorAll('.oi');
-        for(var i=0;i<all.length;i++){ all[i].classList.remove('selected'); }
-        item.classList.add('selected');
-      });
-      list.appendChild(item);
-    });
-    document.getElementById('plaud-picker-ag').style.display = 'block';
-    setStatus('ag-status', 'Select the recording to import from.', 'loading');
-  }).catch(function(){
-    setStatus('ag-status', 'Could not reach Plaud. Try again.', 'error');
-  });
-}
- 
-function findNextStepsSection(){
-  var target = null;
-  agendaDoc.sections.forEach(function(s){
-    if(!target && s.kind === 'table' && /next steps/i.test(s.title || '')) target = s;
-  });
-  if(!target){
-    target = {id:newSecId(), kind:'table', title:'Next Steps', cols:['Action','Owner','Due Date'], rows:[]};
-    agendaDoc.sections.push(target);
-  }
-  if(!Array.isArray(target.cols) || !target.cols.length) target.cols = ['Action','Owner','Due Date'];
-  if(!Array.isArray(target.rows)) target.rows = [];
-  return target;
-}
- 
-function importPlaudToAgenda(){
-  if(!agPlaudSelected){
-    setStatus('ag-status', 'Tap a recording first.', 'error');
-    return;
-  }
-  setStatus('ag-status', 'Reading recording and pulling action items...', 'loading');
-  var prompt = 'Fetch the Plaud recording with id "' + agPlaudSelected + '". Use the action items from its AI summary when present; otherwise extract them from the transcript. Respond ONLY with JSON (no markdown): [{"task":"...","owner":"...","due":"..."}]. ChurchOS rule: every task needs an owner; if unclear use "UNASSIGNED".';
-  callClaude(prompt, true).then(function(data){
-    var txt = extractText(data).replace(/```json|```/g, '').trim();
-    var items = [];
-    try { items = JSON.parse(txt); } catch(e){ items = []; }
-    if(!items.length){
-      setStatus('ag-status', 'No clear action items found in that recording.', 'error');
-      return;
-    }
-    var sec = findNextStepsSection();
-    sec.rows = sec.rows.filter(function(row){
-      return row.some(function(v){ return (v || '').trim() !== ''; });
-    });
-    items.forEach(function(it){
-      var row = [];
-      for(var c=0;c<sec.cols.length;c++){
-        if(c === 0) row.push(String(it.task || ''));
-        else if(c === 1) row.push(String(it.owner || 'UNASSIGNED'));
-        else if(c === 2) row.push(String(it.due || ''));
-        else row.push('');
-      }
-      sec.rows.push(row);
-    });
-    if(!sec.rows.length) sec.rows = [sec.cols.map(function(){ return ''; })];
-    renderAgendaSections();
-    saveAgendaDoc();
-    document.getElementById('plaud-picker-ag').style.display = 'none';
-    setStatus('ag-status', 'Imported ' + items.length + ' action items into Next Steps. Review owners and due dates.', 'success');
-  }).catch(function(){
-    setStatus('ag-status', 'Import failed. Try again.', 'error');
-  });
 }
  
 /* ============ DASHBOARD — rituals (key: rituals) + ideal week (key: ideal_week) ============ */
@@ -2240,111 +1829,6 @@ function renderIdealWeek(){
     body.appendChild(add);
     card.appendChild(hdr); card.appendChild(body);
     grid.appendChild(card);
-  });
-}
- 
-/* ============ OTTER -> ASANA (dashboard) ============ */
-function fetchOtterMeetings(){
-  setStatus('asana-status', 'Fetching recent recordings from Plaud...', 'loading');
-  var prompt = 'List my recent Plaud recordings from the last 14 days. Respond ONLY with a JSON array (no markdown): [{"id":"...","title":"...","date":"..."}] with up to 8 recordings.';
-  callClaude(prompt, true).then(function(data){
-    var txt = extractText(data).replace(/```json|```/g, '').trim();
-    var arr = [];
-    try { arr = JSON.parse(txt); } catch(e){ arr = []; }
-    var wrap = document.getElementById('asana-meetings');
-    wrap.innerHTML = '';
-    if(!arr.length){
-      setStatus('asana-status', 'No recent recordings found. Check Plaud connection.', 'error');
-      return;
-    }
-    arr.forEach(function(m){
-      var mi = document.createElement('div');
-      mi.className = 'mi';
-      var hdr = document.createElement('div');
-      hdr.className = 'mi-hdr';
-      hdr.innerHTML = '<span>' + esc(m.title) + '</span><small>' + esc(m.date || '') + '</small>';
-      var body = document.createElement('div');
-      body.className = 'mi-body';
-      body.style.display = 'none';
-      var extractBtn = document.createElement('button');
-      extractBtn.className = 'btn btn-sm btn-dark';
-      extractBtn.textContent = 'Extract Action Items';
-      extractBtn.addEventListener('click', function(){ extractActions(m, body, extractBtn); });
-      body.appendChild(extractBtn);
-      hdr.addEventListener('click', function(){
-        body.style.display = body.style.display === 'none' ? 'block' : 'none';
-      });
-      mi.appendChild(hdr); mi.appendChild(body);
-      wrap.appendChild(mi);
-    });
-    setStatus('asana-status', 'Tap a recording, then extract its action items.', 'success');
-  }).catch(function(){
-    setStatus('asana-status', 'Could not reach Plaud. Try again.', 'error');
-  });
-}
- 
-function extractActions(meeting, body, btn){
-  btn.disabled = true;
-  btn.textContent = 'Extracting...';
-  var prompt = 'Fetch the Plaud recording with id "' + meeting.id + '" titled "' + meeting.title + '". Use the action items from its AI summary when present; otherwise extract them from the transcript. Respond ONLY with JSON (no markdown): [{"task":"...","owner":"...","due":"..."}]. ChurchOS rule: every task needs an owner; if unclear use "UNASSIGNED".';
-  callClaude(prompt, true).then(function(data){
-    var txt = extractText(data).replace(/```json|```/g, '').trim();
-    var items = [];
-    try { items = JSON.parse(txt); } catch(e){ items = []; }
-    btn.style.display = 'none';
-    if(!items.length){
-      var p = document.createElement('div');
-      p.style.cssText = 'font-size:13px;color:#999;padding:6px 0;';
-      p.textContent = 'No clear action items found in this transcript.';
-      body.appendChild(p);
-      return;
-    }
-    var list = document.createElement('div');
-    items.forEach(function(it){
-      var row = document.createElement('div');
-      row.style.cssText = 'padding:8px 0;border-bottom:.5px solid #f0ede8;font-size:13px;';
-      row.innerHTML = '<div style="font-weight:500;">' + esc(it.task) + '</div><div style="font-size:11px;color:#999;">Owner: ' + esc(it.owner || 'UNASSIGNED') + (it.due ? ' · Due: ' + esc(it.due) : '') + '</div>';
-      list.appendChild(row);
-    });
-    body.appendChild(list);
-    var sendBtn = document.createElement('button');
-    sendBtn.className = 'btn btn-sm btn-green';
-    sendBtn.style.marginTop = '10px';
-    sendBtn.textContent = 'Send ' + items.length + ' to Asana';
-    sendBtn.addEventListener('click', function(){ sendToAsana(items, sendBtn); });
-    body.appendChild(sendBtn);
-  }).catch(function(){
-    btn.disabled = false;
-    btn.textContent = 'Extract Action Items';
-    setStatus('asana-status', 'Extraction failed. Try again.', 'error');
-  });
-}
- 
-function sendToAsana(items, btn){
-  btn.disabled = true;
-  btn.textContent = 'Sending to Asana...';
-  var lines = items.map(function(it){
-    return '- Task: ' + it.task + ' | Owner: ' + (it.owner || 'UNASSIGNED') + ' | Due: ' + (it.due || 'not set');
-  }).join('\n');
-  var prompt = 'Create these tasks in my Asana workspace (use my default/first workspace and an appropriate project, or "Meeting Action Items" if it exists):\n' + lines + '\nAssign owners by name where they match workspace members. Set due dates where given. Then respond with a one-line confirmation of how many tasks were created.';
-  var body = {
-    model: 'claude-sonnet-4-6',
-    max_tokens: 1000,
-    messages: [ { role:'user', content: prompt } ],
-    mcp_servers: [ { type:'url', url:'https://mcp.asana.com/v2/mcp', name:'asana' } ]
-  };
-  fetch('https://api.anthropic.com/v1/messages', {
-    method:'POST',
-    headers: { 'Content-Type':'application/json' },
-    body: JSON.stringify(body)
-  }).then(function(r){ return r.json(); }).then(function(data){
-    var txt = extractText(data);
-    btn.textContent = 'Sent ✓';
-    setStatus('asana-status', txt || 'Tasks sent to Asana.', 'success');
-  }).catch(function(){
-    btn.disabled = false;
-    btn.textContent = 'Send to Asana';
-    setStatus('asana-status', 'Could not reach Asana. Try again.', 'error');
   });
 }
  
@@ -4796,11 +4280,6 @@ function wireButtons(){
     document.getElementById('sec-chooser').classList.remove('open');
   });
   on('btn-export-agenda', 'click', exportAgendaPDF);
-  on('btn-fetch-plaud-agenda', 'click', fetchPlaudForAgenda);
-  on('btn-confirm-plaud-ag', 'click', importPlaudToAgenda);
-  on('btn-cancel-plaud-ag', 'click', function(){
-    document.getElementById('plaud-picker-ag').style.display = 'none';
-  });
   on('btn-clear-agenda', 'click', function(){
     showModal('Clear this agenda?', 'This resets the current agenda to its default sections. Other agendas and metrics values are kept.', {okText:'Clear'}, function(ok){
       if(!ok || !currentAgendaKey) return;
@@ -4823,15 +4302,9 @@ function wireButtons(){
       saveCurrentDr();
     });
   });
-  on('btn-fetch-otter-dr', 'click', fetchOtterForDr);
-  on('btn-confirm-otter', 'click', importSelectedOtter);
-  on('btn-cancel-otter', 'click', function(){
-    document.getElementById('otter-picker').style.display = 'none';
-  });
   on('btn-gen-brief', 'click', generateBrief);
   on('btn-copy-brief', 'click', copyBrief);
  
-  on('btn-fetch-otter-meetings', 'click', fetchOtterMeetings);
  
   wireFuturecast();
  
@@ -4854,11 +4327,31 @@ function initTabsFallback(){
   });
 }
  
+
+function manifestoMissing(){
+  var root = document.getElementById('manifesto-root');
+  if(!root) return;
+  root.innerHTML = '<div class="card"><span class="slabel">Manifesto</span><p class="muted-note">Your manifesto is not loaded yet. After the one-time setup step, refresh this page.</p></div>';
+}
+function renderManifesto(val){
+  var root = document.getElementById('manifesto-root');
+  if(!root) return;
+  var html = '';
+  if(val && typeof val === 'object' && typeof val.html === 'string') html = val.html;
+  else if(typeof val === 'string') html = val;
+  if(!html){ manifestoMissing(); return; }
+  root.innerHTML = html;
+}
+
 function loadAll(){
   sbLoadOk = false;
   setSync('syncing', 'Loading...');
-  sbGet('metrics').then(function(val){
+  sbGet('manifesto').then(function(val){
+    renderManifesto(val);
+    return sbGet('metrics');
+  }).then(function(val){
     if(val) metricsData = normalizeMetrics(val);
+    else metricsData = defaultMetrics();
     return sbGet('agenda_list');
   }).then(function(val){
     if(val && Array.isArray(val) && val.length){
@@ -4932,6 +4425,10 @@ function loadAll(){
     try { renderIdealWeek(); } catch(e){}
     try { renderBiblePlan(); } catch(e){}
     try { renderFuturecast(); } catch(e){}
+    try {
+      var root = document.getElementById('manifesto-root');
+      if(root && !root.querySelector('.affirmation')) manifestoMissing();
+    } catch(e){}
   });
 }
  
@@ -4939,19 +4436,6 @@ document.addEventListener('DOMContentLoaded', function(){
   try { initTabsFallback(); } catch(e){ console.error('tabs fallback', e); }
   try { wireButtons(); } catch(e){ console.error('wireButtons', e); }
   try { wireMonthlyFinancials(); } catch(e){ console.error('monthly financials wiring', e); }
-  try {
-    if(!agendaList.length){
-      agendaList = [{key:'exec_agenda', name:'Executive Team Meeting'}];
-      agendaData['exec_agenda'] = defaultAgendaDoc();
-      currentAgendaKey = 'exec_agenda';
-      renderAgendaChips();
-      loadAgendaIntoUI();
-    }
-  } catch(e){ console.error('agenda render', e); }
-  try { renderRituals(); } catch(e){ console.error('rituals', e); }
-  try { renderIdealWeek(); } catch(e){ console.error('ideal week', e); }
-  try { renderBiblePlan(); } catch(e){ console.error('bible plan', e); }
-  try { renderFuturecast(); } catch(e){ console.error('futurecast', e); }
   try { renderDrChips(); } catch(e){ console.error('dr chips', e); }
   try {
     var af = document.getElementById('auth-form');
